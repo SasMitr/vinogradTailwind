@@ -5,7 +5,9 @@ namespace App\Models\Shop\Order;
 use App\Casts\PriceCast;
 use App\Models\DTO\CustomerData;
 use App\Models\Shop\Collections\OrderCollection;
+use App\Models\Shop\Customer;
 use App\Models\Shop\DeliveryMethod;
+use App\Models\Shop\Profile;
 use App\Models\Shop\QueryBuilder\OrderQueryBuilder;
 use App\Models\Shop\User;
 use App\Status\Status;
@@ -13,6 +15,9 @@ use App\Support\ValueObjects\Price;
 use Illuminate\Database\Eloquent\Attributes\CollectedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Auth;
@@ -43,9 +48,6 @@ class Order extends Model
         'created_at',
         'completed_at',
         'user_id',
-        'delivery',
-        'customer',
-        'payment_method',
         'cost',
         'currency',
         'note',
@@ -59,8 +61,6 @@ class Order extends Model
 
     protected $casts = [
         'statuses_json' => 'array',
-        'customer' => 'array',
-        'delivery' => 'array',
         'cost' => PriceCast::class
     ];
 
@@ -71,6 +71,9 @@ class Order extends Model
 //        return Status::createStatus((int)$this->current_status, $this);
 //    }
 
+
+    ########## Attribute ##########
+
     public function statuses(): Attribute
     {
         return Attribute::make(
@@ -78,24 +81,73 @@ class Order extends Model
         );
     }
 
+    protected function completedAt(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value) => getRusDate($value),
+        );
+    }
+
+    protected function contact(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?CustomerData => CustomerData::fromOrder($this)
+        );
+    }
+//----------------------------
+
+    ########## Relationships ################
+
+//    public function user()
+//    {
+//        return $this->hasMany(User::class);
+//    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    public function items()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    public function correspondences()
+    {
+        return $this->hasMany(OrderCorrespondence::class);
+    }
+
+    public function delivery(): HasOne
+    {
+        return $this->hasOne(Delivery::class);
+    }
+//  ----------------------------------------------
+
     public function newEloquentBuilder($query): OrderQueryBuilder
     {
         return new OrderQueryBuilder($query);
     }
+// ----------------------------------
 
-    public static function create($deliveryData, $customerData, $cost, $note, $status): self
-    {
-        $order = new static();
-        $order->user_id = (Auth::check()) ? Auth::id() : null;
-        $order->delivery = $deliveryData;
-        $order->customer = $customerData;
-        $order->cost = $cost;
-//        $order->currency = realCurr()->code;
-        $order->note = $note;
-        $order->created_at = time();
-        $order->addStatus($status);
-        return $order;
-    }
+//    public static function create($user_id, $deliveryData, $customerData, $cost, $note, $status): self
+//    {
+//        $order = new static();
+//        $order->user_id = $user_id;
+//        $order->delivery = $deliveryData;
+//        $order->customer = $customerData;
+//        $order->cost = $cost;
+////        $order->currency = realCurr()->code;
+//        $order->note = $note;
+//        $order->created_at = time();
+//        $order->addStatus($status);
+//        return $order;
+//    }
 
     public function edit(CustomerData $customerData, $note): void
     {
@@ -141,27 +193,15 @@ class Order extends Model
         })->sum();
     }
 
-    public function getTotalCost($delivery = false): Price
+    public function getTotalCost(): Price
     {
-//        dd($this->cost->raw());
-        if (!isset($this->delivery['weight'])) {
-            return Price::make($this->cost->raw() + $this->delivery['cost'], $this->currency);
-//            return $this->cost->raw() + $this->delivery['cost'];
-//            return $this->cost + $this->delivery['cost'];
-        }
-        $delivery = $delivery ?: DeliveryMethod::find($this->delivery['method_id']);
-        return Price::make(
-            $this->cost->raw() + $delivery->getDeliveryCost($this->delivery['weight']),
-            $this->currency
-        );
-//        return $this->cost->raw() + $delivery->getDeliveryCost($this->delivery['weight']);
-//        return $this->cost + $delivery->getDeliveryCost($this->delivery['weight']);
+        return Price::make($this->cost->raw() + $this->delivery->cost, $this->currency);
     }
 
     public function getDeliveryCost()
     {
         return Price::make(
-            $this->delivery['cost'],
+            $this->delivery->cost,
             $this->currency
         );
     }
@@ -215,17 +255,17 @@ class Order extends Model
 
     public function isMailed()
     {
-        return ($this->delivery['method_id'] == 2 || $this->delivery['method_id'] == 5 || $this->delivery['method_id'] == 6);
+        return ($this->delivery?->method_id == 2 || $this->delivery?->method_id == 5 || $this->delivery?->method_id == 6);
     }
 
     public function isBoxberrySent ()
     {
-        return $this->delivery['method_id'] == 7;
+        return $this->delivery?->method_id == 7;
     }
 
     public function isPickup ()
     {
-        return $this->delivery['method_id'] == 1;
+        return $this->delivery?->method_id == 1;
     }
 
     public function isInCart ($modification)
@@ -268,6 +308,8 @@ class Order extends Model
 //        return array_search(Status::FORMED, array_column($order->statuses_json, 'value'));
         return collect($this->statuses_json)->contains('value', Status::FORMED);
     }
+
+    ///////////////////////
 
     public function addStatus($value): void
     {
@@ -358,43 +400,5 @@ class Order extends Model
             : $query;
     }
 
-    ########## Relationships ################
 
-    public function user()
-    {
-        return $this->hasMany(User::class);
-    }
-
-    public function items()
-    {
-        return $this->hasMany(OrderItem::class);
-    }
-
-    public function correspondences()
-    {
-        return $this->hasMany(OrderCorrespondence::class);
-    }
-
-    ########## Mutators ################
-
-//    public function getCompletedAtAttribute($value)
-//    {
-//        if ($value) {
-//            return getRusDate($value);
-//        }
-//        return '---';
-//    }
-    protected function completedAt(): Attribute
-    {
-        return Attribute::make(
-            get: fn (mixed $value) => getRusDate($value),
-        );
-    }
-
-//    protected function createdAt(): Attribute
-//    {
-//        return Attribute::make(
-//            get: fn (mixed $value) => getRusDate($value),
-//        );
-//    }
 }

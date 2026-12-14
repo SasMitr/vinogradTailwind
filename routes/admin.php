@@ -9,6 +9,11 @@ use App\Http\Controllers\Admin\Shop\Dashboard\DashboardIndexController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardModificationController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardOrderedController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardToastrController;
+use App\Http\Controllers\Admin\Shop\Ignor\AddIgnorController;
+use App\Http\Controllers\Admin\Shop\Ignor\CreateIgnorController;
+use App\Http\Controllers\Admin\Shop\Ignor\IndexIgnorController;
+use App\Http\Controllers\Admin\Shop\Ignor\ToggleStatusIgnorController;
+use App\Http\Controllers\Admin\Shop\Ignor\UpdateIgnorController;
 use App\Http\Controllers\Admin\Shop\Messages\MessegesIndexController;
 use App\Http\Controllers\Admin\Shop\Modification\CreateModificationController;
 use App\Http\Controllers\Admin\Shop\Modification\IndexModificationController;
@@ -17,12 +22,14 @@ use App\Http\Controllers\Admin\Shop\Modification\UpdateModificationController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\AddModificationProductController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\CreateModificationProductController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\UpdateModificationProductController;
-use App\Http\Controllers\Admin\Shop\Order\CreateOrderController;
+use App\Http\Controllers\Admin\Shop\Order\OrderCreateController;
+use App\Http\Controllers\Admin\Shop\Order\OrderDuplicateController;
 use App\Http\Controllers\Admin\Shop\Order\OrderCopyController;
 use App\Http\Controllers\Admin\Shop\Order\OrderIndexController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersCurrencyController;
+use App\Http\Controllers\Admin\Shop\Order\OrdersCustomerUpdateController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersDateBuildController;
-use App\Http\Controllers\Admin\Shop\Order\OrdersDeliveryController;
+use App\Http\Controllers\Admin\Shop\Order\OrdersDeliveryUpdateController;
 use App\Http\Controllers\Admin\Shop\Order\OrderSendMessageController;
 use App\Http\Controllers\Admin\Shop\Order\OrderShowController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersAdminNoteController;
@@ -112,22 +119,32 @@ Route::as('orders.')->prefix('orders')->group(function () {
         Route::patch('/admin-note/{order}', OrdersAdminNoteController::class)->name('admin-note');
         Route::get('/copy-order/{order}', OrderCopyController::class)->name('copy-order');
 
-        Route::get('/create-order/{status}', [CreateOrderController::class, 'form'])->name('create-order.form');
-        Route::patch('/create-order/{status}', [CreateOrderController::class, 'create'])->name('create-order');
+        Route::get('/create-order/{status}', [OrderCreateController::class, 'form'])->name('create-order.form');
+        Route::patch('/create-order/{status}', [OrderCreateController::class, 'create'])->name('create-order');
 
         Route::middleware(OrderIsNotClose::class)->group(function () {
             Route::patch('/date_build/{order}', OrdersDateBuildController::class)->name('date_build');
+
             Route::patch('/select_status/{order}', OrdersSelectStatusController::class)->name('select_status');
+
             Route::patch('/status-treck-code/{order}', [OrdersTreckCodeController::class, 'statusTreckCode'])->name('status-treck-code');
             Route::patch('/treck-code/{order}', [OrdersTreckCodeController::class, 'treckCode'])->name('treck-code');
+
             Route::patch('/currency/{order}', OrdersCurrencyController::class)->name('currency')->middleware(OrderIsNotClose::class);
-            Route::get('/delivery/{delivery}/order/{order}', [OrdersDeliveryController::class, 'show'])->name('delivery-form');
-            Route::patch('/delivery-update/{order}', [OrdersDeliveryController::class, 'update'])->name('delivery-update');
+
+            Route::get('/delivery/{delivery}/order/{order}', [OrdersDeliveryUpdateController::class, 'show'])->name('delivery-form');
+            Route::patch('/delivery-update/{order}', [OrdersDeliveryUpdateController::class, 'update'])->name('delivery-update');
+
+            Route::get('/customer-order/{order}', [OrdersCustomerUpdateController::class, 'show'])->name('customer-form');
+            Route::patch('/customer-update/{order}', [OrdersCustomerUpdateController::class, 'update'])->name('customer-update');
 
             Route::patch('/order-item-update/{order}', OrderItemUpdateController::class)->name('order_item_update');
 
             Route::get('/order-item-add/{order}', [OrderItemAddController::class, 'show'])->name('order_item_add_form');
             Route::patch('/order-item-add/{order}', [OrderItemAddController::class, 'add'])->name('order_item_add');
+
+            Route::get('/duplicate/{order}', [OrderDuplicateController::class, 'form'])->name('duplicate.form');
+            Route::patch('/duplicate/{order}', [OrderDuplicateController::class, 'create'])->name('duplicate.create');
 
             Route::post('/order-send-message/{order}', OrderSendMessageController::class)->name('order_send_message');
         });
@@ -142,10 +159,32 @@ Route::as('users.')->prefix('users')->group(function () {
     Route::get('/', UsersIndexController::class)->name('index');
 });
 
+Route::as('ignores.')->prefix('ignores')->group(function () {
+    Route::get('/', IndexIgnorController::class)->name('index');
+    Route::get('/toggle-status/{ignor_id}', ToggleStatusIgnorController::class)->name('toggle.status');
+
+    Route::get('/add/{order}', [AddIgnorController::class, 'form'])->name('add.form');
+    Route::patch('/add', [AddIgnorController::class, 'store'])->name('add');
+
+    Route::get('/create', [CreateIgnorController::class, 'form'])->name('create.form');
+    Route::patch('/create', [CreateIgnorController::class, 'create'])->name('create');
+
+    Route::get('/update/{ignor}', [UpdateIgnorController::class, 'form'])->name('update.form');
+    Route::patch('/update/{ignor}', [UpdateIgnorController::class, 'update'])->name('update');
+});
+
+//Route::as('repeat.')->prefix('repeat')->group(function () {
+//    Route::get('/{order_id}', [OrderDuplicateController::class, 'form'])->name('form');
+//    Route::patch('/add', [OrderDuplicateController::class, 'create'])->name('create');
+//});
+
 Route::as('ckeditor.')->prefix('ckeditor')->group(function () {
     Route::post('/upload-image', CKeditorUploadImageController::class)->name('upload.image');
 });
-
-Route::get('/support', SupportController::class)->name('support');
+Route::as('support.')->prefix('support')->group(function () {
+    Route::get('/user-migrate', [SupportController::class, 'userMigrate'])->name('user.migrate');
+    Route::get('/order-migrate', [SupportController::class, 'orderMigrate'])->name('order.migrate');
+    Route::get('/delivery-migrate', [SupportController::class, 'deliveryMigrate'])->name('delivery.migrate');
+});
 
 

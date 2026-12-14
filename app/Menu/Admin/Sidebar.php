@@ -68,6 +68,9 @@ class Sidebar
                 ],
                 'users' => [
                     'Юзеры' => route('admin.users.index')
+                ],
+                'ignores' => [
+                    'Заблокированные' => route('admin.ignores.index')
                 ]
             ]
         );

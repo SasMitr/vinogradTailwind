@@ -121,7 +121,7 @@
                         @endif
                     </td>
                     <td>
-                        <div class="">{{$order->delivery['method_name']}}</div>
+                        <div class="">{{$order->delivery?->method_name}}</div>
                     </td>
                     <td>
                         <div class="">{{getRusDate($order->created_at)}}</div>
@@ -133,7 +133,7 @@
                         @endif
                     </td>
                     <td>
-                        <div class="">{{$order->customer['name']}}</div>
+                        <div class="">{{$order->contact->name}}</div>
                     </td>
                     <td class="admin_note" data-url="{{route('admin.orders.ajax.admin-note', $order)}}" style="padding: 0">
                         {{$order->admin_note}}

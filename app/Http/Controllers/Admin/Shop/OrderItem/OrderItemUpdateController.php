@@ -7,12 +7,15 @@ use App\Http\Requests\Admin\Shop\Order\OrdersItemUpdateRequest;
 use App\Models\Shop\Order\Order;
 use App\Models\Shop\Order\OrderItem;
 use App\Services\OrderItemService;
+use App\Support\Transaction;
 
 class OrderItemUpdateController extends Controller
 {
     public function __invoke(OrdersItemUpdateRequest $request, OrderItemService $service, Order $order)
     {
-        try {
+        $transaction = new Transaction();
+
+        $transaction->setAction(function ()  use ($request, $order, $service) {
             $request->quantity == 0
                 ? $service->deleteItem($request, $order)
                 : $service->updateItem($request, $order);
@@ -20,13 +23,17 @@ class OrderItemUpdateController extends Controller
             $items = OrderItem::getOrderSortedByItems($order);
             $quantityByModifications = OrderItem::getQuantityByModifications($items);
 
-            return ['success' => [
+            return ['success' =>
+                [
                     'order_table' => view('admin.shop.order.partials.order-table', compact('items', 'quantityByModifications', 'order'))->render(),
                 ]
             ];
+        });
 
-        } catch (\Exception $e) {
+        $transaction->setError(function (\Throwable $e) {
             return ['errors' => [$e->getMessage()]];
-        }
+        });
+
+        return $transaction->execute();
     }
 }

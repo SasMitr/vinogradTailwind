@@ -8,9 +8,9 @@
                         <path d="M1.29241 5.20759C0.901881 4.81707 0.90188 4.18391 1.29241 3.79338C1.68293 3.40286 2.31609 3.40286 2.70662 3.79338L5.99951 7.08627L9.2924 3.79338C9.68293 3.40286 10.3161 3.40286 10.7066 3.79338C11.0971 4.18391 11.0971 4.81707 10.7066 5.20759L6.70662 9.2076C6.31609 9.59812 5.68293 9.59812 5.2924 9.2076L1.29241 5.20759Z" fill="currentColor"></path>
                     </svg>
                 </div>
-                <span class="ml-5 text-sm text-gray-500 font-normal">{{$order->delivery['method_name']}}</span><br>
-                @isset($order->delivery['weight'])
-                    <span class="ml-5 text-sm text-gray-500 font-normal">Вес- {{$order->delivery['weight'] / 1000}} кг.</span>
+                <span class="ml-5 text-sm text-gray-500 font-normal">{{$order->delivery?->method_name}}</span><br>
+                @isset($order->delivery?->weight)
+                    <span class="ml-5 text-sm text-gray-500 font-normal">Вес- {{$order->delivery?->weight / 1000}} кг.</span>
                 @endisset
             </div>
         </button>
@@ -19,7 +19,7 @@
                 <li @class(
                     [
                         'p-4',
-                        'bg-sky-50 text-sky-500' => $key == $order->delivery['method_id']
+                        'bg-sky-50 text-sky-500' => $key == $order->delivery?->method_id
                     ])
                 >
                     <a href="{{route('admin.orders.ajax.delivery-form', ['delivery' => $key, 'order' => $order])}}" class="open-modal">{{$name}}</a>

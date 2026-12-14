@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Admin\Shop\Order;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Shop\Order\CreateOrderRequest;
-use App\Services\OrderService;
-use App\Status\Status;
+use App\Models\Shop\Ignore;
+use App\Services\Order\OrderCreateService;
 
-class CreateOrderController extends Controller
+use App\Status\Status;
+use App\Support\Transaction;
+
+class OrderCreateController extends Controller
 {
     public function form ($status): array
     {
@@ -20,16 +23,24 @@ class CreateOrderController extends Controller
 
     }
 
-    public function create (CreateOrderRequest $request, OrderService $service, $status): array
+    public function create (CreateOrderRequest $request, $status): array
     {
-        try {
-            $order = $service->createNewOrder($request, $status);
+        $transaction = new Transaction();
+        $transaction->setAction(function ()  use ($request, $status) {
+
+            Ignore::isIgnore($request->input('customer.email'), $request->input('customer.phone'));
+
+            $order = (new OrderCreateService)->create($request, $status);
+
             return [
                 'success' =>  route('admin.orders.order', $order)
             ];
+        });
 
-        } catch (\Exception $e) {
+        $transaction->setError(function (\Throwable $e) {
             return ['errors' => [$e->getMessage()]];
-        }
+        });
+
+        return $transaction->execute();
     }
 }

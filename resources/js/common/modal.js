@@ -1,4 +1,4 @@
-import * as UI from "#/common/UI.js";
+import * as UI from "./UI.js";
 
 export default class Modal
 {
@@ -10,11 +10,11 @@ export default class Modal
     }
 
     get () {
-        this.modal.querySelector('.modal-card').style.maxWidth = this.width;
         return this.modal;
     }
 
     form () {
+        this.modal.querySelector('.modal-card').style.maxWidth = this.width;
         return this.modal.querySelector('form');
     }
 
@@ -33,7 +33,7 @@ export default class Modal
         this.modal.querySelector('#modal-header').innerHTML = option.header;
     }
 
-    getModule(modal) {
+    getModule() {
         return this.modal.querySelector('form').getAttribute('data-modules');
     }
 }

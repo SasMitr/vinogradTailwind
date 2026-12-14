@@ -35,7 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
 //        $middleware->redirectGuestsTo(fn (Request $request) => route('shop.home'));
-        $middleware->preventRequestForgery(except: [
+        $middleware->validateCsrfTokens(except: [
             '/admin/ckeditor/upload-image'  //  отключить для маршрута csrf
         ]);
         $middleware->appendToGroup('user-active', [

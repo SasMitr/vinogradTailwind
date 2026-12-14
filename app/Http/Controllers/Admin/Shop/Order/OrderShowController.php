@@ -13,6 +13,8 @@ class OrderShowController extends Controller
 {
     public function __invoke(Request $request, Order $order)
     {
+//        dd($order->isCompleted());
+
         $currencys = $order->cost->currencyList();
         $items = OrderItem::getOrderSortedByItems($order);
         $quantityByModifications = OrderItem::getQuantityByModifications($items);

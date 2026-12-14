@@ -4,12 +4,6 @@ export function errorFormField (selector, items, form)
         let input = form.querySelector('[name="' + selector + '"]');
 
         selector = selector.split('[').join('_').split(']').join('');
-        let errorsBlock = form.querySelector('.' + selector + '-block');
-
-        if(errorsBlock) {
-            input.classList.remove('border-red-400');
-            errorsBlock.remove()
-        }
 
         if(items){
             let errorsBlock = getErrorsList(selector + '-block', items);
@@ -24,21 +18,32 @@ export function errorsHandler(errors, form)
     if (!errors) return;
     const fieldList = Object.keys(errors);
 
+    document.querySelectorAll('.errors-item').forEach((errorList) => {
+        // Находим инпут внутри общего родителя (<div id="...-block">)
+        const input = errorList.parentElement?.querySelector('input');
+
+        if (input) {
+            input.classList.remove('border-red-400');
+        }
+
+        // Удаляем сам <ul> с ошибками
+        errorList.remove();
+    });
+
     for (let item in fieldList) {
 
         const field = fieldList[item];
-        const selector = field.replace(/([a-z]+)\.([a-z-_]+|[0-9]+)/, function (match, p1, p2){
-            return isNaN(p2) ? p1 + '[' + p2 + ']' : p1 + '[]';
-        });
 
-        errorFormField (selector, errors[field], form);
+        const selector = (field) => field.replace(/\.([^\.]+)/g, '[$1]');
+
+        errorFormField (selector(field), errors[field], form);
     }
 }
 
 function getErrorsList(className, items)
 {
     const ul = document.createElement('ul');
-    ul.classList.add(className, 'text-sm', 'text-red-600', 'space-y-1', 'mt-2');
+    ul.classList.add(className, 'errors-item', 'text-sm', 'text-red-600', 'space-y-1', 'mt-2');
     let li = null;
     items.forEach(function(item) {
         li = document.createElement('li');

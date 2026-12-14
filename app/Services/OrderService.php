@@ -48,25 +48,32 @@ class OrderService
 //        $this->correspondence = $correspondence;
     }
 
-    public function createNewOrder(Request $request, $status): Order
-    {
-        $order = Order::create(
-//            Auth::id(),
-            new DeliveryData(),
-            CustomerData::fromRequest($request),
-            0,
-            null,
-            $status
-        );
-        $order->save();
-        return $order;
-    }
+//    public function createNewOrder(Request $request, $status): Order
+//    {
+//
+////        dd($request->all());
+//
+//        $order = Order::create(
+//            Auth::check() ? Auth::id() : UserService::resolve($request->customer),
+//            new DeliveryData(),
+//            CustomerData::fromRequest($request),
+//            0,
+//            null,
+//            $status
+//        );
+//        $order->save();
+//        return $order;
+//    }
 
     public function remove ($id)
     {
         $order = $this->orders->get($id);
-        return DB::transaction(function() use ($order)
-        {
+//        return DB::transaction(function() use ($order)
+//        {
+
+//        Удалить все комментарии поста
+//        $post->comments()->delete();
+
             $this->statusService->remove($order);
             foreach ($order->items as $item) {
                 $this->items->remove($item);
@@ -75,7 +82,7 @@ class OrderService
                 $this->correspondence->remove($correspondence);
             }
             $this->orders->remove($order);
-        });
+//        });
     }
 
     public function mergeOrders($order_id, $merge_order_id)
@@ -98,50 +105,8 @@ class OrderService
         }
         $this->remove($merge_order_id);
         $order = $this->orders->get($order_id);
-        $this->newOrderCost($order, 0);
+        (new OrderItemService)->newOrderCost($order, 0);
     }
-
-    public function createRepeatOrder($id)
-    {
-        return DB::transaction(function() use ($id)
-        {
-            $rep_order = $this->orders->get($id);
-            $new_order = $this->createNewOrder();
-
-            $new_order->delivery = $rep_order->delivery;
-            $new_order->customer = $rep_order->customer;
-            $this->orders->save($new_order);
-            return $new_order->id;
-        });
-    }
-
-//    private function newDeliveryData($request)
-//    {
-//        $per = new DeliveryData($request->input('delivery.method'));
-//        $per->setAddress($request->input('delivery.index'), $request->input('delivery.address'));
-//        $per->setWeight($this->cart->getWeight());
-//        return $per;
-//    }
-//
-//    private function setDeliveryData($order)
-//    {
-//        $order = $this->orders->get($order->id);
-//        $per = new DeliveryData($order->delivery['method_id']);
-//        $per->setAddress($order->delivery['index'], $order->delivery['address']);
-//        $per->setWeight($order->getWeight());
-//        return $per;
-//    }
-//
-//    private function updateDeliveryData($request, $order)
-//    {
-//        $delivery = new DeliveryData($request->input('delivery.method'));
-//        $delivery->setAddress(
-//            ($request->has('delivery.index')) ? $request->input('delivery.index') : $order->delivery['index'],
-//            ($request->has('delivery.address')) ? $request->input('delivery.address') : $order->delivery['address']
-//        );
-//        $delivery->setWeight($order->getWeight());
-//        return $delivery;
-//    }
 
     public function checkout($request): Order
     {
@@ -151,7 +116,8 @@ class OrderService
             $order = Order::create(
 //                $user_id,
                 $this->newDeliveryData($request), // new DeliveryData()
-                CustomerData::fromRequest($request),
+                null,
+//                CustomerData::fromRequest($request),
                 $this->cart->getCost()->getTotal(),
                 $request->note,
                 Status::NEW
@@ -178,125 +144,6 @@ class OrderService
         });
     }
 
-//    public function addItem(Request $request, $order_id, $pre = false)
-//    {
-//        return DB::transaction(function() use ($request, $order_id, $pre)
-//        {
-//            $order = $this->orders->get($order_id);
-//            $modification = Modification::with('product')->find($request->modification_id);
-//            if(!$pre){
-//                $modification->checkout($request->quantity, false);
-//                $this->modifications->save($modification);
-//            }
-//
-//            $order->cost += $request->quantity * $modification->price;
-//
-//            $this->_addItems($order, $modification, $request);
-//
-//            $order->delivery = $this->setDeliveryData($order);
-//            $this->orders->save($order);
-//        });
-//    }
-//
-//    private function _addItems($order, $modification, $request)
-//    {
-//        //  Добавляем уже имеющийся продукт
-//        foreach ($order->items as $item){
-//            if($item->modification_id == $modification->id){
-//                $item->quantity += $request->quantity;
-//                $this->items->save($item);
-//                return;
-//            }
-//        }
-//
-//        //  Добавляем новый продукт
-//        $orderItem = OrderItem::create(
-//            $order->id,
-//            $modification,
-//            $modification->price,
-//            $request->quantity
-//        );
-//        $this->items->save($orderItem);
-//    }
-//
-//    public function updateItem(Request $request, $order_id, $pre = false)
-//    {
-//        return DB::transaction(function() use ($request, $order_id, $pre)
-//        {
-//            $order = $this->orders->get($order_id);
-//            foreach ($order->items as $item){
-//                if($item->id == $request->item_id){
-//                    if ($item->quantity == $request->quantity){
-//                        return;
-//                    }
-//
-//                    if(!$pre) {
-//                        //  Уменьшаем
-//                        if ($item->quantity > $request->quantity) {
-//                            $item->modification->returnQuantity($item->quantity - $request->quantity);
-//                        } //  Добавляем
-//                        elseif ($item->quantity < $request->quantity) {
-//                            $item->modification->checkout($request->quantity - $item->quantity, false);
-//                        }
-//                    }
-//
-//                    $item->quantity = $request->quantity;
-//
-//                    $this->modifications->save($item->modification);
-//                    $this->items->save($item);
-//                    return $this->newOrderCost($order, 0);
-//                }
-//            }
-//        });
-//    }
-//
-//    public function deleteItem(Request $request, $order_id, $pre = false)
-//    {
-//        return DB::transaction(function() use ($request, $order_id, $pre)
-//        {
-//            $order = $this->orders->get($order_id);
-//            foreach ($order->items as $item){
-//                if($item->id == $request->item_id){
-//                    if(!$pre) {
-//                        $item->modification->returnQuantity($item->quantity);
-//                        if ($order->isPaid() || $order->isSent()){
-//                            $item->modification->returnInStock($item->quantity);
-//                        }
-//                        $this->modifications->save($item->modification);
-//                    }
-//                    $this->items->remove($item);
-//                    return $this->newOrderCost($order, $request->item_id);
-//                }
-//            }
-//        });
-//    }
-//
-//    private function newOrderCost($order, $item_id)
-//    {
-//        $order->cost = array_sum(array_map(function ($item) use($item_id) {
-//            if ($item['id'] == $item_id) return 0;
-//            return $item['price'] * $item['quantity'];
-//        }, $order->items->toArray()));
-//
-//        $order->delivery = $this->setDeliveryData($order);
-//        $this->orders->save($order);
-//        return true;
-//    }
-
-//    public function deliveryUpdate(Request $request, $order)
-//    {
-//        return DB::transaction(function() use ($request, $order)
-//        {
-//            $order->delivery = $this->updateDeliveryData($request, $order);
-//            $order->customer = new CustomerData(
-//                $request->input('customer.phone'),
-//                $request->input('customer.name'),
-//                $request->input('customer.email')
-//            );
-//            $this->orders->save($order);
-//        });
-//    }
-
     public function adminNoteEdit(Request $request)
     {
         return DB::transaction(function() use ($request)
@@ -307,26 +154,37 @@ class OrderService
         });
     }
 
-
-
-//    public function saveCorrespondence($orderId, $message)
-//    {
-//        OrderCorrespondence::create([
-//            'created_at' => time(),
-//            'message' => $message,
-//            'order_id' => $orderId
-//        ]);
-//    }
-
     public static function getOtherOrders($order)
+    {
+        $orders = Order::query()->with('user.profile', 'customer');
+        $order->user_id
+            ? $orders->where('user_id', $order->user_id)
+            : $orders->where('customer_id', $order->customer_id);
+        return $orders->orderBy('id', 'desc')->get();
+
+
+//        $query = Order::where('id', '<>', $order->id);
+//        $query->where(function ($query) use ($order) {
+//            if ($order->customer['email']) {
+//                $query->where('customer', 'like', '%' . $order->customer['email'] . '%');
+//            }
+//            if ($order->customer['phone']) {
+//                $query->orWhere('customer', 'like', '%' . preg_replace("/[^\d]/", '', $order->customer['phone']) . '%');
+//            }
+//        });
+//        $orders = $query->orderBy('id', 'desc')->get();
+//        return $orders->isNotEmpty() ? $orders : false;
+    }
+
+    public static function getOtherOrders1($order)
     {
         $query = Order::where('id', '<>', $order->id);
         $query->where(function ($query) use ($order) {
-            if ($order->customer['email']) {
-                $query->where('customer', 'like', '%' . $order->customer['email'] . '%');
+            if ($order->contact->email) {
+                $query->where('customerr', 'like', '%' . $order->contact->email . '%');
             }
-            if ($order->customer['phone']) {
-                $query->orWhere('customer', 'like', '%' . preg_replace("/[^\d]/", '', $order->customer['phone']) . '%');
+            if ($order->contact->phone) {
+                $query->orWhere('customerr', 'like', '%' . preg_replace("/[^\d]/", '', $order->contact->phone[0]) . '%');
             }
         });
         $orders = $query->orderBy('id', 'desc')->get();
@@ -363,34 +221,6 @@ class OrderService
             return $order->print_count;
         });
     }
-
-//    public function setDateBuild($order_id, $date_build)
-//    {
-//        return DB::transaction(function () use ($order_id, $date_build)
-//        {
-//            $order = $this->orders->get($order_id);
-//            $order->setDateBuild($date_build);
-//            $this->orders->save($order);
-//        });
-//    }
-
-//    public function quantityOrders ()   // quantity orders for statuses
-//    {
-//        $res = Order::
-//            select('current_status AS status')->
-//            selectRaw('COUNT(current_status) AS quantity_orders')->
-//            whereNotIn('current_status', [Status::COMPLETED, Status::CANCELLED, Status::CANCELLED_BY_CUSTOMER])->
-//            groupBy('status')->
-//            get()->
-//            pluck('quantity_orders', 'status')->
-//            toArray();
-//
-//        return array_replace(
-//            array_map(function() {
-//                return 0;
-//            }, Status::list()),
-//            $res);
-//    }
 
     public static function getInStockItemsCount($date)
     {

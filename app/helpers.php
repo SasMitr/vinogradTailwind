@@ -276,3 +276,11 @@ if (! function_exists('deliverysArray'))
         });
     }
 }
+
+if (! function_exists('ignorPhone'))
+{
+    function ignorPhone($phone)
+    {
+        return substr($phone, -9);
+    }
+}

@@ -9,37 +9,43 @@ class CreateOrderRequest extends FormRequest
 {
     protected function prepareForValidation(): void
     {
-        $this->merge([
-            'customer' => array_merge(
-                $this->customer,
-                [
-                    'phone' => preg_replace("/[^\d]/", '', $this->input('customer.phone')),
-                    'other_phone' => preg_replace("/[^\d]/", '', $this->input('customer.other_phone')),
-                ]
-            ),
-        ]);
+        $customer = $this->input('customer', []);
+        if (isset($customer['phone']) && is_array($customer['phone'])) {
+            $customer['phone'] = array_filter(
+                array_map(
+                    fn ($phone) => is_string($phone) ? preg_replace('/[^\d]/', '', $phone) : '',
+                    $customer['phone']
+                ),
+                fn ($phone) => filled($phone)
+            );
+
+            $this->merge(['customer' => $customer]);
+        }
     }
 
     public function rules()
     {
         return [
-            'customer.name' => 'required|min:3|max:50|string',
-            'customer.phone' => 'nullable|required_without:customer.email|min:9|max:15',
-            'customer.other_phone' => 'nullable|min:9|max:15',
-            'customer.email' => 'nullable|required_without:customer.phone|email',
+            'customer'             => ['required', 'array'],
+            'customer.name'        => ['required', 'string', 'max:255'],
+            'customer.email'       => ['nullable', 'required_without:customer.phone', 'email', 'max:255'],
+
+            // Может быть пустым массивом (0 номеров), если есть email.
+            // Если email нет — required_without потребует непустой массив.
+            'customer.phone'       => ['nullable', 'required_without:customer.email', 'array'],
+            'customer.phone.*'     => ['string', 'max:20', 'min:9','distinct'],
         ];
     }
 
     public function messages()
     {
         return [
-            'customer.name.required' => 'Имя обязательно',
-            'customer.email.required_without' => 'Либо Email либо номер телефона.',
-            'customer.phone.required_without' => 'Либо Email либо номер телефона.',
-            'customer.phone.min' => 'Не корректный номер телефона.',
-            'customer.phone.max' => 'Не корректный номер телефона.',
-            'customer.other_phone.min' => 'Не корректный номер телефона.',
-            'customer.other_phone.max' => 'Не корректный номер телефона.',
+            'customer.name.required'           => 'Укажите имя заказчика.',
+            'customer.email.required_without'  => 'Укажите email или хотя бы один номер телефона.',
+            'customer.email.email'             => 'Введите корректный адрес электронной почты.',
+            'customer.phone.required_without'  => 'Укажите хотя бы один номер телефона или email.',
+            'customer.phone.min'               => 'Необходимо указать минимум один номер телефона.',
+            'customer.phone.*.distinct'        => 'Номера телефонов не должны дублироваться.',
         ];
     }
 }

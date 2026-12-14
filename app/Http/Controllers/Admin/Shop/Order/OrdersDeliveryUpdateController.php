@@ -3,12 +3,16 @@
 namespace App\Http\Controllers\Admin\Shop\Order;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Shop\Order\OrderDeliveryUpdateRequest;
 use App\Http\Requests\Shop\CheckoutRequest;
 use App\Models\Shop\DeliveryMethod;
+use App\Models\Shop\Ignore;
 use App\Models\Shop\Order\Order;
+use App\Services\Order\OrderCustomerUpdateService;
 use App\Services\OrderDeliveryService;
+use App\Support\Transaction;
 
-class OrdersDeliveryController extends Controller
+class OrdersDeliveryUpdateController extends Controller
 {
     public function show(DeliveryMethod $delivery, Order $order) :array
     {
@@ -20,16 +24,24 @@ class OrdersDeliveryController extends Controller
         ];
     }
 
-    public function update(CheckoutRequest $request, OrderDeliveryService $service, Order $order) :array
+    public function update(OrderDeliveryUpdateRequest $request, Order $order) :array
     {
-        try {
-            $service->deliveryUpdate($request, $order);
+        $transaction = new Transaction();
+
+        $transaction->setAction(function ()  use ($request, $order) {
+
+            $order = (new OrderDeliveryService)->update($order, $request);
+
             return [
                 'success' => view('admin.shop.order.partials.delivery_data', ['order' => $order])->render(),
                 'orderCost' => $order->getTotalCost()->__toString(),
             ];
-        } catch (\DomainException $e) {
+        });
+
+        $transaction->setError(function (\Throwable $e) {
             return ['errors' => [$e->getMessage()]];
-        }
+        });
+
+        return $transaction->execute();
     }
 }

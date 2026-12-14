@@ -8,26 +8,36 @@ use Throwable;
 
 class Transaction
 {
-    public static function run( Closure $callback, Closure $finished = null, Closure $onError = null)
+    private Closure $action;
+    private Closure $success;
+    private Closure $error;
+
+    public function setAction(\Closure $callback): void
+    {
+        $this->action = $callback;
+    }
+
+    public function setError(\Closure $callback): void
+    {
+        $this->error = $callback;
+    }
+
+    public function execute()
     {
         try {
             DB::beginTransaction();
 
-            return tap($callback(), function ($result) use($finished) {
-                if(!is_null($finished)) {
-                    $finished($result);
-                }
+            $action = $this->action;
+            $rez = $action();
 
-                DB::commit();
-            });
+            DB::commit();
+            return $rez;
+
         } catch (Throwable $e) {
             DB::rollBack();
 
-            if(!is_null($onError)) {
-                $onError($e);
-            }
-
-            throw $e;
+            $error = $this->error;
+            return $error($e);
         }
     }
 }

@@ -1,6 +1,6 @@
 import * as toastr from "#/common/toastr.js";
 import * as handler from "#/common/handlerErrors.js";
-import Modal from "../../modal.js";
+import Modal from "../../../../common/modal.js";
 import Post from "#/common/fetch/post.js";
 
 function selectStatus(element) {

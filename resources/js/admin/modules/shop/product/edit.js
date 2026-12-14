@@ -12,7 +12,7 @@ export default function edit(modal) {
         editor.config.height = '400px';
         let editor2 = CKEDITOR.replace('description');
 
-        let form = modal.get().querySelector('form');
+        let form = modal.form();
         const id = form.getAttribute('data-id');
 
         helper.previewUploadImg(form, '#image', '#image_preview');

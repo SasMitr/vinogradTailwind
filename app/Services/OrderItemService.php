@@ -12,8 +12,6 @@ class OrderItemService
 {
     public function addItem(Request $request, Order $order)
     {
-        return DB::transaction(function() use ($request, $order)
-        {
             $modification = ModificationProduct::find($request->modification_id);
 
 //            if(!$order->isPreliminsry()){
@@ -34,11 +32,12 @@ class OrderItemService
             $MPService->handler('checkoutInStock', [$item], $request->quantity);
 
             $order->cost = $order->cost->raw() + $request->quantity * $modification->price->raw();
-            $order->delivery = (new OrderDeliveryService)->setDeliveryData($order);
             $order->save();
 
+            (new OrderDeliveryService)->setDeliveryData($order);
+
+
             return $item;
-        });
     }
 
     public function updateItem(Request $request, Order $order)
@@ -84,13 +83,14 @@ class OrderItemService
         });
     }
 
-    private function newOrderCost(Order $order, $item_id)
+    public function newOrderCost(Order $order, $item_id)
     {
         $order->cost = array_sum(array_map(function ($item) use($item_id) {
             if ($item['id'] == $item_id) return 0;
             return $item['price']->raw() * $item['quantity'];
         }, $order->items->toArray()));
-        $order->delivery = (new OrderDeliveryService)->setDeliveryData($order);
+        (new OrderDeliveryService)->setDeliveryData($order);
+//        $order->delivery = (new OrderDeliveryService)->setDeliveryData($order);
         $order->save();
         return true;
     }

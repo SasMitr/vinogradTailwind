@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\DTO\CustomerData;
+use App\Models\DTO\DeliveryOrderData;
+use App\Models\Shop\DeliveryMethod;
 use App\Models\Shop\Order\DeliveryData;
 use App\Models\Shop\Order\Order;
 use Illuminate\Http\Request;
@@ -18,33 +20,56 @@ class OrderDeliveryService
         return $per;
     }
 
-    public function setDeliveryData(Order $order): DeliveryData
+    public function setDeliveryData(Order $order): DeliveryOrderData
     {
-        $per = new DeliveryData($order->delivery['method_id']);
-        $per->setAddress($order->delivery['index'], $order->delivery['address']);
-        $per->setWeight($order->getWeight());
-        return $per;
-    }
+        $deliveryDto = DeliveryOrderData::fromOrder($order);
 
-    private function updateDeliveryData(Request $request, Order $order): DeliveryData
-    {
-        $delivery = new DeliveryData($request->input('delivery.method'));
-        $delivery->setAddress(
-            $request->input('delivery.index', $order->delivery['index']),
-            $request->input('delivery.address', $order->delivery['address'])
+//      Обновляем или создаем запись в таблице delivery
+        $order->delivery()->updateOrCreate(
+            ['order_id' => $order->id],
+            $deliveryDto->toArray()
         );
-        $delivery->setWeight($order->getWeight());
-        return $delivery;
+        return $deliveryDto;
     }
 
-    public function deliveryUpdate(Request $request, Order $order): Order
+//    private function updateDeliveryData(Request $request, Order $order): DeliveryData
+//    {
+//        $delivery = new DeliveryData($request->input('delivery.method_id'));
+//        $delivery->setAddress(
+//            $request->input('delivery.postal_code'),
+//            $request->input('delivery.address')
+//        );
+//        $delivery->setWeight($order->getWeight());
+////        dd($delivery);
+//        return $delivery;
+//    }
+//
+//    public function deliveryUpdate(Request $request, Order $order): Order
+//    {
+//        $order->delivery = $this->updateDeliveryData($request, $order);
+//        $order->save();
+//        return $order;
+//    }
+
+    public function update(Order $order, Request $request): Order
     {
-        return DB::transaction(function() use ($request, $order)
-        {
-            $order->delivery = $this->updateDeliveryData($request, $order);
-            $order->customer = CustomerData::fromRequest($request);
-            $order->save();
-            return $order;
-        });
+        $deliveryDto = DeliveryOrderData::fromRequest($request, $order);
+
+        // 1. Обновляем или создаем запись в таблице delivery
+        $order->delivery()->updateOrCreate(
+            ['order_id' => $order->id],
+            $deliveryDto->toArray()
+        );
+
+        // 2. Обновляем name у зарегистрированного юзера или гостевого заказчика
+        $name = $request->input('customer.name');
+
+        if ($order->user) {
+            $order->user->update(['name' => $name]);
+        } elseif ($order->customer) {
+            $order->customer->update(['name' => $name]);
+        }
+
+        return $order->fresh(['delivery', 'user.profile', 'customer']);
     }
 }

@@ -9,7 +9,7 @@ class DeliveryData
     public $method_id;
     public $method_name;
     public $cost;
-    public $index;
+    public $postal_code;
     public $address;
     public $weight;
 
@@ -32,9 +32,9 @@ class DeliveryData
         $this->cost = $this->delivery->getDeliveryCost($weight);
     }
 
-    public function setAddress($index = '', $address = '')
+    public function setAddress($postal_code = '', $address = '')
     {
-        $this->index = $index;
+        $this->postal_code = $postal_code;
         $this->address = $address;
     }
 }

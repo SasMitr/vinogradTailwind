@@ -1,5 +1,5 @@
 import Post from "#/common/fetch/post.js";
-import Modal from './modal.js'
+import Modal from '../../common/modal.js'
 
 import create from "./shop/product/create.js";
 import edit from "./shop/product/edit.js";
@@ -8,10 +8,12 @@ import m_create from "./shop/modification/m_create.js";
 import m_edit from "./shop/modification/m_edit.js";
 
 import deliveryUpdate from "./shop/order/deliveryUpdate.js";
+import customerUpdate from "./shop/order/customerUpdate.js";
 import createOrder from "./shop/order/createOrder.js";
 import addItemOrder from "./shop/order/addItemOrder.js";
 
 import addModificationForProduct from "./shop/product-modification/addModificationForProduct.js";
+
 
 export default function modalControl(element) {
 
@@ -46,6 +48,9 @@ export default function modalControl(element) {
                 case 'deliveryUpdate':
                     deliveryUpdate(modal);
                     break;
+                case 'customerUpdate':
+                    customerUpdate(modal);
+                    break;
                 case 'createOrder':
                     createOrder(modal);
                     break;
@@ -54,7 +59,8 @@ export default function modalControl(element) {
 
                     //    Навешиваем событие и отдаем в функцию обработчик что бы можно было отменить событие
                     //    (предотвращение клонирования событий)
-                    modal.get().addEventListener('click', addItemOrder);
+                    modal.form().addEventListener('click', addItemOrder);
+                    // modal.get().addEventListener('click', addItemOrder);
                     break;
             }
 

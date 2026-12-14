@@ -11,7 +11,7 @@ function create(modal) {
         editor.config.height = '400px';
         let editor2 = CKEDITOR.replace('description');
 
-        let form = modal.get().querySelector('form');
+        let form = modal.form();
 
         helper.previewUploadImg(form, '#image', '#image_preview');
         helper.previewMultyUploadImg(form);

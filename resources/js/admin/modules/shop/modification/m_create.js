@@ -6,7 +6,7 @@ function m_create(modal) {
     try {
         modal.width = '700px';
 
-        let form = modal.get().querySelector('form');
+        let form = modal.form();
         form.addEventListener('submit', (e) => {
             e.preventDefault();
 
@@ -21,7 +21,7 @@ function m_create(modal) {
                 document.querySelector('tbody').prepend(tr);
 
                 modal.hide();
-                toastr.success('Новая модификация добавлена!!');
+                toastr.success('Успешное добавление!');
             }
             response.error = function () {
                 handler.errorsHandler(response.data.errors, form);

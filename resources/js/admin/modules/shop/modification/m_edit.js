@@ -4,7 +4,9 @@ import * as toastr from "#/common/toastr.js";
 
 function m_create(modal) {
     try {
-        let form = modal.get().querySelector('form');
+        modal.width = '700px';
+
+        let form = modal.form();
         const id = form.getAttribute('data-id');
 
         form.addEventListener('submit', (e) => {

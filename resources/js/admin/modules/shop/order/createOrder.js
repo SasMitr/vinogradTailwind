@@ -1,5 +1,4 @@
 import Post from "#/common/fetch/post.js";
-import * as toastr from "#/common/toastr.js";
 import * as handler from "#/common/handlerErrors.js";
 
 export default function createOrder (modal) {

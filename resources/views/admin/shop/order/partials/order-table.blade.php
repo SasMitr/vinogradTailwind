@@ -59,7 +59,7 @@
             <td></td>
             <td class="flex justify-end">
                 @if (!$order->isCompleted())
-                <a href="{{route('admin.orders.ajax.order_item_add_form', $order)}}" class="open-modal inline-block p-2.5 text-sky-500 transition-all duration-300 hover:text-white hover:bg-sky-500 bg-sky-50">
+                <a href="{{route('admin.orders.ajax.order_item_add_form', $order)}}" class="open-modal add-items inline-block p-2.5 text-sky-500 transition-all duration-300 hover:text-white hover:bg-sky-500 bg-sky-50">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
                     </svg>

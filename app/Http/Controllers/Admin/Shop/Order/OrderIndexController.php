@@ -34,7 +34,6 @@ class OrderIndexController extends Controller
 
 
         $orders = Order::query()->getFilterOrders($request, $status);
-//        dd($orders);
         return view('admin.shop.order.index', [
             'orders' => $orders,
             'currency' => Currency::all()->keyBy('code')->all(),

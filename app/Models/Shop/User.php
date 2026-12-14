@@ -2,10 +2,11 @@
 
 namespace App\Models\Shop;
 
-use App\Models\Blog\Post;
 use App\Models\Shop\Order\Order;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\MassPrunable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -71,24 +72,29 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->colors()[$this->role];
     }
 
-    public function posts()
-    {
-        return $this->hasMany(Post::class);
-    }
+//    public function posts()
+//    {
+//        return $this->hasMany(Post::class);
+//    }
 
-    public function comments()
-    {
-        return $this->hasMany(Comment::class);
-    }
+//    public function comments()
+//    {
+//        return $this->hasMany(Comment::class);
+//    }
 
     public function wishlistItems()
     {
         return $this->hasMany(WishlistItem::class);
     }
 
-    public function orders()
+    public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function profile(): HasOne
+    {
+        return $this->hasOne(Profile::class);
     }
 
     public function isBan()
@@ -101,25 +107,25 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->role === self::IS_ACTIVE;
     }
 
-    public function verify()
-    {
-        if (!$this->isBan()) {
-            throw new \DomainException('Пользователь уже подтвержден.');
-        }
-        $this->role = self::IS_ACTIVE;
-        $this->save();
-    }
+//    public function verify()
+//    {
+//        if (!$this->isBan()) {
+//            throw new \DomainException('Пользователь уже подтвержден.');
+//        }
+//        $this->role = self::IS_ACTIVE;
+//        $this->save();
+//    }
 
-    public static function add($fields)
-    {
-        $user = new static;
-        $user->fill($fields);
-        $user->password = bcrypt($fields['password']);
-        $user->role = self::IS_BANNED;
-        $user->save();
-
-        return $user;
-    }
+//    public static function add($fields)
+//    {
+//        $user = new static;
+//        $user->fill($fields);
+//        $user->password = bcrypt($fields['password']);
+//        $user->role = self::IS_BANNED;
+//        $user->save();
+//
+//        return $user;
+//    }
 
 
     public function edit($fields)

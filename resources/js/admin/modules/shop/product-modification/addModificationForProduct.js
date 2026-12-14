@@ -4,7 +4,7 @@ import * as handler from "#/common/handlerErrors.js";
 
 export default function addModificationForProduct(modal) {
 
-    let form = modal.get().querySelector('form');
+    let form = modal.form();
     form.addEventListener('submit', (e) => {
         e.preventDefault();
 

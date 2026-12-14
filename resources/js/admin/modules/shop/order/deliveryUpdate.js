@@ -6,7 +6,7 @@ function deliveryUpdate(modal) {
     try {
         modal.width = '800px';
 
-        let form = modal.get().querySelector('form');
+        let form = modal.form();
         form.addEventListener('submit', (e) => {
             e.preventDefault();
 

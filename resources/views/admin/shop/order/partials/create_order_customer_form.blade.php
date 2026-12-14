@@ -13,14 +13,14 @@
     />
 
     <x-admin.forms.input
-        name="customer[phone]"
+        name="customer[phone][]"
         title='Телефон'
         value="{{ old('customer.phone') }}"
         requared=' <span class="text-red-400">*</span>'
     />
 
     <x-admin.forms.input
-        name="customer[other_phone]"
+        name="customer[phone][]"
         title="Дополнительный Телефон"
         value="{{ old('customer.other_phone') }}"
     />

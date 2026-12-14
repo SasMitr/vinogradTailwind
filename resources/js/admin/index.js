@@ -95,7 +95,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
     //  Выполняем некоторый js код после програмного редиректа
     if (localStorage.getItem("createOrder")) {
-        document.querySelector('.open-modal').click();
+        document.querySelector('.open-modal.add-items').click();
         localStorage.removeItem("createOrder");
     }
 
