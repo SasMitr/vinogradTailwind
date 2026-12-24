@@ -26,8 +26,8 @@ class CreateIgnoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'phone'       => ['nullable', 'required_without:email','array'],
-            'phone.*'     => ['string', 'max:15', 'min:9','distinct'],
+            'phone'       => ['nullable', 'required_without:email', 'array'],
+            'phone.*'     => ['string', 'max:15', 'min:9', 'distinct'],
             'email'       => ['nullable', 'required_without:phone', 'email:dns'],
             'note'        => ['nullable', 'string']
         ];
@@ -36,7 +36,7 @@ class CreateIgnoreRequest extends FormRequest
     public function messages()
     {
         return [
-            'phone.min' => 'Формат номера телефона неверный, должен включать как минимум код оператора!'
+            'phone.min'           => 'Формат номера телефона неверный, должен включать как минимум код оператора!',
         ];
     }
 

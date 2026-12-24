@@ -156,24 +156,11 @@ class OrderService
 
     public static function getOtherOrders($order)
     {
-        $orders = Order::query()->with('user.profile', 'customer');
+        $orders = Order::query()->with('user.profile', 'customer', 'delivery')->where('id', '<>', $order->id);
         $order->user_id
             ? $orders->where('user_id', $order->user_id)
             : $orders->where('customer_id', $order->customer_id);
         return $orders->orderBy('id', 'desc')->get();
-
-
-//        $query = Order::where('id', '<>', $order->id);
-//        $query->where(function ($query) use ($order) {
-//            if ($order->customer['email']) {
-//                $query->where('customer', 'like', '%' . $order->customer['email'] . '%');
-//            }
-//            if ($order->customer['phone']) {
-//                $query->orWhere('customer', 'like', '%' . preg_replace("/[^\d]/", '', $order->customer['phone']) . '%');
-//            }
-//        });
-//        $orders = $query->orderBy('id', 'desc')->get();
-//        return $orders->isNotEmpty() ? $orders : false;
     }
 
     public static function getOtherOrders1($order)

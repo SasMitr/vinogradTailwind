@@ -95,11 +95,11 @@
             <thead>
             <tr class="text-left">
                 <th>№</th>
-                <th>Доставка</th>
-                <th>Создан</th>
+                <th class="whitespace-normal">Доставка</th>
+                <th class="whitespace-normal">Создан</th>
                 <th>Стоимость</th>
-                <th>Заказчик</th>
-                <th>Примечание</th>
+                <th class="whitespace-normal">Заказчик</th>
+                <th class="whitespace-normal">Примечание</th>
                 <th>Статус/Дата</th>
                 <th>Действия</th>
             </tr>
@@ -120,10 +120,10 @@
                             </span>
                         @endif
                     </td>
-                    <td>
+                    <td class="whitespace-normal break-words max-w-xs">
                         <div class="">{{$order->delivery?->method_name}}</div>
                     </td>
-                    <td>
+                    <td class="whitespace-normal break-words max-w-xs">
                         <div class="">{{getRusDate($order->created_at)}}</div>
                     </td>
                     <td>
@@ -132,10 +132,10 @@
                             <br>{{$order->getTotalCost() }}
                         @endif
                     </td>
-                    <td>
+                    <td class="whitespace-normal break-words max-w-xs">
                         <div class="">{{$order->contact->name}}</div>
                     </td>
-                    <td class="admin_note" data-url="{{route('admin.orders.ajax.admin-note', $order)}}" style="padding: 0">
+                    <td class="admin_note whitespace-normal break-words max-w-xs" data-url="{{route('admin.orders.ajax.admin-note', $order)}}" style="padding: 0">
                         {{$order->admin_note}}
                     </td>
 
@@ -144,24 +144,24 @@
                     </td>
                     <td>
                         <div class="flex items-center justify-center">
-                            @if(!$order->isCompleted())
-                                @if($order->isPreliminsry())
-                                    <a class="p-2.5 mr-1 border text-blue-400 border-blue-400 transition-all duration-300 hover:bg-blue-400 hover:text-white"
-                                       href="#" role="button">
-                                        1
-                                    </a>
-                                @else
-                                    <a class="p-2.5 mr-1 border text-blue-400 border-blue-400 transition-all duration-300 hover:bg-blue-400 hover:text-white"
-                                       href="#" role="button">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16"
-                                             height="16" class="main-grid-item-icon" fill="none" stroke="currentColor"
-                                             stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                                        </svg>
-                                    </a>
-                                @endif
-                            @endif
+{{--                            @if(!$order->isCompleted())--}}
+{{--                                @if($order->isPreliminsry())--}}
+{{--                                    <a class="p-2.5 mr-1 border text-blue-400 border-blue-400 transition-all duration-300 hover:bg-blue-400 hover:text-white"--}}
+{{--                                       href="#" role="button">--}}
+{{--                                        1--}}
+{{--                                    </a>--}}
+{{--                                @else--}}
+{{--                                    <a class="p-2.5 mr-1 border text-blue-400 border-blue-400 transition-all duration-300 hover:bg-blue-400 hover:text-white"--}}
+{{--                                       href="#" role="button">--}}
+{{--                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16"--}}
+{{--                                             height="16" class="main-grid-item-icon" fill="none" stroke="currentColor"--}}
+{{--                                             stroke-linecap="round" stroke-linejoin="round" stroke-width="2">--}}
+{{--                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>--}}
+{{--                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>--}}
+{{--                                        </svg>--}}
+{{--                                    </a>--}}
+{{--                                @endif--}}
+{{--                            @endif--}}
                             <a class="p-2.5 mr-1 border text-blue-400 border-blue-400 transition-all duration-300 hover:bg-blue-400 hover:text-white"
                                href="{{route('admin.orders.order', $order)}}" role="button">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"
@@ -171,7 +171,7 @@
                                     <circle cx="12" cy="12" r="3"/>
                                 </svg>
                             </a>
-                            @if($order->isSent() && $order->isTrackCode() && !$order->isBoxberrySent())
+                            @if($order->isSent() && $order->isTrackCode())
                                 <a class="p-2.5 mr-1 border text-blue-400 border-blue-400 transition-all duration-300 hover:bg-blue-400 hover:text-white"
                                    href="#" role="button" target="_blank">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"

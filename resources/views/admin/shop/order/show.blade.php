@@ -21,12 +21,11 @@
                 </div>
                 <div class="flex flex-wrap gap-3">
 
-                    <a href="{{route('admin.orders.ajax.duplicate.form', $order)}}" type="button"
+                    <a href="{{route('admin.orders.ajax.duplicate.confirm', $order)}}" type="button"
                             class="open-modal w-10 h-10 flex items-center justify-center text-green-500 transition-all duration-300 hover:text-white hover:bg-green-500 bg-green-50">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 8.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v8.25A2.25 2.25 0 0 0 6 16.5h2.25m8.25-8.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-7.5A2.25 2.25 0 0 1 8.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 0 0-2.25 2.25v6" />
                         </svg>
-
                     </a>
 
                     <a href="{{route('admin.ignores.add.form', $order)}}" type="button"
@@ -34,19 +33,15 @@
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7.498 15.25H4.372c-1.026 0-1.945-.694-2.054-1.715a12.137 12.137 0 0 1-.068-1.285c0-2.848.992-5.464 2.649-7.521C5.287 4.247 5.886 4 6.504 4h4.016a4.5 4.5 0 0 1 1.423.23l3.114 1.04a4.5 4.5 0 0 0 1.423.23h1.294M7.498 15.25c.618 0 .991.724.725 1.282A7.471 7.471 0 0 0 7.5 19.75 2.25 2.25 0 0 0 9.75 22a.75.75 0 0 0 .75-.75v-.633c0-.573.11-1.14.322-1.672.304-.76.93-1.33 1.653-1.715a9.04 9.04 0 0 0 2.86-2.4c.498-.634 1.226-1.08 2.032-1.08h.384m-10.253 1.5H9.7m8.075-9.75c.01.05.027.1.05.148.593 1.2.925 2.55.925 3.977 0 1.487-.36 2.89-.999 4.125m.023-8.25c-.076-.365.183-.75.575-.75h.908c.889 0 1.713.518 1.972 1.368.339 1.11.521 2.287.521 3.507 0 1.553-.295 3.036-.831 4.398-.306.774-1.086 1.227-1.918 1.227h-1.053c-.472 0-.745-.556-.5-.96a8.95 8.95 0 0 0 .303-.54" />
                         </svg>
-
                     </a>
-                    <form method="POST" action="#" accept-charset="UTF-8">
-                        <input name="_method" type="hidden" value="DELETE">
-                        <input name="_token" type="hidden" value="Zx93jxGc1RtktBLkkmUOIbymUvvBwtWigTAcmaCz">
-                        <button type="button"
-                                class="w-10 h-10 flex items-center justify-center text-red-500 transition-all duration-300 hover:text-white hover:bg-red-500 bg-red-50">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                            </svg>
 
-                        </button>
-                    </form>
+                    <a href="{{route('admin.orders.ajax.remove.confirm', $order)}}" type="button"
+                            class="open-modal w-10 h-10 flex items-center justify-center text-red-500 transition-all duration-300 hover:text-white hover:bg-red-500 bg-red-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
+                    </a>
+
                 </div>
             </div>
             @if($order->note)
@@ -150,24 +145,42 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td>{{$other_order->delivery['method_name']}}</td>
-                                <td>{{getRusDate($other_order->created_at)}}</td>
+                                <td class="whitespace-normal break-words max-w-xs">
+                                    {{$other_order->delivery['method_name']}}
+                                </td>
+                                <td class="whitespace-normal break-words max-w-xs">
+                                    {{getRusDate($other_order->created_at)}}
+                                </td>
                                 <td> {{$other_order->cost}}</td>
-                                <td>{{$other_order->contact->name}}</td>
-                                <td>{{$other_order->admin_note}}</td>
+                                <td class="whitespace-normal break-words max-w-xs">
+                                    {{$other_order->contact->name}}
+                                </td>
+                                <td class="whitespace-normal break-words max-w-xs">
+                                    {{$other_order->admin_note}}
+                                </td>
                                 <td>{!! $other_order->statuses->name($other_order->current_status) !!}</td>
                                 <td>
                                     <div class="btn-group" id="nav">
-                                        <a class="btn btn-outline-secondary btn-sm" href="{{route('admin.orders.order', $other_order)}}" role="button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                            </svg>
+{{--                                        <a class="btn btn-outline-secondary btn-sm" href="{{route('admin.orders.order', $other_order)}}" role="button">--}}
+{{--                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">--}}
+{{--                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />--}}
+{{--                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />--}}
+{{--                                            </svg>--}}
 
+{{--                                        </a>--}}
+                                        <a class="inline-block p-2.5 mr-1 border text-blue-400 border-blue-400 transition-all duration-300 hover:bg-blue-400 hover:text-white"
+                                           href="{{route('admin.orders.order', $other_order)}}" role="button">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"
+                                                 class="main-grid-item-icon" fill="none" stroke="currentColor"
+                                                 stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
                                         </a>
                                         @if($other_order->isNew() AND $order->isNew())
-                                            <a class="btn" href="#">
-{{--                                            <a class="btn" href="{{route('orders.merge', ['order_id' => $order->id, 'merge_order_id' => $other_order->id])}}">--}}
+{{--                                            <a class="btn" href="#">--}}
+                                            <a class="open-modal inline-block p-2.5 mr-1 border text-green-400 border-green-400 transition-all duration-300 hover:bg-green-400 hover:text-white"
+                                               href="{{route('admin.orders.ajax.merge.confirm', [$order, $other_order])}}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 0 0 2.25-2.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v2.25A2.25 2.25 0 0 0 6 10.5Zm0 9.75h2.25A2.25 2.25 0 0 0 10.5 18v-2.25a2.25 2.25 0 0 0-2.25-2.25H6a2.25 2.25 0 0 0-2.25 2.25V18A2.25 2.25 0 0 0 6 20.25Zm9.75-9.75H18a2.25 2.25 0 0 0 2.25-2.25V6A2.25 2.25 0 0 0 18 3.75h-2.25A2.25 2.25 0 0 0 13.5 6v2.25a2.25 2.25 0 0 0 2.25 2.25Z" />
                                                 </svg>

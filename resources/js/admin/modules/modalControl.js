@@ -1,8 +1,13 @@
 import Post from "#/common/fetch/post.js";
-import Modal from '../../common/modal.js'
+import Modal from '#/common/modal.js'
+
+import redirect from "./shop/redirect.js";
 
 import create from "./shop/product/create.js";
 import edit from "./shop/product/edit.js";
+
+import blogPostCreate from "./blog/post/create.js";
+import blogPostEdit from "./blog/post/edit.js";
 
 import m_create from "./shop/modification/m_create.js";
 import m_edit from "./shop/modification/m_edit.js";
@@ -30,35 +35,45 @@ export default function modalControl(element) {
             });
 
             switch (modal.getModule()) {
+                case 'redirect':
+                    redirect(modal.setWidth('700px'));
+                    break;
                 case 'create':
-                    create(modal);
+                    create(modal.setWidth('1200px'));
                     break;
                 case 'edit':
-                    edit(modal);
+                    edit(modal.setWidth('1200px'));
+                    break;
+                case 'blogPostCreate':
+                    blogPostCreate(modal.setWidth('1200px'));
+                    break;
+                case 'blogPostEdit':
+                    blogPostEdit(modal.setWidth('1200px'));
                     break;
                 case 'addModificationForProduct':
-                    addModificationForProduct(modal);
+                    addModificationForProduct(modal.setWidth('700px'));
                     break;
                 case 'm_create':
-                    m_create(modal);
+                    m_create(modal.setWidth('700px'));
                     break;
                 case 'm_edit':
-                    m_edit(modal);
+                    m_edit(modal.setWidth('700px'));
                     break;
                 case 'deliveryUpdate':
-                    deliveryUpdate(modal);
+                    deliveryUpdate(modal.setWidth('700px'));
                     break;
                 case 'customerUpdate':
-                    customerUpdate(modal);
+                    customerUpdate(modal.setWidth('700px'));
                     break;
                 case 'createOrder':
-                    createOrder(modal);
+                    createOrder(modal.setWidth('700px'));
                     break;
                 case 'addItemOrder':
                     datatablesInit();
 
                     //    Навешиваем событие и отдаем в функцию обработчик что бы можно было отменить событие
                     //    (предотвращение клонирования событий)
+                    modal.setWidth('1200px');
                     modal.form().addEventListener('click', addItemOrder);
                     // modal.get().addEventListener('click', addItemOrder);
                     break;

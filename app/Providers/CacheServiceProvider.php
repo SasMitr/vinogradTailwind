@@ -31,7 +31,7 @@ class CacheServiceProvider extends ServiceProvider
     private function productEvent ()
     {
         $func = function() {
-            dispatch(new SitemapVinograd());
+//            dispatch(new SitemapVinograd());
             cache()->delete('siteMapHTML');
             cache()->delete('priceListHTML');
             cache()->delete('categorys_category');
@@ -59,7 +59,7 @@ class CacheServiceProvider extends ServiceProvider
     private function categoryEvent ()
     {
         $func = function() {
-            dispatch(new SitemapVinograd());
+//            dispatch(new SitemapVinograd());
             cache()->delete('siteMapHTML');
             cache()->delete('categorys_category');
             cache()->delete('categorys_selection');

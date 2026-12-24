@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Admin\Shop\Ignor;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\Shop\Ignore\UpdateIgnoreRequest;
+use App\Http\Requests\Admin\Shop\Ignore\CreateIgnoreRequest;
 use App\Models\Shop\Ignore;
+use App\Support\Transaction;
 use Illuminate\Http\Request;
 
 class UpdateIgnorController extends Controller
@@ -22,17 +23,24 @@ class UpdateIgnorController extends Controller
         return view('admin.shop.ignor.update', ['ignor' => $ignor]); // создать вид
     }
 
-    public function update(UpdateIgnoreRequest $request, Ignore $ignor)
+    public function update(CreateIgnoreRequest $request, Ignore $ignor)
     {
-        try {
+        $transaction = new Transaction();
+
+        $transaction->setAction(function ()  use ($request, $ignor) {
             $ignor->edit($request);
 
             return ($request->ajax())
-                ? ['success' => view('admin.shop.ignor.partials._tr', ['ignor' => $ignor])->render()]
+                ? [
+                    'success' => view('admin.shop.ignor.partials._tr', ['ignor' => $ignor])->render()
+                ]
                 : redirect()->route('admin.ignores.index');
+        });
 
-        } catch (\Exception $e) {
-            return ($request->ajax()) ?  ['errors' => $e->getMessage()] : back()->withErrors([$e->getMessage()]);
-        }
+        $transaction->setError(function (\Throwable $e) use ($request) {
+            return ($request->ajax()) ? ['errors' => $e->getMessage()] : back()->withErrors([$e->getMessage()]);
+        });
+
+        return $transaction->execute();
     }
 }

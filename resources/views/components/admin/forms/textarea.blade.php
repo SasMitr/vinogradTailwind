@@ -5,5 +5,5 @@
         {{$title}}
         {!! $requared !!}
     </label>
-    <textarea rows="5" name="{{$name}}" class="border border-gray-300 bg-gray-50 w-full px-3 py-2 text-gray-700 text-lg font-normal" id="{{$name}}" placeholder="{{$placeholder}}">{{$value}}</textarea>
+    <textarea rows="5" name="{{$name}}" class="border border-gray-300 bg-gray-50 w-full px-3 py-2 text-gray-700 text-lg font-normal" id="{{$name}}" placeholder="{{$placeholder}}">{!! $value !!}</textarea>
 </div>

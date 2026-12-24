@@ -6,8 +6,6 @@ use App\Casts\PriceCast;
 use App\Models\DTO\CustomerData;
 use App\Models\Shop\Collections\OrderCollection;
 use App\Models\Shop\Customer;
-use App\Models\Shop\DeliveryMethod;
-use App\Models\Shop\Profile;
 use App\Models\Shop\QueryBuilder\OrderQueryBuilder;
 use App\Models\Shop\User;
 use App\Status\Status;
@@ -16,11 +14,9 @@ use Illuminate\Database\Eloquent\Attributes\CollectedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Notifications\Notification;
-use Illuminate\Support\Facades\Auth;
 
 /**
  * @method static Order|OrderQueryBuilder $query
@@ -98,11 +94,6 @@ class Order extends Model
 
     ########## Relationships ################
 
-//    public function user()
-//    {
-//        return $this->hasMany(User::class);
-//    }
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -154,35 +145,6 @@ class Order extends Model
         $this->customerData = $customerData;
         $this->note = $note;
     }
-
-    public function get($id): Order
-    {
-        if (!$order = Order::with('items')->find($id)) {
-            throw new \RuntimeException('Order is not found.');
-        }
-        return $order;
-    }
-
-    public function orderSave(): void
-    {
-        if (!$this->save()) {
-            throw new \RuntimeException('Saving error.');
-        }
-    }
-
-    public function remove(): void
-    {
-        if (!$this->delete()) {
-            throw new \RuntimeException('Removing error.');
-        }
-    }
-
-//    public function isCompleted(): void
-//    {
-//        if ($this->isCompleted()) {
-//            throw new \RuntimeException('Заказ закрыт.');
-//        }
-//    }
 
 /////////////////
 
@@ -258,11 +220,6 @@ class Order extends Model
         return ($this->delivery?->method_id == 2 || $this->delivery?->method_id == 5 || $this->delivery?->method_id == 6);
     }
 
-    public function isBoxberrySent ()
-    {
-        return $this->delivery?->method_id == 7;
-    }
-
     public function isPickup ()
     {
         return $this->delivery?->method_id == 1;
@@ -304,8 +261,6 @@ class Order extends Model
 
     public function isGistoryFormed (): bool
     {
-//        dd(collect($this->statuses_json), Status::FORMED, collect($this->statuses_json)->contains('value', Status::FORMED));
-//        return array_search(Status::FORMED, array_column($order->statuses_json, 'value'));
         return collect($this->statuses_json)->contains('value', Status::FORMED);
     }
 
@@ -334,17 +289,14 @@ class Order extends Model
 
     public function routeNotificationForMail(Notification $notification): array|string
     {
-        return $this->customer['email'];
+        return $this->contact->email;
+//        return $this->customer['email'];
     }
 
     public function setTrackCode($code)
     {
         if ($code) {
             $this->track_code = $code;
-
-            if($this->isBoxberrySent()) {
-                $this->admin_note = $this->admin_note . ' ' . $code;
-            }
         }
     }
 

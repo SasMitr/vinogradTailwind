@@ -10,11 +10,15 @@ use App\Support\Transaction;
 
 class OrderDuplicateController extends Controller
 {
-    public function form(Order $order) :array
+    public function confirm(Order $order) :array
     {
         return [
             'success' => [
-                'body' => view('admin.shop.order.partials.order_duplicate_confirm', ['order' => $order])->render(),
+                'body' => view('admin.shop.order.partials.confirm', [
+                    'route' => route('admin.orders.ajax.duplicate.create', $order),
+                    'text' => 'Повторить заказ',
+                    'module' => 'createOrder'
+                ])->render(),
                 'header' => 'Повторить заказ'
             ]
         ];

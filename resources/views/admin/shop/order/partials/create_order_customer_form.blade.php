@@ -11,18 +11,19 @@
         value="{{ old('customer.email') }}"
         requared=' <span class="text-red-400">*</span>'
     />
+    <div id="customer_phone-block">
+        <x-admin.forms.input
+            name="customer[phone][0]"
+            title='Телефон'
+            value="{{ old('customer.phone') }}"
+            requared=' <span class="text-red-400">*</span>'
+        />
 
-    <x-admin.forms.input
-        name="customer[phone][]"
-        title='Телефон'
-        value="{{ old('customer.phone') }}"
-        requared=' <span class="text-red-400">*</span>'
-    />
-
-    <x-admin.forms.input
-        name="customer[phone][]"
-        title="Дополнительный Телефон"
-        value="{{ old('customer.other_phone') }}"
-    />
+        <x-admin.forms.input
+            name="customer[phone][1]"
+            title="Дополнительный Телефон"
+            value="{{ old('customer.other_phone') }}"
+        />
+    </div>
     <x-admin.forms.button text="Сохранить"/>
 </form>

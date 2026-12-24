@@ -4,7 +4,7 @@ import Post from "#/common/fetch/post.js";
 
 function customerUpdate(modal) {
     try {
-        modal.width = '800px';
+        // modal.width = '800px';
 
         let form = modal.form();
         form.addEventListener('submit', (e) => {

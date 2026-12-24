@@ -5,8 +5,9 @@ namespace App\Http\Controllers\Admin\Shop\Product;
 use App\Http\Controllers\Admin\Shop\Product\ViewModels\AdminProductViewModel;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Shop\Product\ProductRequest;
-use App\Jobs\ContentProcessing;
+use App\Jobs\ContentProcessingJob;
 use App\Models\Shop\Product;
+use App\Services\PostContentService;
 use Illuminate\Http\Request;
 
 class ProductCreateController extends Controller
@@ -33,7 +34,9 @@ class ProductCreateController extends Controller
             $product->toggleFeatured($request->get('is_featured'));
 
             $product->imageProcessing($request);
-            ContentProcessing::dispatch($product);
+//            ContentProcessingJob::dispatch($product);
+
+            (new PostContentService)->dispatch($product);
 
             return ($request->ajax())
                 ? [

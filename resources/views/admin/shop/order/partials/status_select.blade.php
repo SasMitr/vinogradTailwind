@@ -3,7 +3,7 @@
         <div class="border-r-0 border border-gray-300">
             {!! $order->statuses->name($order->current_status) !!}
         </div>
-        <select name="status" class="text-sm px-2 w-full border-gray-300" data-url="{{route('admin.orders.ajax.select_status', $order)}}">
+        <select name="status" class="text-sm px-2 w-full border border-gray-300" data-url="{{route('admin.orders.ajax.select_status', $order)}}">
             <option selected disabled hidden value="">Изменить</option>
             @foreach($order->statuses->allowedTransitions as $key => $value)
                 <option value="{{$key}}">{{$value}}</option>

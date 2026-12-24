@@ -2,9 +2,11 @@
 
 namespace App\Models\Blog;
 
+use App\Models\Blog\QueryBuilder\PostQueryBuilder;
 use App\Models\DTO\Meta;
 use App\Models\Shop\Comment;
-use App\Models\Site\User;
+use App\Models\Shop\QueryBuilder\OrderQueryBuilder;
+use App\Models\Shop\User;
 use App\Models\Traits\GalleryServais;
 use App\Models\Traits\HasSlug;
 use App\Models\Traits\ImageServais;
@@ -36,6 +38,11 @@ class Post extends Model
     protected $casts = [
         'meta' => 'array',
     ];
+
+    public function newEloquentBuilder($query): PostQueryBuilder
+    {
+        return new PostQueryBuilder($query);
+    }
 
 //==================================
 
@@ -72,28 +79,29 @@ class Post extends Model
 
 
 //======== Scopes ===================
-    public function scopeActive($query)
-    {
-        return $query->where('status', 0);
-
-    }
-
-    public function scopeSort($query, $sort = false)
-    {
-        return $sort
-            ? $query->orderBy($sort['field'], $sort['order_by'])
-            : $query->orderBy('id', 'desc');
-    }
+//    public function scopeActive($query)
+//    {
+//        return $query->where('status', 0);
+//
+//    }
+//
+//    public function scopeSort($query, $sort = false)
+//    {
+//        return $sort
+//            ? $query->orderBy($sort['field'], $sort['order_by'])
+//            : $query->orderBy('id', 'desc');
+//    }
 
 //============ Actions ===========================
     public static function add($fields)
     {
+//        dd($fields->meta);
         $post = new static;
         $post->fill($fields->all());
         $post->author()->associate(Auth::user());
         $post->date_add = time();
         $post->date_edit = time();
-        $post->meta = new Meta($fields, $fields['name']);
+        $post->meta = Meta::fromRequest($fields);
         $post->save();
 
         return $post;
@@ -103,7 +111,7 @@ class Post extends Model
     {
         $this->fill($fields->all());
         $this->date_edit = time();
-        $this->meta = new Meta($fields, $fields['name']);
+        $this->meta = Meta::fromRequest($fields);
         $this->save();
     }
 

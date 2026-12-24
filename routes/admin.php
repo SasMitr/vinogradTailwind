@@ -1,8 +1,15 @@
 <?php
 
-use App\Http\Controllers\Admin\Blog\BlogCategoryController;
-use App\Http\Controllers\Admin\Blog\BlogCommentController;
-use App\Http\Controllers\Admin\Blog\BlogPostController;
+use App\Http\Controllers\Admin\Blog\Category\BlogCategoryController;
+use App\Http\Controllers\Admin\Blog\Comment\BlogCommentController;
+use App\Http\Controllers\Admin\Blog\Post\BlogPostCreateController;
+use App\Http\Controllers\Admin\Blog\Post\BlogPostDeleteController;
+use App\Http\Controllers\Admin\Blog\Post\BlogPostUpdateController;
+use App\Http\Controllers\Admin\Blog\Post\BlogPostFeaturedController;
+use App\Http\Controllers\Admin\Blog\Post\BlogPostIndexController;
+use App\Http\Controllers\Admin\Blog\Post\BlogPostShowController;
+use App\Http\Controllers\Admin\Blog\Post\BlogPostStatusController;
+use App\Http\Controllers\Admin\Print\PrintsController;
 use App\Http\Controllers\Admin\Shop\Category\CategoryIndexController;
 use App\Http\Controllers\Admin\Shop\CKeditor\CKeditorUploadImageController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardIndexController;
@@ -22,29 +29,33 @@ use App\Http\Controllers\Admin\Shop\Modification\UpdateModificationController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\AddModificationProductController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\CreateModificationProductController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\UpdateModificationProductController;
-use App\Http\Controllers\Admin\Shop\Order\OrderCreateController;
-use App\Http\Controllers\Admin\Shop\Order\OrderDuplicateController;
 use App\Http\Controllers\Admin\Shop\Order\OrderCopyController;
+use App\Http\Controllers\Admin\Shop\Order\OrderCreateController;
+use App\Http\Controllers\Admin\Shop\Order\OrderDeleteController;
+use App\Http\Controllers\Admin\Shop\Order\OrderDuplicateController;
 use App\Http\Controllers\Admin\Shop\Order\OrderIndexController;
+use App\Http\Controllers\Admin\Shop\Order\OrdersAdminNoteController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersCurrencyController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersCustomerUpdateController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersDateBuildController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersDeliveryUpdateController;
 use App\Http\Controllers\Admin\Shop\Order\OrderSendMessageController;
 use App\Http\Controllers\Admin\Shop\Order\OrderShowController;
-use App\Http\Controllers\Admin\Shop\Order\OrdersAdminNoteController;
+use App\Http\Controllers\Admin\Shop\Order\OrdersMergeController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersSelectStatusController;
 use App\Http\Controllers\Admin\Shop\Order\OrdersTreckCodeController;
 use App\Http\Controllers\Admin\Shop\OrderItem\OrderItemAddController;
 use App\Http\Controllers\Admin\Shop\OrderItem\OrderItemUpdateController;
 use App\Http\Controllers\Admin\Shop\Product\ProductCommentsIndexController;
 use App\Http\Controllers\Admin\Shop\Product\ProductCreateController;
+use App\Http\Controllers\Admin\Shop\Product\ProductExcelController;
 use App\Http\Controllers\Admin\Shop\Product\ProductIndexController;
 use App\Http\Controllers\Admin\Shop\Product\ProductRemoveImgGallery;
 use App\Http\Controllers\Admin\Shop\Product\ProductResetCatalogController;
 use App\Http\Controllers\Admin\Shop\Product\ProductSimilarController;
 use App\Http\Controllers\Admin\Shop\Product\ProductToggleStatusController;
 use App\Http\Controllers\Admin\Shop\Product\ProductUpdateController;
+use App\Http\Controllers\Admin\Shop\User\UserOrdersController;
 use App\Http\Controllers\Admin\Shop\User\UsersIndexController;
 use App\Http\Controllers\SupportController;
 use App\Http\Middleware\OrderIsNotClose;
@@ -106,9 +117,40 @@ Route::as('category.')->prefix('category')->group(function () {
 });
 
 Route::as('blog.')->prefix('blog')->group(function () {
-    Route::get('/posts', BlogPostController::class)->name('posts');
-    Route::get('/category', BlogCategoryController::class)->name('categories');
-    Route::get('/comments', BlogCommentController::class)->name('comments');
+
+    // Статьи: admin.blog.posts.*
+    Route::as('posts.')->prefix('posts')->group(function () {
+        Route::get('/', BlogPostIndexController::class)->name('index');
+
+        // Просмотр статьи
+        Route::get('/show/{post}', BlogPostShowController::class)->name('show');
+
+        // Создание статьи
+        Route::get('/create', [BlogPostCreateController::class, 'form'])->name('create.form');
+        Route::post('/create', [BlogPostCreateController::class, 'create'])->name('create');
+
+        // Редактирование статьи
+        Route::get('/edit/{post}', [BlogPostUpdateController::class, 'form'])->name('edit.form');
+        Route::patch('/edit/{post}', [BlogPostUpdateController::class, 'edit'])->name('edit');
+
+        // Удаление статьи
+        Route::delete('/delete/{post}', BlogPostDeleteController::class)->name('delete');
+
+        // AJAX-переключатели
+        Route::get('/ajax/status/{post}', BlogPostStatusController::class)->name('ajax.status');
+//        Route::patch('/ajax/featured/{post}', BlogPostFeaturedController::class)->name('ajax.featured');
+    });
+
+    // Категории: admin.blog.categories.*
+    Route::as('categories.')->prefix('categories')->group(function () {
+        Route::get('/', BlogCategoryController::class)->name('index');
+    });
+
+    // Комментарии: admin.blog.comments.*
+    Route::as('comments.')->prefix('comments')->group(function () {
+        Route::get('/', BlogCommentController::class)->name('index');
+    });
+
 });
 
 Route::as('orders.')->prefix('orders')->group(function () {
@@ -121,6 +163,15 @@ Route::as('orders.')->prefix('orders')->group(function () {
 
         Route::get('/create-order/{status}', [OrderCreateController::class, 'form'])->name('create-order.form');
         Route::patch('/create-order/{status}', [OrderCreateController::class, 'create'])->name('create-order');
+
+        Route::get('/duplicate/{order}', [OrderDuplicateController::class, 'confirm'])->name('duplicate.confirm');
+        Route::patch('/duplicate/{order}', [OrderDuplicateController::class, 'create'])->name('duplicate.create');
+
+        Route::get('/merge/{targetOrder}/source/{sourceOrder}', [OrdersMergeController::class, 'confirm'])->name('merge.confirm');
+        Route::patch('/merge/{targetOrder}/source/{sourceOrder}', [OrdersMergeController::class, 'create'])->name('merge.create');
+
+        Route::get('/remove/order/{order}', [OrderDeleteController::class, 'confirm'])->name('remove.confirm');
+        Route::patch('/remove/order/{order}', [OrderDeleteController::class, 'remove'])->name('remove');
 
         Route::middleware(OrderIsNotClose::class)->group(function () {
             Route::patch('/date_build/{order}', OrdersDateBuildController::class)->name('date_build');
@@ -143,9 +194,6 @@ Route::as('orders.')->prefix('orders')->group(function () {
             Route::get('/order-item-add/{order}', [OrderItemAddController::class, 'show'])->name('order_item_add_form');
             Route::patch('/order-item-add/{order}', [OrderItemAddController::class, 'add'])->name('order_item_add');
 
-            Route::get('/duplicate/{order}', [OrderDuplicateController::class, 'form'])->name('duplicate.form');
-            Route::patch('/duplicate/{order}', [OrderDuplicateController::class, 'create'])->name('duplicate.create');
-
             Route::post('/order-send-message/{order}', OrderSendMessageController::class)->name('order_send_message');
         });
     });
@@ -157,6 +205,8 @@ Route::as('messages.')->prefix('messages')->group(function () {
 
 Route::as('users.')->prefix('users')->group(function () {
     Route::get('/', UsersIndexController::class)->name('index');
+
+    Route::get('/orders/{user}', UserOrdersController::class)->name('orders');
 });
 
 Route::as('ignores.')->prefix('ignores')->group(function () {
@@ -173,10 +223,18 @@ Route::as('ignores.')->prefix('ignores')->group(function () {
     Route::patch('/update/{ignor}', [UpdateIgnorController::class, 'update'])->name('update');
 });
 
-//Route::as('repeat.')->prefix('repeat')->group(function () {
-//    Route::get('/{order_id}', [OrderDuplicateController::class, 'form'])->name('form');
-//    Route::patch('/add', [OrderDuplicateController::class, 'create'])->name('create');
-//});
+Route::as('excel.')->prefix('excel')->group(function () {
+    Route::as('product.')->prefix('product')->group(function () {
+        Route::get('/', [ProductExcelController::class, 'index'])->name('index');
+        Route::get('/export', [ProductExcelController::class, 'export'])->name('export');
+        Route::post('/import', [ProductExcelController::class, 'import'])->name('import');
+    });
+});
+
+Route::as('print.')->prefix('print')->group(function () {
+    Route::get('/order/{order}', [PrintsController::class, 'printOrder'])->name('order');
+    Route::get('/order/cn-22/{order}', [PrintsController::class, 'cn22'])->name('cn-22');
+});
 
 Route::as('ckeditor.')->prefix('ckeditor')->group(function () {
     Route::post('/upload-image', CKeditorUploadImageController::class)->name('upload.image');

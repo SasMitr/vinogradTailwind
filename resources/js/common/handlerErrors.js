@@ -6,7 +6,7 @@ export function errorFormField (selector, items, form)
         selector = selector.split('[').join('_').split(']').join('');
 
         if(items){
-            let errorsBlock = getErrorsList(selector + '-block', items);
+            let errorsBlock = getErrorsList(items);
             form.querySelector('#' + selector + '-block').append(errorsBlock);
             input.classList.add('border-red-400');
         }
@@ -16,7 +16,6 @@ export function errorFormField (selector, items, form)
 export function errorsHandler(errors, form)
 {
     if (!errors) return;
-    const fieldList = Object.keys(errors);
 
     document.querySelectorAll('.errors-item').forEach((errorList) => {
         // Находим инпут внутри общего родителя (<div id="...-block">)
@@ -30,6 +29,7 @@ export function errorsHandler(errors, form)
         errorList.remove();
     });
 
+    const fieldList = Object.keys(errors);
     for (let item in fieldList) {
 
         const field = fieldList[item];
@@ -40,15 +40,18 @@ export function errorsHandler(errors, form)
     }
 }
 
-function getErrorsList(className, items)
+function getErrorsList(items)
 {
     const ul = document.createElement('ul');
-    ul.classList.add(className, 'errors-item', 'text-sm', 'text-red-600', 'space-y-1', 'mt-2');
+    ul.classList.add('errors-item', 'text-sm', 'text-red-600', 'space-y-1', 'mt-2');
+
     let li = null;
+
     items.forEach(function(item) {
         li = document.createElement('li');
         li.textContent = item;
         ul.appendChild(li);
     });
+
     return ul;
 }

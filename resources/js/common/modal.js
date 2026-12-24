@@ -2,11 +2,14 @@ import * as UI from "./UI.js";
 
 export default class Modal
 {
-    width = '1200px';
-
     constructor() {
         this.modal = UI.modal();
         this.show();
+    }
+
+    setWidth(width) {
+        this.modal.querySelector('.modal-card').style.maxWidth = width;
+        return this;
     }
 
     get () {
@@ -14,7 +17,6 @@ export default class Modal
     }
 
     form () {
-        this.modal.querySelector('.modal-card').style.maxWidth = this.width;
         return this.modal.querySelector('form');
     }
 

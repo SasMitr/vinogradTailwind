@@ -58,7 +58,8 @@ class OrderCustomerUpdateRequest extends FormRequest
             // Может быть пустым массивом (0 номеров), если есть email.
             // Если email нет — required_without потребует непустой массив.
             'customer.phone'       => ['nullable', 'required_without:customer.email', 'array'],
-            'customer.phone.*'     => ['string', 'max:15', 'min:9','distinct'],
+//            'customer.phone.*'     => ['string', 'max:15', 'min:9', 'regex:/^(?:(?:375|80|0)?(?:25|29|33|44)\d{7}|(?:7|8|0)?9\d{9})$/', 'distinct'],
+          'customer.phone.*'     => ['string', 'max:15', 'min:9', 'regex:/^(?:(?:375|80|0)?(?:25|29|33|44)\d{7}|(?:7|8)?9\d{9})$/', 'distinct'],
 
             'customer.address'     => ['nullable', 'string', 'max:255'],
             'customer.postal_code' => ['nullable', 'string', 'max:6'],
@@ -73,6 +74,7 @@ class OrderCustomerUpdateRequest extends FormRequest
             'customer.email.email'             => 'Введите корректный адрес электронной почты.',
             'customer.phone.required_without'  => 'Укажите хотя бы один номер телефона или email.',
             'customer.phone.min'               => 'Необходимо указать минимум один номер телефона.',
+            'customer.phone.*.regex'           => 'Введите корректный мобильный номер Беларуси или России.',
             'customer.phone.*.distinct'        => 'Номера телефонов не должны дублироваться.',
         ];
     }

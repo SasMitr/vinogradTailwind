@@ -10,7 +10,6 @@
         </thead>
         <tbody class="text-gray invoice-table">
         @foreach ($items as $item)
-            @php $item->setRelation('order', $order) @endphp
             <tr class="{{$item->availability < 0 ? 'bg-red-50' : ''}}">
                 <td>
                     <strong>{{$item->product_name}}</strong><br>
@@ -88,11 +87,17 @@
     </div>
 </div>
 <div class="w-full h-[2px] my-5 bg-gray/10"></div>
-<div class="flex sm:flex-row flex-col items-start gap-5 flex-wrap print:hidden">
+<div class="flex sm:flex-row flex-col items-start gap-5 flex-wrap">
     <div class="flex-1">
         <button type="button"
-                class="btn bg-gray/10 border border-gray/10 rounded-md transition-all duration-300 hover:bg-gray/[0.15] hover:border-gray/[0.15]">
-            Cancel
+                data-url="{{route('admin.print.order', $order)}}"
+                class="print-out p-2 transition-all duration-300 hover:bg-blue-50 cursor-pointer border border-gray-300">
+            Распечатать заказ
+        </button>
+        <button type="button"
+                data-url="{{route('admin.print.cn-22', $order)}}"
+                class="print-out p-2 transition-all duration-300 hover:bg-blue-50 cursor-pointer border border-gray-300">
+            Распечатать CN-22
         </button>
     </div>
     <div class="flex-1 max-w-[358px] flex justify-end items-center gap-2.5 flex-wrap">

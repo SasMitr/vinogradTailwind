@@ -3,11 +3,16 @@
 namespace App\Models\Shop\Order;
 
 use App\Casts\PriceCast;
+use App\Models\Shop\Modification;
 use App\Models\Shop\ModificationProduct;
 use App\Models\Shop\Product;
+use App\Models\Shop\QueryBuilder\OrderItemQueryBuilder;
 use App\Services\OrderService;
 use App\Support\ValueObjects\Price;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class OrderItem extends Model
 {
@@ -19,6 +24,12 @@ class OrderItem extends Model
         'price' => PriceCast::class
     ];
 
+    public function newEloquentBuilder($query): OrderItemQueryBuilder
+    {
+        return new OrderItemQueryBuilder($query);
+    }
+
+//----Relations------------
     public function product()
     {
         return $this->belongsTo(Product::class);
@@ -33,6 +44,9 @@ class OrderItem extends Model
     {
         return $this->belongsTo(Order::class);
     }
+//-----------------
+
+
 
     public static function create($order_id, ModificationProduct $modification, $price, $quantity)
     {
@@ -61,7 +75,8 @@ class OrderItem extends Model
 
     public static function getOrderSortedByItems ($order)
     {
-        $items = self::getOrderItems($order);
+        $items = self::getOrderItems1($order);
+//        $items = self::getOrderItems($order);
 
         if (!in_array($order->current_status, [1, 8])) {
             return $items;
@@ -87,32 +102,65 @@ class OrderItem extends Model
         });
     }
 
-    public static function getOrderItems ($order)
+//    public static function getOrderItems (Order $order)
+//    {
+//        return self::query()->
+//        leftJoin('vinograd_products as prod', function ($join) {
+//            $join->on('prod.id', '=', 'vinograd_order_items.product_id');
+//        })->
+//        rightJoin('vinograd_product_modifications as prod_mod', function ($join) {
+//            $join->on('prod_mod.id', '=', 'vinograd_order_items.modification_id');
+//        })->
+//        rightJoin('vinograd_modifications as mod', function ($join) {
+//            $join->on('mod.id', '=', 'prod_mod.modification_id');
+//        })->
+//        select(
+//            'vinograd_order_items.id',
+//            'vinograd_order_items.order_id',
+//            'prod.name as product_name',
+//            'prod.id as product_id',
+//            'mod.name as modification_name',
+//            'mod.id as modification_id',
+//            'vinograd_order_items.price as price',
+//            'vinograd_order_items.quantity as quantity'
+//        )->
+//        selectRaw('1 as `availability`')->
+//        where('order_id', $order->id)->
+//        orderBy('product_name')->
+////        with('order:id,currency')->
+//        get()->
+//        each(fn ($item) => $item->setRelation('order', $order));
+//    }
+
+    public static function getOrderItems1(Order $order): Collection
     {
-        return self::query()->
-        leftJoin('vinograd_products as prod', function ($join) {
-            $join->on('prod.id', '=', 'vinograd_order_items.product_id');
-        })->
-        rightJoin('vinograd_product_modifications as prod_mod', function ($join) {
-            $join->on('prod_mod.id', '=', 'vinograd_order_items.modification_id');
-        })->
-        rightJoin('vinograd_modifications as mod', function ($join) {
-            $join->on('mod.id', '=', 'prod_mod.modification_id');
-        })->
-        select(
-            'vinograd_order_items.id',
-            'vinograd_order_items.order_id',
-            'prod.name as product_name',
-            'prod.id as product_id',
-            'mod.name as modification_name',
-            'mod.id as modification_id',
-            'vinograd_order_items.price as price',
-            'vinograd_order_items.quantity as quantity'
-        )->
-        selectRaw('1 as `availability`')->
-        where('order_id', $order->id)->
-        orderBy('product_name')->
-//        with('order:id,currency')->
-        get();
+        // Кэшируем справочник модификаций: [1 => 'Черенки', 3 => 'Саженцы']
+        $modifications = Modification::getModificationsFromCache();
+
+        $items = self::query()
+            ->leftJoin('vinograd_products as prod', 'prod.id', '=', 'vinograd_order_items.product_id')
+            ->leftJoin('vinograd_product_modifications as prod_mod', 'prod_mod.id', '=', 'vinograd_order_items.modification_id')
+            ->where('vinograd_order_items.order_id', $order->id)
+            ->select([
+                'vinograd_order_items.id',
+                'vinograd_order_items.order_id',
+                'vinograd_order_items.product_id',
+                'prod.name as product_name',
+                'prod_mod.modification_id',
+                'vinograd_order_items.price',
+                'vinograd_order_items.quantity',
+                DB::raw('1 as availability'),
+            ])
+            ->orderBy('prod.name')
+            ->get()
+            ->each(function (self $item) use ($order, $modifications) {
+                $item->setAttribute('modification_name', $modifications[$item->modification_id] ?? null);
+                $item->setRelation('order', $order);
+            });
+
+        // Привязываем коллекцию к самому заказу, чтобы $order->items не делал повторный SQL-запрос
+//        $order->setRelation('items', $items);
+
+        return $items;
     }
 }

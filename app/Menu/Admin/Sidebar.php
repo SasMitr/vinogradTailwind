@@ -51,9 +51,9 @@ class Sidebar
                 ],
                 'blog' => [
                     'Блог' => [
-                        'Посты' => route('admin.blog.posts'),
-                        'Категории' => route('admin.blog.categories'),
-                        'Комментарии' => route('admin.blog.comments')
+                        'Посты' => route('admin.blog.posts.index'),
+                        'Категории' => route('admin.blog.categories.index'),
+                        'Комментарии' => route('admin.blog.comments.index')
                     ]
                 ],
                 'separator' => 'Apps',
@@ -71,6 +71,9 @@ class Sidebar
                 ],
                 'ignores' => [
                     'Заблокированные' => route('admin.ignores.index')
+                ],
+                'excel' => [
+                    'Обновление каталога' => route('admin.excel.product.index')
                 ]
             ]
         );

@@ -3,8 +3,8 @@
 namespace App\Models\Shop;
 
 use App\Models\Blog\Post;
-use App\Models\Site\User;
-use App\Models\Site\UserComment;
+use App\Models\Shop\User;
+use App\Models\Shop\UserComment;
 use Auth;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;

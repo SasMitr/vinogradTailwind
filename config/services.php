@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'yandex_metrika' => [
+        'token' => env('YANDEX_METRIKA_TOKEN'),
+        'counter_id' => env('YANDEX_METRIKA_COUNTER_ID'),
+        'notify_email' => env('MAIL_FROM_ADDRESS'),
+    ],
+
 ];

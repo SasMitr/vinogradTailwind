@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\Shop\ModificationProduct;
 use App\Models\Shop\Order\Order;
+use App\Models\Shop\Order\OrderItem;
 use Illuminate\Database\Eloquent\Collection;
 
 readonly class ModificationProductService
@@ -28,17 +30,18 @@ readonly class ModificationProductService
         }
     }
 
-    public function remove($order): void
+    public function remove(): void
     {
-//        if (!$order->isCompleted() || !$order->isPreliminsry() || !$order->isCancelled() || !$order->isCancelledByCustomer()) {
-//            foreach ($order->items as $item){
-//                $this->returnQuantity($item, $item->quantity);
-//                $this->returnInStock($item, $item->quantity);
-//            }
-//        }
+        if (!$this->order->isCompleted() && !$this->order->isPreliminsry() && !$this->order->isCancelled() && !$this->order->isCancelledByCustomer()) {
+            foreach ($this->order->items as $item){
+                $this->returnQuantity($item, $item->quantity);
+                $this->returnInStock($item, $item->quantity);
+                $item->modification->save();
+            }
+        }
     }
 
-    private function returnQuantity($item, $quantity): void
+    private function returnQuantity(OrderItem $item, $quantity): void
     {
         $item->modification->returnQuantity($quantity);
     }

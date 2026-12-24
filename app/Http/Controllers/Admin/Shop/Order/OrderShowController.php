@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin\Shop\Order;
 use App\Http\Controllers\Controller;
 use App\Models\Shop\Order\Order;
 use App\Models\Shop\Order\OrderItem;
-use App\Models\Shop\Product;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
 

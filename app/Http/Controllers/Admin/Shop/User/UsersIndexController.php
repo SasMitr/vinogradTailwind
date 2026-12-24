@@ -10,8 +10,8 @@ class UsersIndexController extends Controller
 {
     public function __invoke(?string $status = null) :View
     {
-        return view('admin.shop.user.index', [
-            'users' => User::query()->paginate(15)
+        return view('admin.user.index', [
+            'users' => User::query()->with('profile')->paginate(15)
         ]);
     }
 }

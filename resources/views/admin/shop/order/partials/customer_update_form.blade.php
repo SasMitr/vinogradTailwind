@@ -16,8 +16,7 @@
             />
         </div>
 
-        <div class="grid gap-5">
-
+        <div class="grid gap-5"  id="customer_phone-block">
             @foreach($order->contact->phone as $index => $phone)
                 <x-admin.forms.input
                     name="customer[phone][{{$index}}]"

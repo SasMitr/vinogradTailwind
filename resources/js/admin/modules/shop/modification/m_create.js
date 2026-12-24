@@ -4,7 +4,7 @@ import * as toastr from "#/common/toastr.js";
 
 function m_create(modal) {
     try {
-        modal.width = '700px';
+        // modal.width = '700px';
 
         let form = modal.form();
         form.addEventListener('submit', (e) => {
