@@ -44,7 +44,7 @@ class Sidebar
                         'Каталог' => route('admin.product.index'),
                         'Модификации' => route('admin.modification.index'),
                         'Категории' => route('admin.category.index'),
-                        'Комментарии' => route('admin.product.comment.index'),
+                        'Комментарии' => route('admin.comments.index', ['type' => 'product']),
                         'Слайдер' => 'https://tailwind/admins',
                         'Страницы' => 'https://tailwind/admins'
                     ]
@@ -53,7 +53,7 @@ class Sidebar
                     'Блог' => [
                         'Посты' => route('admin.blog.posts.index'),
                         'Категории' => route('admin.blog.categories.index'),
-                        'Комментарии' => route('admin.blog.comments.index')
+                        'Комментарии' => route('admin.comments.index', ['type' => 'post'])
                     ]
                 ],
                 'separator' => 'Apps',

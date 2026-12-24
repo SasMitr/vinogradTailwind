@@ -3,6 +3,7 @@
 namespace App\Models\Shop;
 
 use App\Http\Requests\Admin\Shop\Product\ProductRequest;
+use App\Models\Comment\Comment;
 use App\Models\DTO\Meta;
 use App\Models\DTO\ProductProps;
 use App\Models\Shop\QueryBuilder\ProductQueryBuilder;

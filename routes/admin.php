@@ -1,6 +1,11 @@
 <?php
 
-use App\Http\Controllers\Admin\Blog\Category\BlogCategoryController;
+use App\Http\Controllers\Admin\Blog\Category\BlogCategoryCreateController;
+use App\Http\Controllers\Admin\Blog\Category\BlogCategoryDeleteController;
+use App\Http\Controllers\Admin\Blog\Category\BlogCategoryIndexController;
+use App\Http\Controllers\Admin\Blog\Category\BlogCategoryShowController;
+use App\Http\Controllers\Admin\Blog\Category\BlogCategoryStatusController;
+use App\Http\Controllers\Admin\Blog\Category\BlogCategoryUpdateController;
 use App\Http\Controllers\Admin\Blog\Comment\BlogCommentController;
 use App\Http\Controllers\Admin\Blog\Post\BlogPostCreateController;
 use App\Http\Controllers\Admin\Blog\Post\BlogPostDeleteController;
@@ -9,6 +14,11 @@ use App\Http\Controllers\Admin\Blog\Post\BlogPostFeaturedController;
 use App\Http\Controllers\Admin\Blog\Post\BlogPostIndexController;
 use App\Http\Controllers\Admin\Blog\Post\BlogPostShowController;
 use App\Http\Controllers\Admin\Blog\Post\BlogPostStatusController;
+use App\Http\Controllers\Admin\Comment\CommentDeleteController;
+use App\Http\Controllers\Admin\Comment\CommentEditController;
+use App\Http\Controllers\Admin\Comment\CommentIndexController;
+use App\Http\Controllers\Admin\Comment\CommentShowController;
+use App\Http\Controllers\Admin\Comment\CommentToggleStatusController;
 use App\Http\Controllers\Admin\Print\PrintsController;
 use App\Http\Controllers\Admin\Shop\Category\CategoryIndexController;
 use App\Http\Controllers\Admin\Shop\CKeditor\CKeditorUploadImageController;
@@ -143,14 +153,41 @@ Route::as('blog.')->prefix('blog')->group(function () {
 
     // Категории: admin.blog.categories.*
     Route::as('categories.')->prefix('categories')->group(function () {
-        Route::get('/', BlogCategoryController::class)->name('index');
-    });
+        Route::get('/', BlogCategoryIndexController::class)->name('index');
 
-    // Комментарии: admin.blog.comments.*
-    Route::as('comments.')->prefix('comments')->group(function () {
-        Route::get('/', BlogCommentController::class)->name('index');
-    });
+        // Просмотр категории
+        Route::get('/show/{category}', BlogCategoryShowController::class)->name('show');
 
+        // Создание категории
+        Route::get('/create', [BlogCategoryCreateController::class, 'form'])->name('create.form');
+        Route::post('/create', [BlogCategoryCreateController::class, 'create'])->name('create');
+
+        // Редактирование категории
+        Route::get('/edit/{category}', [BlogCategoryUpdateController::class, 'form'])->name('edit.form');
+        Route::patch('/edit/{category}', [BlogCategoryUpdateController::class, 'edit'])->name('edit');
+
+        // Удаление категории
+        Route::get('/delete/{category}', [BlogCategoryDeleteController::class, 'confirm'])->name('delete.confirm');
+        Route::patch('/delete/{category}', [BlogCategoryDeleteController::class, 'remove'])->name('delete');
+
+        // AJAX-переключатель статуса
+        Route::get('/ajax/status/{category}', BlogCategoryStatusController::class)->name('ajax.status');
+    });
+});
+
+// Комментарии (унифицированные: статьи + товары): admin.comments.*
+Route::as('comments.')->prefix('comments')->group(function () {
+    Route::get('/', CommentIndexController::class)->name('index');
+
+    Route::get('/toggle-status/{comment}', CommentToggleStatusController::class)->name('toggle.status');
+
+    Route::get('/delete/{comment}', [CommentDeleteController::class, 'confirm'])->name('delete.confirm');
+    Route::patch('/delete/{comment}', [CommentDeleteController::class, 'remove'])->name('delete');
+
+    Route::get('/edit/{comment}', [CommentEditController::class, 'form'])->name('edit.form');
+    Route::patch('/edit/{comment}', [CommentEditController::class, 'update'])->name('edit');
+
+    Route::get('/show/{comment}', CommentShowController::class)->name('show');
 });
 
 Route::as('orders.')->prefix('orders')->group(function () {

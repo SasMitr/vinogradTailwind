@@ -15,7 +15,7 @@ class Category extends Model
 
     protected $table = 'vinograd_blog_category';
     public $timestamps = false;
-    protected $fillable = ['name','title', 'slug', 'content', 'meta_key', 'meta_desc'];
+    protected $fillable = ['name', 'title', 'slug', 'content', 'meta_key', 'meta_desc'];
 
     //======== Relationships ================
     public function posts()
@@ -35,23 +35,39 @@ class Category extends Model
     }
 
     //======================================
-    public static function add($fields)
+    public static function add(array $fields)
     {
         $category = new static;
-        $category->name = $fields['name'];
-        $category->title = $fields['title'];
-        $category->content = $fields['content'] ?: $fields['title'];
-        $category->meta_key = $fields['meta_key'] ?: $fields['title'];
-        $category->meta_desc = $fields['meta_desc'] ?: $fields['title'];
-
+        $category->fill($fields);
+        $category->fillSeoDefaults();
         $category->save();
 
         return $category;
     }
 
-    public function edit($fields)
+    public function edit(array $fields)
     {
+        if (empty($fields['slug'])) {
+            unset($fields['slug']);
+        }
+
         $this->fill($fields);
+        $this->fillSeoDefaults();
+        $this->save();
+
+        return $this;
+    }
+
+    private function fillSeoDefaults(): void
+    {
+        $this->content = $this->content ?: $this->title;
+        $this->meta_key = $this->meta_key ?: $this->title;
+        $this->meta_desc = $this->meta_desc ?: $this->title;
+    }
+
+    public function toggleStatus(): void
+    {
+        $this->status = (int) $this->status === 0 ? 1 : 0;
         $this->save();
     }
 

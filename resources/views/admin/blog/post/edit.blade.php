@@ -21,13 +21,3 @@
         @include('admin.blog.post.partials._form', ['post' => $post, 'categories' => $categories])
     </div>
 @endsection
-
-@section('scripts')
-    <script src="/js/ckeditor/ckeditor.js"></script>
-    <script>
-        if (typeof CKEDITOR !== 'undefined') {
-            CKEDITOR.replace('content', { height: 400 });
-            CKEDITOR.replace('description');
-        }
-    </script>
-@endsection

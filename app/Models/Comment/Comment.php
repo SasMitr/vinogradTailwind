@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Models\Shop;
+namespace App\Models\Comment;
 
 use App\Models\Blog\Post;
+use App\Models\Comment\QueryBuilder\CommentQueryBuilder;
+use App\Models\Shop\Product;
 use App\Models\Shop\User;
 use App\Models\Shop\UserComment;
 use Auth;
@@ -15,7 +17,17 @@ class Comment extends Model
 
     protected $table = 'vinograd_comments';
     public $timestamps = false;
-    protected $fillable = ['text', 'product_id', 'post_id', 'parent_id'];
+    protected $fillable = [
+        'text',
+        'product_id',
+        'post_id',
+        'parent_id',
+    ];
+
+    public function newEloquentBuilder($query): CommentQueryBuilder
+    {
+        return new CommentQueryBuilder($query);
+    }
 
     //======== Relationships ================
     public function product()
@@ -85,6 +97,16 @@ class Comment extends Model
     public function remove()
     {
         $this->delete();
+    }
+
+    public function getAuthorName(): string
+    {
+        return $this->author?->name ?? $this->commentAuthor?->name ?? 'Гость';
+    }
+
+    public function getAuthorEmail(): ?string
+    {
+        return $this->author?->email ?? $this->commentAuthor?->email;
     }
 
     public static function getNewCommentsCount($model)

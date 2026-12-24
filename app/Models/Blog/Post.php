@@ -3,9 +3,8 @@
 namespace App\Models\Blog;
 
 use App\Models\Blog\QueryBuilder\PostQueryBuilder;
+use App\Models\Comment\Comment;
 use App\Models\DTO\Meta;
-use App\Models\Shop\Comment;
-use App\Models\Shop\QueryBuilder\OrderQueryBuilder;
 use App\Models\Shop\User;
 use App\Models\Traits\GalleryServais;
 use App\Models\Traits\HasSlug;

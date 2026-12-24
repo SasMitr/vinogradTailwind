@@ -34,16 +34,14 @@ function edit(modal) {
 
             response.success = function () {
                 const row = document.querySelector('#row_' + id);
-                console.log(row);
-                if (row) {
-                    row.innerHTML = response.data.success;
-                    modal.hide();
-                    toastr.success('Обновления успешно сохранены!');
-                } else {
-                    modal.hide();
-                    toastr.success('Обновления успешно сохранены!');
-                    window.location.reload();
-                }
+
+                modal.hide();
+                toastr.success('Обновления успешно сохранены!');
+                row
+                    ? row.innerHTML = response.data.success
+                    : setTimeout(() => {
+                            window.location.reload();
+                        }, 2000);
             };
 
             response.error = function () {
