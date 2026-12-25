@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Blog\Post;
 
 use App\Http\Controllers\Controller;
 use App\Models\Blog\Post;
+use App\Services\PostContentService;
 use Illuminate\View\View;
 
 class BlogPostShowController extends Controller
@@ -19,6 +20,12 @@ class BlogPostShowController extends Controller
             ->limit(10)
             ->get();
 
-        return view('admin.blog.post.show', compact('post', 'comments'));
+        $contents = cache()->get($post->classNameByIDForCache());
+
+        if (empty($contents)) {
+            $contents = (new PostContentService)->contents($post);
+        }
+
+        return view('admin.blog.post.show', compact('post', 'comments', 'contents'));
     }
 }

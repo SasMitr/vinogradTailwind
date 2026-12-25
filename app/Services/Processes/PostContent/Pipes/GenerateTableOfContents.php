@@ -2,11 +2,16 @@
 
 namespace App\Services\Processes\PostContent\Pipes;
 
+use App\Services\PostContentService;
 use App\Services\Processes\PostContent\PostContentContext;
 use Closure;
 
 class GenerateTableOfContents
 {
+    public function __construct(
+        private readonly PostContentService $service,
+    ) {}
+
     public function handle(PostContentContext $context, Closure $next): mixed
     {
         $model = $context->model;
@@ -35,9 +40,7 @@ class GenerateTableOfContents
             $context->content
         );
 
-        if ($index > 0) {
-            cache()->forever($model->classNameByIDForCache(), $contents);
-        }
+        $this->service->saveContents($model, $contents);
 
         return $next($context);
     }

@@ -1,6 +1,6 @@
 <td class="border-b border-b-gray-300">{{$product->id}}</td>
 <td class="border-b border-b-gray-300">
-    <div class="text-wrap">{{$product->name}}</div>
+    <a href="{{route('shop.product', $product)}}" class="text-wrap font-medium text-dark hover:text-primary" target="_blank">{{ $product->name }}</a>
 </td>
 <td class="border-b border-b-gray-300"><div class="text-wrap">{{$product->category->name}}</div></td>
 <td class="border-b border-b-gray-300" id="product_{{$product->id}}">

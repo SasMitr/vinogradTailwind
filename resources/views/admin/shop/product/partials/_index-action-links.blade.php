@@ -1,12 +1,20 @@
 <div class="flex flex-nowrap p-1 gap-1" id="nav">
     <div class="flex items-center gap-x-3">
         <label for="toggle-{{$product->id}}" class="relative inline-block w-11 h-6 cursor-pointer">
-            <input type="checkbox" id="toggle-{{$product->id}}" class="toggle-status peer sr-only" @checked($product->status) data-url="{{route('admin.product.toggle.status', ['product_id' => $product->id])}}" >
+            <input type="checkbox" id="toggle-{{$product->id}}" class="toggle-status peer sr-only" @checked((int) $product->status === 0) data-url="{{route('admin.product.toggle.status', ['product_id' => $product->id])}}" >
             <span class="absolute inset-0 bg-gray-200 rounded-full transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:opacity-50 peer-disabled:pointer-events-none"></span>
             <span class="absolute top-1/2 start-0.5 -translate-y-1/2 size-5 bg-white rounded-full shadow-xs transition-transform duration-200 ease-in-out peer-checked:translate-x-full"></span>
         </label>
     </div>
 {{--    open-modal--}}
+    <a href="{{route('admin.product.show', $product)}}" title="Просмотр" class="text-emerald-700 hover:text-white border border-emerald-700 hover:bg-emerald-800 font-medium text-sm px-2 py-2 inline-flex items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" class="main-grid-item-icon"
+             fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+    </a>
+
     <a href="{{route('admin.product.update.show', $product)}}" class="open-modal text-blue-700 hover:text-white border border-blue-700 hover:bg-blue-800 font-medium text-sm px-2 py-2 inline-flex items-center">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
@@ -15,21 +23,21 @@
         </svg>
     </a>
 
-    <a href="{{route('shop.product', $product)}}"
-        @class([
-            'text-purple-700 hover:text-white border border-purple-700 hover:bg-purple-800 focus:ring-4 font-medium text-sm px-2 py-2 inline-flex items-center',
-            'hidden' => !$product->status
-        ])
-        role="button"
-        id="open-link-{{$product->id}}"
-        target="_blank"
-    >
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" class="main-grid-item-icon"
-             fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-            <circle cx="12" cy="12" r="3"/>
-        </svg>
-    </a>
+{{--    <a href="{{route('shop.product', $product)}}"--}}
+{{--        @class([--}}
+{{--            'text-purple-700 hover:text-white border border-purple-700 hover:bg-purple-800 focus:ring-4 font-medium text-sm px-2 py-2 inline-flex items-center',--}}
+{{--            'hidden' => !$product->status--}}
+{{--        ])--}}
+{{--        role="button"--}}
+{{--        id="open-link-{{$product->id}}"--}}
+{{--        target="_blank"--}}
+{{--    >--}}
+{{--        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" class="main-grid-item-icon"--}}
+{{--             fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">--}}
+{{--            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>--}}
+{{--            <circle cx="12" cy="12" r="3"/>--}}
+{{--        </svg>--}}
+{{--    </a>--}}
 </div>
 
 

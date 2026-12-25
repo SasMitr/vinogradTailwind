@@ -33,7 +33,10 @@ export default function edit(modal) {
                 }
             });
             response.success = function () {
-                document.querySelector('#row_' + id).innerHTML = response.data.success;
+                const row = document.querySelector('#row_' + id);
+                if (row) {
+                    row.innerHTML = response.data.success;
+                }
                 modal.hide();
                 toastr.success('Обновления успешно сохранены!');
             }

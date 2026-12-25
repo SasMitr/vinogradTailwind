@@ -47,4 +47,62 @@ class PostContentService
 
         return $model;
     }
+
+    /**
+     * Возвращает содержание (TOC) из кеша, а при его отсутствии собирает из заголовков текста.
+     */
+    public function contents(Model $model): array
+    {
+        if (!method_exists($model, 'classNameByIDForCache')) {
+            return [];
+        }
+
+        $contents = cache()->get($model->classNameByIDForCache());
+
+        if (!empty($contents)) {
+            return $contents;
+        }
+
+        $contents = $this->extractContents((string) $model->content);
+
+        if (!empty($contents)) {
+            $this->saveContents($model, $contents);
+        }
+
+        return $contents;
+    }
+
+    /**
+     * Формирует содержание по заголовкам h2 — как исходным, так и обработанным конвейером.
+     */
+    private function extractContents(string $content): array
+    {
+        $contents = [];
+        $index = 0;
+
+        preg_match_all(
+            '/<h2(?:\s[^>]*)?>\s*(?:<a\b[^>]*>\s*<\/a>)?(?<headerText>[^<]+)<\/h2>/is',
+            $content,
+            $matches
+        );
+
+        foreach ($matches['headerText'] as $headerText) {
+            $index++;
+            $contents[$index] = trim($headerText);
+        }
+
+        return $contents;
+    }
+
+    /**
+     * Сохраняет содержание в кеш по ключу модели.
+     */
+    public function saveContents(Model $model, array $contents): void
+    {
+        if (empty($contents) || !method_exists($model, 'classNameByIDForCache')) {
+            return;
+        }
+
+        cache()->forever($model->classNameByIDForCache(), $contents);
+    }
 }

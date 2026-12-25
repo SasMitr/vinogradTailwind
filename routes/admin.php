@@ -62,6 +62,7 @@ use App\Http\Controllers\Admin\Shop\Product\ProductExcelController;
 use App\Http\Controllers\Admin\Shop\Product\ProductIndexController;
 use App\Http\Controllers\Admin\Shop\Product\ProductRemoveImgGallery;
 use App\Http\Controllers\Admin\Shop\Product\ProductResetCatalogController;
+use App\Http\Controllers\Admin\Shop\Product\ProductShowController;
 use App\Http\Controllers\Admin\Shop\Product\ProductSimilarController;
 use App\Http\Controllers\Admin\Shop\Product\ProductToggleStatusController;
 use App\Http\Controllers\Admin\Shop\Product\ProductUpdateController;
@@ -83,6 +84,8 @@ Route::as('dashboard.')->prefix('dashboard')->group(function (){
 
 Route::as('product.')->prefix('product')->group(function () {
     Route::get('/index/{status?}', ProductIndexController::class)->name('index');
+
+    Route::get('/show/{product}', ProductShowController::class)->name('show');
 
     Route::get('/create', [ProductCreateController::class, 'show'])->name('create.show');
     Route::patch('/create', [ProductCreateController::class, 'create'])->name('create');
