@@ -45,7 +45,7 @@
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Дата</th>
+                    <th class="whitespace-normal">Дата</th>
                     <th>Автор</th>
                     <th class="whitespace-normal">Комментарий</th>
                     <th class="whitespace-normal">Объект</th>
@@ -71,7 +71,7 @@
 
         @if (method_exists($comments, 'links'))
             <div class="mt-4">
-                {{ $comments->links() }}
+                {{ $comments->links('admin.components.pagination.tailwind') }}
             </div>
         @endif
     </div>

@@ -147,6 +147,5 @@
 {{--</a>--}}
 <!-- Back to top -->
 @yield('scripts')
-@yield('script')
 </body>
 </html>

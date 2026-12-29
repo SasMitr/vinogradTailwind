@@ -146,23 +146,16 @@
                     <span class="text-sm text-gray-500">{{ $post->comments_count }}</span>
                 </div>
 
-                @forelse ($comments as $comment)
-                    <div class="border-b border-gray-100 py-3 last:border-b-0 last:pb-0">
-                        <div class="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
-                            <span class="font-medium text-gray-700">{{ $comment->author?->name ?? $comment->commentAuthor?->name ?? 'Гость' }}</span>
-                            <span>{{ getRusDate($comment->date_coment) }}</span>
-                        </div>
-                        <p class="whitespace-pre-line break-words text-sm text-gray-700">{{ $comment->text }}</p>
-                    </div>
-                @empty
-                    <p class="text-sm text-gray-400">Комментариев пока нет.</p>
-                @endforelse
-
-                @if ($post->comments_count > $comments->count())
-                    <p class="mt-3 text-xs text-gray-400">
-                        Показаны последние {{ $comments->count() }} из {{ $post->comments_count }}.
-                    </p>
-                @endif
+                <div class="space-y-3">
+                    @forelse ($thread as $item)
+                        @include('admin.comment.partials._thread-item', [
+                            'item' => $item,
+                            'currentId' => null,
+                        ])
+                    @empty
+                        <p class="text-sm text-gray-400">Комментариев пока нет.</p>
+                    @endforelse
+                </div>
             </div>
         </div>
     </div>

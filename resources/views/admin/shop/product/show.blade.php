@@ -136,6 +136,25 @@
                     <p class="text-sm text-gray-400">Текст товара не заполнен.</p>
                 @endif
             </div>
+
+            {{-- Комментарии --}}
+            <div class="rounded-lg border border-gray-200 bg-white p-5">
+                <div class="mb-4 flex items-center justify-between">
+                    <h2 class="font-semibold text-gray-900">Комментарии</h2>
+                    <span class="text-sm text-gray-500">{{ $product->comments_count }}</span>
+                </div>
+
+                <div class="space-y-3">
+                    @forelse ($thread as $item)
+                        @include('admin.comment.partials._thread-item', [
+                            'item' => $item,
+                            'currentId' => null,
+                        ])
+                    @empty
+                        <p class="text-sm text-gray-400">Комментариев пока нет.</p>
+                    @endforelse
+                </div>
+            </div>
         </div>
     </div>
 @endsection

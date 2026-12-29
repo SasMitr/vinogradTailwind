@@ -1,6 +1,6 @@
 <td class="text-gray">{{ $comment->id }}</td>
 
-<td class="whitespace-nowrap text-sm text-gray-600">
+<td class="whitespace-nowrap break-words max-w-xs text-sm text-gray-600">
     {{ getRusDate($comment->date_coment) }}
 </td>
 
@@ -36,7 +36,7 @@
         </a>
     @elseif ($comment->product)
         <a
-            href="{{ route('admin.product.update.show', $comment->product) }}"
+            href="{{ route('admin.product.show', $comment->product) }}"
             class="text-primary hover:underline"
         >
             Товар: {{ $comment->product->name }}
