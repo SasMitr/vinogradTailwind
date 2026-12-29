@@ -7,7 +7,7 @@ use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 
-class ContactMail extends Notification implements ShouldQueue
+class MessageMail extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -23,7 +23,7 @@ class ContactMail extends Notification implements ShouldQueue
             ->greeting('Сообщение из формы обратной связи!')
             ->line('<strong>От:</strong> ' . $notifiable->name.'<br>')
             ->line('<strong>Его сообщение:</strong> ' . nl2br($notifiable->message))
-            ->action('Посмотреть в админке', url(route('mails.index')))
+            ->action('Посмотреть в админке', url(route('admin.messages.index')))
             ->success();
             //->replyTo($notifiable->email);
     }

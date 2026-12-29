@@ -10,7 +10,10 @@ use App\Http\Controllers\Admin\Shop\Dashboard\DashboardIndexController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardModificationController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardOrderedController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardToastrController;
-use App\Http\Controllers\Admin\Shop\Messages\MessegesIndexController;
+use App\Http\Controllers\Admin\Shop\Messages\MessageDeleteController;
+use App\Http\Controllers\Admin\Shop\Messages\MessageReplyController;
+use App\Http\Controllers\Admin\Shop\Messages\MessagesIndexController;
+use App\Http\Controllers\Admin\Shop\Messages\MessageShowController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\AddModificationProductController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\CreateModificationProductController;
 use App\Http\Controllers\Admin\Shop\ModificationProduct\UpdateModificationProductController;
@@ -46,7 +49,10 @@ Route::as('category.')->prefix('category')->group(function () {
 });
 
 Route::as('messages.')->prefix('messages')->group(function () {
-    Route::get('/', MessegesIndexController::class)->name('index');
+    Route::get('/', MessagesIndexController::class)->name('index');
+    Route::delete('/delete', MessageDeleteController::class)->name('delete');
+    Route::get('/{message}', MessageShowController::class)->name('show')->whereNumber('message');
+    Route::post('/{message}/reply', MessageReplyController::class)->name('reply')->whereNumber('message');
 });
 
 Route::as('users.')->prefix('users')->group(function () {

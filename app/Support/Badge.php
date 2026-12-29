@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-use App\Models\Shop\Contact;
+use App\Models\Shop\Message;
 use App\Models\Shop\Order\Order;
 use App\Status\Status;
 use Illuminate\Support\Arr;
@@ -51,7 +51,7 @@ class Badge
 
     private function quantityMessages(): string
     {
-        $value = Contact::query()->where('mark_as_read', 1)->count();
+        $value = Message::query()->unreadCount();
         return $this->getHTML(5, $value);
     }
 
