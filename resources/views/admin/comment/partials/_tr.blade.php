@@ -61,14 +61,14 @@
         <div class="flex items-center gap-x-3">
             <label
                 for="toggle-{{ $comment->id }}"
-                title="{{ (int) $comment->status === 0 ? 'Опубликован' : 'На модерации' }}"
+                title="{{ (int) $comment->status === 1 ? 'Опубликован' : 'На модерации' }}"
                 class="relative inline-block h-6 w-11 cursor-pointer"
             >
                 <input
                     type="checkbox"
                     id="toggle-{{ $comment->id }}"
                     class="toggle-status peer sr-only"
-                    @checked((int) $comment->status === 0)
+                    @checked((int) $comment->status === 1)
                     data-url="{{ route('admin.comments.toggle.status', $comment) }}"
                 >
                 <span class="absolute inset-0 rounded-full bg-gray-200 transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:pointer-events-none peer-disabled:opacity-50"></span>

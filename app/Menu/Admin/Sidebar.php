@@ -61,7 +61,7 @@ class Sidebar
                     'Заказы' => route('admin.orders.index')
                 ],
                 'delivery' => [
-                    'Доставка' => 'https://tailwind/admins'
+                    'Доставка' => route('admin.delivery.index')
                 ],
                 'mails' => [
                     'Сообщения' => route('admin.messages.index')

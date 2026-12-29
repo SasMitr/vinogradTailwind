@@ -25,14 +25,14 @@
         <div class="flex items-center gap-x-3">
             <label
                 for="toggle-{{ $category->id }}"
-                title="{{ (int) $category->status === 0 ? 'Активна' : 'Скрыта' }}"
+                title="{{ (int) $category->status === 1 ? 'Активна' : 'Скрыта' }}"
                 class="relative inline-block w-11 h-6 cursor-pointer"
             >
                 <input
                     type="checkbox"
                     id="toggle-{{ $category->id }}"
                     class="toggle-status peer sr-only"
-                    @checked((int) $category->status === 0)
+                    @checked((int) $category->status === 1)
                     data-url="{{ route('admin.blog.categories.ajax.status', $category) }}"
                 >
                 <span class="absolute inset-0 bg-gray-200 rounded-full transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:opacity-50 peer-disabled:pointer-events-none"></span>

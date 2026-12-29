@@ -12,9 +12,12 @@ import sendMessage from "./modules/shop/order/sendMessage.js";
 import copyOrder from "./modules/shop/order/copyOrder.js";
 import printOut from "./modules/print.js";
 import quantityOrderInputEventChange from "./modules/shop/order/quantityOrderInputEventChange.js";
+import initProductSearch from "./modules/shop/product/productCatalog/search.js";
 
 window.addEventListener('DOMContentLoaded', function() {
     // progClick();
+
+    initProductSearch();
 
     let content = document.querySelector('#admin-content');
     content.addEventListener('click', (e) => {

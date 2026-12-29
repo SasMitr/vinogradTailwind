@@ -126,9 +126,10 @@
             </div>
             <div class="lg:col-span-6">
                 <label class="inline-flex items-center">
-                    <input name="status" @checked(old('status', isset($product) ? !$product->status : false)) type="checkbox"
-                           class="form-checkbox outborder-warning">
-                    <span class="text-sm">Черновик</span>
+                    <input type="hidden" name="status" value="0">
+                    <input name="status" value="1" @checked(old('status', isset($product) ? (int) $product->status === 1 : true)) type="checkbox"
+                           class="form-checkbox outborder-success">
+                    <span class="text-sm">Активен</span>
                 </label>
             </div>
 
@@ -242,7 +243,7 @@
                 <div class="form-group" id="content-block">
                     <label for="exampleInputEmail1">Полный текст</label>
                     <textarea name="content" id="content" cols="30" rows="10"
-                              class="form-control">{{old('content', isset($product) ? $product->content : '')}}</textarea>
+                              class="form-control">{{old('content', isset($product) ? $product->editor_content : '')}}</textarea>
                 </div>
             </div>
             <div class="lg:col-span-12">

@@ -4,7 +4,18 @@ import * as toastr from "#/common/toastr.js";
 
 function m_create(modal) {
     try {
-        // modal.width = '700px';
+        // редактор подключается не на всех формах которые обслуживает модуль
+        let editor = null;
+        const contentTextarea = modal.get().querySelector('textarea[name="content"]');
+
+        if (typeof CKEDITOR !== 'undefined' && contentTextarea) {
+            if (CKEDITOR.instances[contentTextarea.id]) {
+                CKEDITOR.instances[contentTextarea.id].destroy(true);
+            }
+
+            editor = CKEDITOR.replace(contentTextarea);
+            editor.config.height = '300px';
+        }
 
         let form = modal.form();
         form.addEventListener('submit', (e) => {
@@ -12,7 +23,8 @@ function m_create(modal) {
 
             const response = new Post (form.getAttribute('action'));
             response.body ({
-                form: form
+                form: form,
+                data: editor ? { content: editor.getData() } : {}
             });
             response.success = function () {
                 let tr = document.createElement('tr');

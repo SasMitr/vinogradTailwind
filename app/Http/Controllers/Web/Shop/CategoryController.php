@@ -4,36 +4,55 @@ namespace App\Http\Controllers\Web\Shop;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Web\Shop\ViewModels\CategoryViewModal;
+use App\Http\Requests\Shop\CategoryFilterRequest;
 use App\Http\Requests\Shop\SortPostsRequest;
 use App\Models\Shop\Category;
-use App\Models\Shop\Product;
+use App\Models\Shop\Country;
+use App\Models\Shop\Selection;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\View;
 
 class CategoryController extends Controller
 {
     public function __invoke(SortPostsRequest $request, $page = null)
     {
-
-//        if (!$per_page) {
-            $per_page = Cookie::get('example_length') ?: 21;
-//        }
-//        $products = Product::query()->getCategoryProducts($request, false, $per_page, $page);
-
-        return view('web.shop.category', new CategoryViewModal($request, $per_page, $page));
-//        return view('web.shop.category', compact('products'));
+        return $this->render($request, null, $page);
     }
 
-//    private function temp ($request, $page, $category)
-//    {
-//        return [
-//            'products' => $this->productRep->getSortProductByModifications($request, $page, $category),
-//            'category' => $category,
-//            'param' => $this->productRep->getParams($request),
-//            'grid_list' => $this->productRep->getGridList(),
-//            'ripening' => Category::$sortRipeningProducts,
-//            'sort' => Category::getSortArr(),
-//            'page' => $page
-//        ];
-//    }
+    public function category(SortPostsRequest $request, string $slug, $page = null)
+    {
+        $category = Category::query()->active()->where('slug', $slug)->firstOrFail();
 
+        return $this->render($request, $category, $page);
+    }
+
+    public function country(SortPostsRequest $request, string $slug, $page = null)
+    {
+        $category = Country::query()->active()->where('slug', $slug)->firstOrFail();
+
+        return $this->render($request, $category, $page);
+    }
+
+    public function selection(SortPostsRequest $request, string $slug, $page = null)
+    {
+        $category = Selection::query()->active()->where('slug', $slug)->firstOrFail();
+
+        return $this->render($request, $category, $page);
+    }
+
+    public function filter(CategoryFilterRequest $request, $page = null)
+    {
+        return $this->render($request, null, $page);
+    }
+
+    private function render(FormRequest $request, ?Category $category = null, $page = null)
+    {
+        $per_page = (int) (Cookie::get('example_length') ?: 21);
+        $page = $page !== null ? (int) $page : null;
+
+//        View::share('currentCategory', $category);
+
+        return view('web.shop.category', new CategoryViewModal($request, $category, $per_page, $page));
+    }
 }

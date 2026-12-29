@@ -1,8 +1,6 @@
 @extends('auth._layout')
 
-@section('title', 'Регистрация на сайте' . config('app.name'))
-@section('key', '')
-@section('desc', '')
+@section('title', 'Регистрация на сайте | Лоза')
 
 @section('auth-title', 'Зарегистрироваться')
 

@@ -12,11 +12,29 @@
             <h2>Показаны <span class="px-2 bg-yellow-400">только не активные</span> сорта</h2>
         @endif
     </div>
-    <div class="flex justify-between">
-        <div class="">
-            <a href="{{route('admin.product.index')}}" class="inline-block p-2 border text-gray-400 border-gray-300 transition-all duration-300 hover:bg-gray-300 hover:text-white">Все</a>
-            <a href="{{route('admin.product.index',['status' => 1])}}" class="inline-block p-2 border text-green-400 border-green-300 transition-all duration-300 hover:bg-green-300 hover:text-white">Активные</a>
-            <a href="{{route('admin.product.index',['status' => 0])}}" class="inline-block p-2 border text-yellow-400 border-yellow-300 transition-all duration-300 hover:bg-yellow-300 hover:text-white">Не активные</a>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="">
+                <a href="{{route('admin.product.index')}}" class="inline-block p-2 border text-gray-400 border-gray-300 transition-all duration-300 hover:bg-gray-300 hover:text-white">Все</a>
+                <a href="{{route('admin.product.index',['status' => 1])}}" class="inline-block p-2 border text-green-400 border-green-300 transition-all duration-300 hover:bg-green-300 hover:text-white">Активные</a>
+                <a href="{{route('admin.product.index',['status' => 0])}}" class="inline-block p-2 border text-yellow-400 border-yellow-300 transition-all duration-300 hover:bg-yellow-300 hover:text-white">Не активные</a>
+            </div>
+
+            <div class="relative" id="product-search">
+                <input
+                    type="text"
+                    id="product-search-input"
+                    class="h-10 w-80 max-w-full border border-gray-300 bg-white px-2 text-sm text-dark placeholder:text-lightgray focus:border-primary focus:outline-none"
+                    placeholder="Поиск по названию (от 3 букв)"
+                    autocomplete="off"
+                    data-search-url="{{ route('admin.product.search') }}"
+                    data-row-url="{{ route('admin.product.row', ['product' => '__ID__']) }}"
+                >
+                <div
+                    id="product-search-results"
+                    class="absolute left-0 right-0 top-full z-30 mt-1 hidden max-h-80 overflow-y-auto border border-gray-300 bg-white shadow-lg"
+                ></div>
+            </div>
         </div>
 
         {{--                    <a href="{{route('show_by_status', ['status' => 7])}}" class="btn btn-danger btn-sm">Удаленные</a>--}}
@@ -30,8 +48,8 @@
         </div>
     </div>
 
-    <div class="overflow-auto bg-white border border-gray-300">
-        <table class="border-collapse w-full product-table" id="myTable">
+    <div class="mt-3 overflow-auto bg-white border border-gray-300">
+        <table class="border-collapse w-full product-table" id="product-table">
             <thead>
             <tr class="text-left">
                 <th class="border-b border-gray-300">ID</th>
@@ -45,63 +63,22 @@
                 <th class="border-b border-gray-300">Действия</th>
             </tr>
             </thead>
-            <tbody>
-
-            @foreach($products as $product)
-                <tr id="row_{{$product->id}}" class="text-gray-700">
-                    @include('admin.shop.product.partials._tr')
-                </tr>
-            @endforeach
-
+            <tbody id="product-table-body">
+                @include('admin.shop.product.partials._rows', ['products' => $products])
             </tbody>
         </table>
-
     </div>
-{{--    {{$products->links()}}--}}
 
+    <div class="mt-4 mb-10" id="product-pagination">
+        {{ $products->onEachSide(1)->links('admin.components.pagination.tailwind') }}
+    </div>
 @endsection
 
 @section('style')
     <link rel="stylesheet" href="/css/choices.min.css">
-    <link rel="stylesheet" href="/css/datatable.css">
 @endsection
 
 @section('scripts')
     <script src="/js/ckeditor/ckeditor.js"></script>
     <script src="/js/choices.min.js"></script>
-    <script src="/js/simple-datatables.js"></script>
-
-    <script>
-            new simpleDatatables.DataTable('#myTable', {
-                searchable: true,
-                perPage: 20,
-                perPageSelect: [20, 40, 60, ["Все", -1]],
-                fixedColumns: false,
-                columns: [
-                    {
-                        select: 1,
-                        sort: "asc"
-                    },
-                    {
-                        select: 3,
-                        sortable: false,
-                    },
-                    {
-                        select: 4,
-                        sortable: false,
-                    },
-                    {
-                        select: 5,
-                        sortable: false,
-                    }
-                ],
-                labels: {
-                    placeholder: "Поиск...",
-                    perPage: "",
-                    info: "",
-                    noResults: "Ничего не найдено",
-                }
-            });
-
-    </script>
 @endsection

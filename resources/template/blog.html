@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Школа виноградаря — блог питомника | ЛОЗА</title>
+<link rel="stylesheet" href="../../public/build/web/assets/app-DN2DLHAv.css">
+</head>
+<body>
+
+<!-- SVG-спрайт -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bunch" viewBox="0 0 200 230">
+      <path d="M100 10 C 98 24 98 36 100 50" fill="none" stroke="#7C6A4B" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 46 C 82 28 56 24 36 36 C 44 54 66 62 92 56 Z" fill="#5F7F4E"/>
+      <path d="M100 46 C 118 28 144 24 164 36 C 156 54 134 62 108 56 Z" fill="#6B8C56"/>
+      <g fill="currentColor">
+        <circle cx="64" cy="70" r="21"/><circle cx="100" cy="66" r="22"/><circle cx="136" cy="70" r="21"/>
+        <circle cx="43" cy="100" r="21"/><circle cx="81" cy="99" r="22"/><circle cx="121" cy="100" r="22"/><circle cx="158" cy="100" r="21"/>
+        <circle cx="60" cy="132" r="22"/><circle cx="100" cy="130" r="23"/><circle cx="140" cy="132" r="22"/>
+        <circle cx="80" cy="163" r="21"/><circle cx="121" cy="163" r="21"/>
+        <circle cx="100" cy="192" r="20"/>
+      </g>
+      <g fill="#fff" opacity=".2">
+        <ellipse cx="57" cy="62" rx="6.5" ry="4" transform="rotate(-28 57 62)"/>
+        <ellipse cx="93" cy="58" rx="7" ry="4.2" transform="rotate(-28 93 58)"/>
+        <ellipse cx="129" cy="62" rx="6.5" ry="4" transform="rotate(-28 129 62)"/>
+        <ellipse cx="36" cy="92" rx="6.5" ry="4" transform="rotate(-28 36 92)"/>
+        <ellipse cx="74" cy="91" rx="7" ry="4.2" transform="rotate(-28 74 91)"/>
+        <ellipse cx="114" cy="92" rx="7" ry="4.2" transform="rotate(-28 114 92)"/>
+        <ellipse cx="151" cy="92" rx="6.5" ry="4" transform="rotate(-28 151 92)"/>
+        <ellipse cx="53" cy="124" rx="6.5" ry="4" transform="rotate(-28 53 124)"/>
+        <ellipse cx="93" cy="122" rx="7" ry="4.2" transform="rotate(-28 93 122)"/>
+        <ellipse cx="133" cy="124" rx="6.5" ry="4" transform="rotate(-28 133 124)"/>
+        <ellipse cx="73" cy="155" rx="6.5" ry="4" transform="rotate(-28 73 155)"/>
+        <ellipse cx="114" cy="155" rx="6.5" ry="4" transform="rotate(-28 114 155)"/>
+        <ellipse cx="93" cy="184" rx="6" ry="3.8" transform="rotate(-28 93 184)"/>
+      </g>
+    </symbol>
+    <g id="leaf-shape">
+      <g fill="currentColor">
+        <ellipse cx="0" cy="-82" rx="30" ry="86"/>
+        <ellipse cx="0" cy="-78" rx="28" ry="78" transform="rotate(-40)"/>
+        <ellipse cx="0" cy="-78" rx="28" ry="78" transform="rotate(40)"/>
+        <ellipse cx="0" cy="-62" rx="23" ry="62" transform="rotate(-76)"/>
+        <ellipse cx="0" cy="-62" rx="23" ry="62" transform="rotate(76)"/>
+      </g>
+      <g fill="none" stroke="#E7F0DC" stroke-opacity=".34" stroke-width="2.2" stroke-linecap="round">
+        <path d="M0 0 V -152"/>
+        <path d="M0 -8 L -50 -92"/>
+        <path d="M0 -8 L 50 -92"/>
+        <path d="M0 -4 L -58 -58"/>
+        <path d="M0 -4 L 58 -58"/>
+      </g>
+    </g>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M4 5h2l2.2 10.2h9.6L20 8H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.4" fill="currentColor"/><circle cx="17" cy="19" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.7-3.6 3.6-5.7 7.5-5.7s6.8 2.1 7.5 5.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 7l8 4 8-4M12 11v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 20 20"><g fill="currentColor"><rect x="2" y="2" width="6.5" height="6.5" rx="1.6"/><rect x="11.5" y="2" width="6.5" height="6.5" rx="1.6"/><rect x="2" y="11.5" width="6.5" height="6.5" rx="1.6"/><rect x="11.5" y="11.5" width="6.5" height="6.5" rx="1.6"/></g></symbol>
+    <symbol id="icon-list" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 5h11M7 10h11M7 15h11"/><circle cx="3" cy="5" r="1.1" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="3" cy="15" r="1.1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="icon-table" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3" width="16" height="14" rx="2.2"/><path d="M2 8h16M2 12.5h16M8 8v9"/></g></symbol>
+    <symbol id="icon-compare" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v12M7 16l-3-3M7 16l3-3M13 16V4M13 4l-3 3M13 4l3 3"/></g></symbol>
+    <symbol id="logo-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#1F3D2C"/><path d="M24 11c4 1 7 4 8 8 3 0 6 1 9 3-2 4-6 6-9 7 1 4 1 8-2 11-2-3-4-5-5-8-2 3-4 5-6 7-1-4-1-7 0-10-4-1-7-4-9-7 3-2 6-3 9-3 1-4 3-7 5-8z" fill="#F5EFE3"/><path d="M24 17v17M24 24l-5-5M24 28l5-5" fill="none" stroke="#1F3D2C" stroke-width="1.5" stroke-linecap="round" opacity=".65"/></symbol>
+  </defs>
+</svg>
+
+<!-- Верхняя полоса -->
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <div class="topbar__note"><span class="topbar__dot"></span>Сезон 2027 открыт: черенки из зимней заготовки уже в наличии</div>
+    <div class="topbar__links">
+      <a href="index.html#trust">Доставка</a>
+      <a href="index.html#trust">Гарантии</a>
+      <a href="#contacts">Агроном на связи</a>
+      <a class="topbar__phone" href="tel:+375291234567">+375 29 123-45-67</a>
+    </div>
+  </div>
+</div>
+
+<!-- Шапка -->
+<header class="header">
+  <div class="wrap header__in">
+    <a class="logo" href="index.html" aria-label="Лоза — питомник винограда">
+      <svg class="logo__mark" viewBox="0 0 48 48"><use href="#logo-mark"/></svg>
+      <span class="logo__text"><b>ЛОЗА</b><small>питомник винограда</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="catalog-grid.html">Каталог<span class="nav__caret">▾</span></a>
+      <a href="index.html#podbor">Подбор сорта</a>
+      <a class="is-current" href="blog.html">Школа виноградаря</a>
+      <a href="index.html#trust">Доставка и гарантии</a>
+      <a href="index.html#footer">О питомнике</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn header__search" type="button" aria-label="Поиск по каталогу">
+        <svg width="20" height="20" viewBox="0 0 24 24"><use href="#icon-search"/></svg>
+      </button>
+      <a class="icon-btn" href="account.html" aria-label="Личный кабинет">
+        <svg width="20" height="20" viewBox="0 0 24 24"><use href="#icon-user"/></svg>
+      </a>
+      <a class="icon-btn" href="wishlist.html" aria-label="Избранное">
+        <svg width="20" height="20" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>
+      </a>
+      <a class="cart" href="cart.html" aria-label="Корзина, 2 товара">
+        <svg width="19" height="19" viewBox="0 0 24 24"><use href="#icon-cart"/></svg>
+        Корзина <span class="cart__count">2</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="sortbar">
+  <div class="wrap sortbar__in">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> <i>/</i> <span class="current">Школа виноградаря</span></nav>
+    <div class="sortbar__controls"><span class="sortbar__count">Статей: <b data-blog-count>6</b></span><label class="sort-select"><span>Сортировка</span><select data-blog-sort aria-label="Сортировка"><option value="new">сначала новые</option><option value="popular">сначала популярные</option><option value="name">по алфавиту</option></select></label></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="inner-layout">
+    <aside class="sidebar" aria-label="Контакты и фильтры">
+      <div class="side-card side-contacts" id="contacts">
+        <span class="side-contacts__eyebrow">Агроном на связи</span>
+        <h3>Поможем выбрать сорт под ваш участок</h3>
+        <p>Расскажите о регионе, почве и цели посадки — подберём 3–5 сортов и подскажем, как укрыть лозу на первую зиму.</p>
+        <a class="side-contacts__phone" href="tel:+375291234567">+375 29 123-45-67<small>Ежедневно с 9:00 до 21:00</small></a>
+        <div class="messengers">
+          <a href="#" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+          <a href="#" aria-label="Viber">VB</a>
+          <span>Отвечаем за 15 минут</span>
+        </div>
+        <a class="btn btn--gold" href="mailto:agronom@loza.example">Написать агроному <span class="btn__arrow">→</span></a>
+      </div>
+      <form class="side-card" data-blog-filters aria-label="Фильтры статей">
+        <div class="side-filters__head">
+          <h3>Темы статей</h3>
+          <button class="side-filters__reset" type="button" data-blog-reset>Сбросить</button>
+        </div>
+        <div class="filter-group">
+          <div class="check-list">
+            <label><input type="checkbox" data-topic value="care"><i></i>Уход и обрезка<span class="count">2</span></label>
+            <label><input type="checkbox" data-topic value="planting"><i></i>Посадка и саженцы<span class="count">2</span></label>
+            <label><input type="checkbox" data-topic value="calendar"><i></i>Календарь виноградаря<span class="count">1</span></label>
+            <label><input type="checkbox" data-topic value="varieties"><i></i>Выбор сорта<span class="count">1</span></label>
+          </div>
+        </div>
+      </form>
+      <div class="side-card">
+        <div class="side-filters__head"><h3>Читают сейчас</h3></div>
+        <div class="grid gap-[13px] mt-[4px]">
+          <div class="side-post"><span class="side-post__num">01</span><div><a href="article.html">Обрезка винограда осенью</a><small>9 мин • Уход</small></div></div>
+          <div class="side-post"><span class="side-post__num">02</span><div><a href="article.html">Как выбрать сорт для средней полосы</a><small>10 мин • Выбор сорта</small></div></div>
+          <div class="side-post"><span class="side-post__num">03</span><div><a href="article.html">Укрытие винограда на зиму</a><small>8 мин • Уход</small></div></div>
+        </div>
+      </div>
+    </aside>
+    <main class="inner-main">
+
+      <div class="inner-head">
+        <div>
+          <span class="eyebrow">Блог • Школа виноградаря</span>
+          <h1 class="title">Школа <em>виноградаря</em></h1>
+          <p>Практические статьи от агрономов питомника: как посадить, обрезать, укрыть и помочь лозе в каждом сезоне.</p>
+        </div>
+        <div class="inner-head__aside"><b>7</b>материалов в блоге</div>
+      </div>
+      <article class="blog-featured">
+        <div class="blog-featured__body">
+          <span class="inline-block py-[6px] px-[11px] rounded-full bg-gold-soft text-[#2B1B12] text-[10px] font-bold tracking-[.11em] uppercase">Статья месяца</span>
+          <h2><a href="article.html">Как заготовить и сохранить черенки до весны: пошаговый гид</a></h2>
+          <p>Выбираем здоровую лозу, режем на 2–3 почки, обрабатываем и укладываем на хранение — с чек-листом и ответами на частые вопросы.</p>
+          <div class="flex items-center flex-wrap gap-y-[8px] gap-x-0">
+            <a class="btn btn--gold" href="article.html">Читать статью <span class="btn__arrow">→</span></a>
+            <span class="text-[11.5px] text-[rgba(245,239,227,.5)] ml-[14px]">6 мин • Декабрь 2026</span>
+          </div>
+        </div>
+        <div class="blog-featured__art">
+          <svg viewBox="0 0 380 300" role="img" aria-label="Иллюстрация: две грозди винограда и листья">
+            <defs>
+              <radialGradient id="bf-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#EBCF97" stop-opacity=".5"/>
+                <stop offset="100%" stop-color="#EBCF97" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="235" cy="140" r="150" fill="url(#bf-halo)"/>
+            <circle cx="235" cy="140" r="116" fill="none" stroke="#EBCF97" stroke-opacity=".22" stroke-dasharray="3 7"/>
+            <use href="#leaf-shape" transform="translate(298 288) rotate(24) scale(1.12)" style="color:#3E654C"/>
+            <use href="#leaf-shape" transform="translate(150 284) rotate(-36) scale(1.0)" style="color:#345844"/>
+            <use href="#bunch" x="170" y="48" width="170" height="196" style="color:#8E3E63"/>
+            <use href="#bunch" x="118" y="98" width="96" height="110" style="color:#B65B75;opacity:.92"/>
+            <g fill="none" stroke="#EBCF97" stroke-width="1.4" stroke-linecap="round" opacity=".5">
+              <path d="M48 62c18-6 32 2 38 16"/>
+              <path d="M42 176h44M42 186h28"/>
+            </g>
+            <g fill="#EBCF97" opacity=".8"><circle cx="62" cy="114" r="3"/><circle cx="80" cy="128" r="1.8"/><circle cx="50" cy="136" r="2.2"/></g>
+          </svg>
+        </div>
+      </article>
+
+      <div class="blog-grid" data-blog-list>
+          <article class="post-card" data-topic="planting" data-popularity="98" data-date="20261210">
+            <div class="post-card__art" style="--post-tint:#E7E9D8;--post-color:#4C7350">
+              <span class="post-card__tag">Посадка</span>
+              <span class="post-card__num">01</span>
+              <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#leaf-shape" transform="translate(100 226) scale(1.2)"/></svg>
+            </div>
+            <div class="post-card__body">
+              <div class="post-card__meta"><b>Посадка и саженцы</b><span>10 декабря 2026</span></div>
+              <h3><a href="article.html">Посадка саженца с ЗКС: 5 шагов до первой лозы</a></h3>
+              <p>Подготовка ямы, заправка, полив и первая опора — что сделать в первые выходные на даче, чтобы саженец прижился с первого раза.</p>
+              <div class="post-card__foot"><a href="article.html">Читать статью →</a><span>8 мин чтения</span></div>
+            </div>
+          </article>
+          <article class="post-card" data-topic="care" data-popularity="92" data-date="20261118">
+            <div class="post-card__art" style="--post-tint:#ECE1DB;--post-color:#6E3556">
+              <span class="post-card__tag">Уход</span>
+              <span class="post-card__num">02</span>
+              <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg>
+            </div>
+            <div class="post-card__body">
+              <div class="post-card__meta"><b>Уход и обрезка</b><span>18 ноября 2026</span></div>
+              <h3><a href="article.html">Обрезка винограда осенью: формируем рукава и плодовые звенья</a></h3>
+              <p>Схема обрезки молодого и плодоносящего куста: какие лозы оставить и как не потерять урожай следующего года.</p>
+              <div class="post-card__foot"><a href="article.html">Читать статью →</a><span>9 мин чтения</span></div>
+            </div>
+          </article>
+          <article class="post-card" data-topic="calendar" data-popularity="90" data-date="20261102">
+            <div class="post-card__art" style="--post-tint:#E1E7DC;--post-color:#3F6A4F">
+              <span class="post-card__tag">Календарь</span>
+              <span class="post-card__num">03</span>
+              <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg>
+            </div>
+            <div class="post-card__body">
+              <div class="post-card__meta"><b>Календарь виноградаря</b><span>2 ноября 2026</span></div>
+              <h3><a href="article.html">Календарь обработок от милдью и оидиума с апреля по август</a></h3>
+              <p>Простая таблица: когда проводить профилактику, чем чередовать препараты и как не сжечь лист в жаркий день.</p>
+              <div class="post-card__foot"><a href="article.html">Читать статью →</a><span>7 мин чтения</span></div>
+            </div>
+          </article>
+          <article class="post-card" data-topic="varieties" data-popularity="95" data-date="20261020">
+            <div class="post-card__art" style="--post-tint:#E9EBD9;--post-color:#7D8C45">
+              <span class="post-card__tag">Выбор сорта</span>
+              <span class="post-card__num">04</span>
+              <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#leaf-shape" transform="translate(100 226) scale(1.2)"/></svg>
+            </div>
+            <div class="post-card__body">
+              <div class="post-card__meta"><b>Выбор сорта</b><span>20 октября 2026</span></div>
+              <h3><a href="article.html">Как выбрать сорт винограда для средней полосы: 6 вопросов агроному</a></h3>
+              <p>Срок созревания, морозостойкость, устойчивость к болезням и вкус — разбираем, что важно узнать до покупки саженца.</p>
+              <div class="post-card__foot"><a href="article.html">Читать статью →</a><span>10 мин чтения</span></div>
+            </div>
+          </article>
+          <article class="post-card" data-topic="care" data-popularity="88" data-date="20261005">
+            <div class="post-card__art" style="--post-tint:#DEE3E8;--post-color:#39425F">
+              <span class="post-card__tag">Уход</span>
+              <span class="post-card__num">05</span>
+              <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg>
+            </div>
+            <div class="post-card__body">
+              <div class="post-card__meta"><b>Уход и обрезка</b><span>5 октября 2026</span></div>
+              <h3><a href="article.html">Укрытие винограда на зиму: когда, чем и как проветривать</a></h3>
+              <p>Сравниваем земляное укрытие, короба и нетканый материал. Что делать с лозой после первых заморозков.</p>
+              <div class="post-card__foot"><a href="article.html">Читать статью →</a><span>8 мин чтения</span></div>
+            </div>
+          </article>
+          <article class="post-card" data-topic="planting" data-popularity="84" data-date="20260915">
+            <div class="post-card__art" style="--post-tint:#E9E4D8;--post-color:#7C6A4B">
+              <span class="post-card__tag">Практикум</span>
+              <span class="post-card__num">06</span>
+              <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg>
+            </div>
+            <div class="post-card__body">
+              <div class="post-card__meta"><b>Посадка и саженцы</b><span>15 сентября 2026</span></div>
+              <h3><a href="article.html">Прививка черенком: сроки, инструмент и типичные ошибки новичка</a></h3>
+              <p>Как подготовить черенок, выбрать подвой и правильно совместить камбий — пошагово, с подсказками агронома.</p>
+              <div class="post-card__foot"><a href="article.html">Читать статью →</a><span>11 мин чтения</span></div>
+            </div>
+          </article>
+      </div>
+
+      <div class="empty-state" data-blog-empty>
+        <h3>По выбранным темам статей пока нет</h3>
+        <p>Попробуйте отметить другую тему или сбросьте фильтр — в блоге 7 материалов о посадке, уходе и выборе сортов.</p>
+        <button class="btn btn--primary" type="button" data-blog-reset>Сбросить темы</button>
+      </div>
+
+      <nav class="pagination" aria-label="Страницы блога">
+        <a class="is-active" href="blog.html" aria-current="page">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a class="next" href="#">Дальше →</a>
+      </nav>
+    </main>
+  </div>
+</div>
+
+<!-- Подвал -->
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="footer__cta">
+      <div>
+        <span class="eyebrow eyebrow--light">Первый шаг — за вами</span>
+        <h2 class="title">Поможем выбрать сорт <em>под ваш регион</em></h2>
+        <p>Расскажите, где и зачем сажаете виноград, — подберём 3–5 сортов, которые точно успеют вызреть, и пришлём памятку по посадке.</p>
+      </div>
+      <div class="footer__actions">
+        <a class="btn btn--gold" href="mailto:agronom@loza.example">Написать агроному <span class="btn__arrow">→</span></a>
+        <a class="footer__phone" href="tel:+375291234567">+375 29 123-45-67<small>Ежедневно с 9:00 до 21:00</small></a>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a class="logo logo--light" href="index.html" aria-label="Лоза — питомник винограда">
+          <svg class="logo__mark" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="23" fill="#EBCF97"/>
+            <path d="M24 11c4 1 7 4 8 8 3 0 6 1 9 3-2 4-6 6-9 7 1 4 1 8-2 11-2-3-4-5-5-8-2 3-4 5-6 7-1-4-1-7 0-10-4-1-7-4-9-7 3-2 6-3 9-3 1-4 3-7 5-8z" fill="#12261B"/>
+            <path d="M24 17v17M24 24l-5-5M24 28l5-5" fill="none" stroke="#EBCF97" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+          </svg>
+          <span class="logo__text"><b>ЛОЗА</b><small>питомник винограда</small></span>
+        </a>
+        <p>Выращиваем саженцы и черенки винограда в собственном маточнике. Помогаем выбрать сорт и довести лозу до первого урожая.</p>
+      </div>
+      <div class="footer__col">
+        <h5>Каталог</h5>
+        <a href="catalog-grid.html">Саженцы с ЗКС</a>
+        <a href="catalog-list.html">Черенки для прививки</a>
+        <a href="catalog-grid.html">Столовые сорта</a>
+        <a href="catalog-grid.html">Технические сорта</a>
+        <a href="catalog-table.html">Кишмиш</a>
+      </div>
+      <div class="footer__col">
+        <h5>Покупателям</h5>
+        <a href="account.html">Личный кабинет</a>
+        <a href="index.html#podbor">Подбор сорта</a>
+        <a href="index.html#trust">Доставка и оплата</a>
+        <a href="index.html#trust">Гарантия приживаемости</a>
+        <a href="index.html#trust">Отзывы садоводов</a>
+        <a href="compare.html">Сравнение сортов</a>
+      </div>
+      <div class="footer__col">
+        <h5>Питомник</h5>
+        <a href="index.html#footer">О нас</a>
+        <a href="blog.html">Школа виноградаря</a>
+        <a href="index.html#footer">Контакты</a>
+        <a href="index.html#footer">Адрес маточника</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 «Лоза». Питомник винограда. Все права защищены.</span>
+      <span>Дизайн-концепция сайта. Цены, сорта и характеристики — примерные.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

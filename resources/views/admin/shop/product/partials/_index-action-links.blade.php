@@ -1,7 +1,7 @@
 <div class="flex flex-nowrap p-1 gap-1" id="nav">
     <div class="flex items-center gap-x-3">
         <label for="toggle-{{$product->id}}" class="relative inline-block w-11 h-6 cursor-pointer">
-            <input type="checkbox" id="toggle-{{$product->id}}" class="toggle-status peer sr-only" @checked((int) $product->status === 0) data-url="{{route('admin.product.toggle.status', ['product_id' => $product->id])}}" >
+            <input type="checkbox" id="toggle-{{$product->id}}" class="toggle-status peer sr-only" @checked((int) $product->status === 1) data-url="{{route('admin.product.toggle.status', ['product_id' => $product->id])}}" >
             <span class="absolute inset-0 bg-gray-200 rounded-full transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:opacity-50 peer-disabled:pointer-events-none"></span>
             <span class="absolute top-1/2 start-0.5 -translate-y-1/2 size-5 bg-white rounded-full shadow-xs transition-transform duration-200 ease-in-out peer-checked:translate-x-full"></span>
         </label>

@@ -11,8 +11,8 @@
         <div class="flex flex-wrap items-center gap-2">
             <span class="font-medium text-gray-700">{{ $item->getAuthorName() }}</span>
             <span>#{{ $item->id }}</span>
-            <span class="inline-flex items-center rounded-full px-2 py-0.5 font-medium {{ (int) $item->status === 0 ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
-                {{ (int) $item->status === 0 ? 'Опубликован' : 'На модерации' }}
+            <span class="inline-flex items-center rounded-full px-2 py-0.5 font-medium {{ (int) $item->status === 1 ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
+                {{ (int) $item->status === 1 ? 'Опубликован' : 'На модерации' }}
             </span>
         </div>
 

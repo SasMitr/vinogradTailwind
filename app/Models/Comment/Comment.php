@@ -62,7 +62,7 @@ class Comment extends Model
 
     public function scopeActive($query)
     {
-        return $query->where('status', 0);
+        return $query->where('status', 1);
     }
 
     public static function add($fields, $user_comment = 0)
@@ -71,7 +71,7 @@ class Comment extends Model
         $comment->fill($fields);
         $comment->date_coment = time();
         $comment->user_id = Auth::check() ? Auth::user()->id : 0;
-        $comment->status = is_admin() ? 0 : 1;
+        $comment->status = is_admin() ? 1 : 0;
         $comment->user_coment = $user_comment;
         $comment->save();
         return $comment;
@@ -91,7 +91,7 @@ class Comment extends Model
 
     public function toggleStatus()
     {
-        return ($this->status == 0) ? $this->allow() : $this->disAllow();
+        return $this->status ? $this->disAllow() : $this->allow();
     }
 
     public function remove()
@@ -111,18 +111,17 @@ class Comment extends Model
 
     public static function getNewCommentsCount($model)
     {
-        $temp = self::where('status', 1)->whereNotNull($model)->get();
-        return $temp->count();
+        return self::where('status', 0)->whereNotNull($model)->count();
     }
 
     public function getCildrenComments($id)
     {
-        return $this->where(['status' => 0, 'parent_id' => $id])->get();
+        return $this->where(['status' => 1, 'parent_id' => $id])->get();
     }
 
     public static function getAllProductComments($id, $field_id = 'product_id')
     {
-        $temps = self::with('author', 'commentAuthor')->where([$field_id => $id, 'status' => 0])->orderBy('id', 'asc')->get();
+        $temps = self::with('author', 'commentAuthor')->where([$field_id => $id, 'status' => 1])->orderBy('id', 'asc')->get();
         foreach ($temps as $temp) {
             $temp->push($temp->author);
             $temp->push($temp->commentAuthor);

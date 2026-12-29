@@ -1,5 +1,6 @@
 import Post from "#/common/fetch/post.js";
 import * as handler from "#/common/handlerErrors.js";
+import * as toastr from "@/common/toastr.js";
 
 export default function redirect (modal) {
     try {
@@ -17,7 +18,10 @@ export default function redirect (modal) {
                 }
             });
             response.success = function () {
-                window.location.href = response.data.success;
+                toastr.success('Успешное удаление. Сейчас произойдет перенаправление на страницу ' + response.data.success);
+                setTimeout(() => {
+                    window.location.href = response.data.success;
+                }, 2000);
             }
             response.error = function () {
                 handler.errorsHandler(response.data.errors, form);

@@ -29,7 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
 //            Route::middleware(['web', Admin::class])
                 ->prefix('admin')
                 ->as('admin.')
-                ->group(base_path('routes/admin.php'));
+                ->group(base_path('routes/admin/admin.php'));
 
         },
     )

@@ -107,7 +107,7 @@ class Category extends Model
 
     public function scopeActive($query)
     {
-        return $query->where('status', 0);
+        return $query->where('status', 1);
     }
 
     public static function add($fields)
@@ -120,6 +120,7 @@ class Category extends Model
         $category->meta_desc = $fields['meta_desc'] ?: $fields['title'];
         $category->date_add = time();
         $category->date_edit = time();
+        $category->status = 1;
 
         $category->save();
         return $category;

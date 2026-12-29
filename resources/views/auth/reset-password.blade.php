@@ -1,8 +1,6 @@
 @extends('auth._layout')
 
-@section('title', 'Сброс пароля/' . config('app.name'))
-@section('key', '')
-@section('desc', '')
+@section('title', 'Сброс пароля | Лоза')
 
 @section('auth-title', 'Сброс пароля')
 

@@ -37,7 +37,7 @@
                     type="checkbox"
                     id="toggle-{{ $post->id }}"
                     class="toggle-status peer sr-only"
-                    @checked((int)$post->status === 0)
+                    @checked((int)$post->status === 1)
                     data-url="{{ route('admin.blog.posts.ajax.status', $post) }}"
                 >
                 <span class="absolute inset-0 bg-gray-200 rounded-full transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:opacity-50 peer-disabled:pointer-events-none"></span>

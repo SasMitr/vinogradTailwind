@@ -7,4 +7,5 @@ return [
     App\Providers\AdminSidebarProvider::class,
     App\Providers\VariableServiceProvider::class,
     App\Providers\CacheServiceProvider::class,
+    App\Providers\FiltersServiceProvider::class,
 ];

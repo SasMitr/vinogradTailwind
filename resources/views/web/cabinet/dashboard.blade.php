@@ -1,8 +1,7 @@
 @extends('web.layouts.base')
 
-@section('title', 'Кабинет. Главная')
-@section('desc', '')
-@section('key', '')
+@section('title', 'Кабинет. Главная | Лоза')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
 {{--    <div class="lg:col-span-9 md:col-span-8">--}}

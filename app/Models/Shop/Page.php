@@ -22,13 +22,14 @@ class Page extends Model
 
     public function scopeActive($query)
     {
-        return $query->where('status', 0);
+        return $query->where('status', self::IS_PUBLIC);
     }
 
     public static function add($fields)
     {
         $page = new static;
         $page->fill($fields->all());
+        $page->status = self::IS_PUBLIC;
         $page->save();
         self::setPage();
 
@@ -61,12 +62,12 @@ class Page extends Model
 
     public function toggleStatus($value)
     {
-        return ($value == null) ? $this->setDraft() : $this->setPublic();
+        return $value ? $this->setPublic() : $this->setDraft();
     }
 
     public function toggledsStatus()
     {
-        return ($this->status == 0) ? $this->setPublic() : $this->setDraft();
+        return $this->status ? $this->setDraft() : $this->setPublic();
     }
 
     public static function moveUp($id)

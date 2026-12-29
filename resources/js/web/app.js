@@ -1,6 +1,6 @@
-import './plugins.init.js';
-import './main.js';
-import './index.js';
+// import './plugins.init.js';
+// import './main.js';
+// import './index.js';
 
 // import '../../css/web/main.css';
 
@@ -13,9 +13,9 @@ import './index.js';
 
 
 
-//import Alpine from 'alpinejs';
-//window.Alpine = Alpine;
-//Alpine.start();
+import Alpine from 'alpinejs';
+window.Alpine = Alpine;
+Alpine.start();
 
 
 // import '../assets/libs/tobii/js/tobii.min.js';

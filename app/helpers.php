@@ -1,6 +1,6 @@
 <?php
 
-//use App\Filter\FilterManager;
+use App\Filter\FilterManager;
 //use \App\Status\Status;
 use App\Models\Shop\DeliveryMethod;
 use App\Status\Status;
@@ -300,5 +300,32 @@ if (! function_exists('ignorPhone'))
     function ignorPhone($phone)
     {
         return substr($phone, -9);
+    }
+}
+
+if (! function_exists('highlightSearchQuery'))
+{
+    function highlightSearchQuery(string $text, string $query): string
+    {
+        if ($query === '') {
+            return e($text);
+        }
+
+        // Сравниваем так же, как utf8mb4_unicode_ci в MySQL: ё и е считаются одной буквой
+        $normalizedText = str_replace(['ё', 'Ё'], ['е', 'Е'], $text);
+        $normalizedQuery = str_replace(['ё', 'Ё'], ['е', 'Е'], $query);
+
+        $highlighted = '';
+        $offset = 0;
+        $textLength = mb_strlen($text);
+        $queryLength = mb_strlen($query);
+
+        while ($offset < $textLength && ($position = mb_stripos($normalizedText, $normalizedQuery, $offset)) !== false) {
+            $highlighted .= e(mb_substr($text, $offset, $position - $offset));
+            $highlighted .= '<strong>' . e(mb_substr($text, $position, $queryLength)) . '</strong>';
+            $offset = $position + $queryLength;
+        }
+
+        return $highlighted . e(mb_substr($text, $offset));
     }
 }

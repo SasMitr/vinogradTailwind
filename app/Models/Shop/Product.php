@@ -10,8 +10,11 @@ use App\Models\Shop\QueryBuilder\ProductQueryBuilder;
 use App\Models\Traits\GalleryServais;
 use App\Models\Traits\HasSlug;
 use App\Models\Traits\ImageServais;
+use App\Services\PostContentService;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Pipeline;
 use Illuminate\Support\Str;
 
 class Product extends Model
@@ -41,6 +44,21 @@ class Product extends Model
     public function newEloquentBuilder($query): ProductQueryBuilder
     {
         return new ProductQueryBuilder($query);
+    }
+
+    protected function renderedContent(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => PostContentService::render($this->content),
+        );
+    }
+
+// Для загрузки в визуальный редактор (чистый <img>)
+    protected function editorContent(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => PostContentService::toEditorHtml($this->content),
+        );
     }
 
     public function category()
@@ -82,8 +100,7 @@ class Product extends Model
 
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('status', 1);
-//        return $query->where('status', 0);
+        return $query->where('vinograd_products.status', self::IS_PUBLIC);
     }
 
     public function scopeGetByStatus(Builder $query, $status): Builder
@@ -107,19 +124,8 @@ class Product extends Model
 
     public function scopeCategory(Builder $query, $request, $category): Builder
     {
-        if ($category){
+        if ($category) {
             $query->where('vinograd_products.' . $category->category_field . '_id', $category->id);
-        }
-
-        if ($request->country && $request->selection) {
-            $query->where(function ($query) use ($request) {
-                $query->whereIn('country_id', $request->country)
-                    ->orWhereIn('selection_id', $request->selection);
-            });
-        } elseif ($request->country){
-            $query->whereIn('country_id', $request->country);
-        } elseif ($request->selection){
-            $query->whereIn('selection_id', $request->selection);
         }
 
         return $query;
@@ -143,15 +149,9 @@ class Product extends Model
 
     public function scopeFiltered(Builder $query): Builder
     {
-//        return app(Pipeline::class)
-//            ->send($query)
-//            ->through(filters())
-//            ->thenReturn();
-
-        foreach (filters() as $filter) {
-            $query = $filter->apply($query);
-        }
-        return $query;
+        return Pipeline::send($query)
+            ->through(filters())
+            ->thenReturn();
     }
 
 //----------- end scope ---------------------------------------------
@@ -214,15 +214,12 @@ class Product extends Model
 
     public function toggleStatus($value)
     {
-        return $value ? $this->setDraft() : $this->setPublic();
-//        return ($value == null) ? $this->setDraft() : $this->setPublic();
+        return $value ? $this->setPublic() : $this->setDraft();
     }
 
     public function toggledsStatus()
     {
-//        dd($this->status, $this->status === 0, $this->status === null);
-        return $this->status === 0 ? $this->setPublic() : $this->setDraft();
-//        return $this->status === 0 ? dd('true', $this->status === 0) : dd('false', $this->status === 0);
+        return $this->status ? $this->setDraft() : $this->setPublic();
     }
 
     public function setFeatured()

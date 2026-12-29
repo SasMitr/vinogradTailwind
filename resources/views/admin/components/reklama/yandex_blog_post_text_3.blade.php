@@ -1,3 +1,3 @@
-<span>
+<script>
     Block 3
-</span>
+</script>

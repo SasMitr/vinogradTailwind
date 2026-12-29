@@ -31,7 +31,7 @@ class Category extends Model
     //========= scope ===================
     public function scopeActive($query)
     {
-        return $query->where('status', 0);
+        return $query->where('status', 1);
     }
 
     //======================================
@@ -40,6 +40,7 @@ class Category extends Model
         $category = new static;
         $category->fill($fields);
         $category->fillSeoDefaults();
+        $category->status = 1;
         $category->save();
 
         return $category;
@@ -67,7 +68,7 @@ class Category extends Model
 
     public function toggleStatus(): void
     {
-        $this->status = (int) $this->status === 0 ? 1 : 0;
+        $this->status = (int) $this->status === 1 ? 0 : 1;
         $this->save();
     }
 

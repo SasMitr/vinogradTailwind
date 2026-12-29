@@ -3,6 +3,7 @@
 /*@import "./main.css";*/
 
 @source '../../resources/js/common/UI.js';
+@source '../../resources/js/admin/modules/shop/product/productCatalog/*.js';
 @source '../../resources/views/admin/**/*.blade.php';
 /*@source '../../resources/components/admin!**!*.blade.php';*/
 
@@ -318,9 +319,9 @@ button:focus-visible {
 
 .profile ul {
     position: absolute;
-    right: 0;
+    /*right: 0;*/
     top: 3rem;
-    min-width: 190px;
+    /*min-width: 190px;*/
     overflow: hidden;
     border-width: 2px;
     border-color: #5a63831a;
@@ -433,6 +434,30 @@ table.table-striped tbody tr td,
 table.table-striped tbody tr:first-child td {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+}
+
+@keyframes product-row-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(-12px);
+        background-color: #bbf7d0;
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(0);
+        background-color: #dcfce7;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        background-color: transparent;
+    }
+}
+
+table.product-table tbody tr.product-row-appear {
+    animation: product-row-appear 1s ease-out;
 }
 
 table .invoice-table tr td:last-child {

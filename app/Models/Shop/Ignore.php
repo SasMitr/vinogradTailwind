@@ -29,6 +29,7 @@ class Ignore extends Model
         $ignor->phone = $fields->phone;
         $ignor->email = $fields->email;
         $ignor->note = $fields->note;
+        $ignor->is_blocked = 1;
         $ignor->save();
 
         return $ignor;
@@ -39,7 +40,7 @@ class Ignore extends Model
         $this->phone = $fields->phone;
         $this->email = $fields->email;
         $this->note = $fields->note;
-        $this->is_blocked = 0;
+        $this->is_blocked = 1;
         $this->save();
     }
 
@@ -51,7 +52,7 @@ class Ignore extends Model
 
     public function scopeBlocked (Builder $query): Builder
     {
-        return $query->where('is_blocked', 0);
+        return $query->where('is_blocked', 1);
     }
 
     public static function isIgnore($email, $phone)

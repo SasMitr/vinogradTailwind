@@ -17,13 +17,13 @@ class Modification extends Model
         return new ModificationQueryBuilder($query);
     }
 
-    protected static function booted(): void
-    {
-        $clearCache = fn () => Cache::forget('vinograd_modifications_map');
-
-        static::saved($clearCache);
-        static::deleted($clearCache);
-    }
+//    protected static function booted(): void
+//    {
+//        $clearCache = fn () => Cache::forget('vinograd_modifications_map');
+//
+//        static::saved($clearCache);
+//        static::deleted($clearCache);
+//    }
 
     public static function getModificationsFromCache()
     {

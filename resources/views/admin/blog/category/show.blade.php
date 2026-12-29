@@ -28,8 +28,8 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium {{ (int) $category->status === 0 ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
-                    {{ (int) $category->status === 0 ? 'Активна' : 'Скрыта' }}
+                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium {{ (int) $category->status === 1 ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
+                    {{ (int) $category->status === 1 ? 'Активна' : 'Скрыта' }}
                 </span>
 
                 <label for="toggle-{{ $category->id }}" class="relative inline-block h-6 w-11 cursor-pointer">
@@ -37,7 +37,7 @@
                         type="checkbox"
                         id="toggle-{{ $category->id }}"
                         class="toggle-status peer sr-only"
-                        @checked((int) $category->status === 0)
+                        @checked((int) $category->status === 1)
                         data-url="{{ route('admin.blog.categories.ajax.status', $category) }}"
                     >
                     <span class="absolute inset-0 rounded-full bg-gray-200 transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:pointer-events-none peer-disabled:opacity-50"></span>
@@ -73,7 +73,7 @@
                     <h2 class="mb-4 font-semibold text-gray-900">Описание категории</h2>
 
                     @if ($category->content)
-                        <div class="text-gray-700 [&_a]:text-primary [&_a]:underline [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:font-semibold [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-3 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-6">
+                        <div class="flow-root text-gray-700 [&_a]:text-primary [&_a]:underline [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:font-semibold [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-3 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-6">
                             {!! $category->content !!}
                         </div>
                     @else
@@ -149,7 +149,7 @@
                         <div class="flex items-start justify-between gap-3">
                             <dt class="shrink-0 text-gray-500">Статус</dt>
                             <dd class="text-right text-gray-900">
-                                {{ (int) $category->status === 0 ? 'Активна' : 'Скрыта' }}
+                                {{ (int) $category->status === 1 ? 'Активна' : 'Скрыта' }}
                             </dd>
                         </div>
 

@@ -28,8 +28,8 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium {{ (int) $comment->status === 0 ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
-                    {{ (int) $comment->status === 0 ? 'Опубликован' : 'На модерации' }}
+                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium {{ (int) $comment->status === 1 ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
+                    {{ (int) $comment->status === 1 ? 'Опубликован' : 'На модерации' }}
                 </span>
 
                 <label for="toggle-{{ $comment->id }}" class="relative inline-block h-6 w-11 cursor-pointer">
@@ -37,7 +37,7 @@
                         type="checkbox"
                         id="toggle-{{ $comment->id }}"
                         class="toggle-status peer sr-only"
-                        @checked((int) $comment->status === 0)
+                        @checked((int) $comment->status === 1)
                         data-url="{{ route('admin.comments.toggle.status', $comment) }}"
                     >
                     <span class="absolute inset-0 rounded-full bg-gray-200 transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:pointer-events-none peer-disabled:opacity-50"></span>

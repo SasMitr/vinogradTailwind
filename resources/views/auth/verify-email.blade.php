@@ -1,8 +1,6 @@
 @extends('auth._layout')
 
-@section('title', 'Подтвердить Email')
-@section('key', '')
-@section('desc', '')
+@section('title', 'Подтверждение Email | Лоза')
 
 @section('auth-title', 'Подтвердить Email')
 

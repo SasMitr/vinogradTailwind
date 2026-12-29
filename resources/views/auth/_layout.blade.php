@@ -1,5 +1,7 @@
 @extends('web.layouts.base')
 
+@section('robots', 'noindex, nofollow')
+
 @section('content')
     <section class="md:h-screen py-36 flex items-center bg-orange-500/10 dark:bg-orange-500/20 bg-[url('../../assets/images/hero/bg-shape.png')] bg-center bg-no-repeat bg-cover">
 {{--        <div class="container relative">--}}

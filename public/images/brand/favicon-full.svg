@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Виноград в Минске</title>
+  <rect width="64" height="64" fill="#1F3D2C"/>
+  <g transform="translate(32 32) scale(0.9) translate(-32 -32)">
+    <path d="M32 21 C 32 16 33 11.5 35.5 7.5" fill="none" stroke="#EBCF97" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M31.5 21.5 C 26 14.5 18.5 10.5 11.5 12 C 13.5 18.5 20 23 30 23.5 Z" fill="#D8A84C"/>
+    <path d="M32.5 21.5 C 38 14.5 45.5 10.5 52.5 12 C 50.5 18.5 44 23 34 23.5 Z" fill="#EBCF97"/>
+    <path d="M29.5 20.5 C 24.5 17 19.5 14.5 14.5 13.5 M34.5 20.5 C 39.5 17 44.5 14.5 49.5 13.5" fill="none" stroke="#1F3D2C" stroke-width="0.9" stroke-linecap="round" opacity=".3"/>
+    <g fill="#F5EFE3" stroke="#1F3D2C" stroke-width="0.7" stroke-linejoin="round">
+      <circle cx="24.5" cy="25.5" r="4.4"/><circle cx="32" cy="25.5" r="4.4"/><circle cx="39.5" cy="25.5" r="4.4"/>
+      <circle cx="20.5" cy="33.5" r="4.6"/><circle cx="28" cy="33.5" r="4.6"/><circle cx="36" cy="33.5" r="4.6"/><circle cx="43.5" cy="33.5" r="4.6"/>
+      <circle cx="24" cy="41.5" r="4.5"/><circle cx="32" cy="41.5" r="4.5"/><circle cx="40" cy="41.5" r="4.5"/>
+      <circle cx="28" cy="49" r="4.3"/><circle cx="36" cy="49" r="4.3"/>
+      <circle cx="32" cy="55.8" r="4.1"/>
+    </g>
+  </g>
+</svg>

@@ -43,7 +43,7 @@
                             type="checkbox"
                             id="toggle-{{ $product->id }}"
                             class="toggle-status peer sr-only"
-                            @checked((int) $product->status === 0)
+                            @checked((int) $product->status === 1)
                             data-url="{{ route('admin.product.toggle.status', $product) }}"
                         >
                         <span class="absolute inset-0 rounded-full bg-gray-200 transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:pointer-events-none peer-disabled:opacity-50"></span>
@@ -129,8 +129,8 @@
                 @include('admin.components._contents')
 
                 @if ($product->content)
-                    <div class="text-gray-700 [&_a]:text-primary [&_a]:underline [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:font-semibold [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-3 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-6">
-                        {!! $product->content !!}
+                    <div class="flow-root text-gray-700 [&_a]:text-primary [&_a]:underline [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:font-semibold [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-3 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-6">
+                        {!! $product->rendered_content !!}
                     </div>
                 @else
                     <p class="text-sm text-gray-400">Текст товара не заполнен.</p>

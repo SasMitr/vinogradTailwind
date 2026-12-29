@@ -23,7 +23,7 @@ class DeliveryMethod extends Model
 
     public function scopeActive($query)
     {
-        return $query->where('status', 0);
+        return $query->where('status', self::IS_PUBLIC);
     }
 
     public function scopeFilterCost($query, $cost)
@@ -43,6 +43,7 @@ class DeliveryMethod extends Model
     {
         $method = new static();
         $method->fill($request->all());
+        $method->status = self::IS_PUBLIC;
         $method->sort = DeliveryMethod::all()->count() + 1;
         $method->save();
         return $method;
@@ -80,12 +81,12 @@ class DeliveryMethod extends Model
 
     public function toggleStatus($value)
     {
-        return ($value == null) ? $this->setDraft() : $this->setPublic();
+        return $value ? $this->setPublic() : $this->setDraft();
     }
 
     public function toggledsStatus()
     {
-        return ($this->status == 0) ? $this->setPublic() : $this->setDraft();
+        return $this->status ? $this->setDraft() : $this->setPublic();
     }
 
     public function getDeliveryCost($weight)

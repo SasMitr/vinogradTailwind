@@ -14,7 +14,7 @@
                 @endisset
             </div>
         </button>
-        <ul x-show="open" x-transition="" x-transition.duration.300ms="" class="min-w-80 shadow-md" style="display: none;">
+        <ul x-show="open" x-transition="" x-transition.duration.300ms="" class="min-w-80 left-0 shadow-md" style="display: none;">
             @foreach(deliverysArray() as $key => $name)
                 <li @class(
                     [

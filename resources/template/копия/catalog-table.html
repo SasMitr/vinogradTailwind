@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог сортов винограда — таблица | ЛОЗА</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/inner.css">
+</head>
+<body>
+
+<!-- SVG-спрайт -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bunch" viewBox="0 0 200 230">
+      <path d="M100 10 C 98 24 98 36 100 50" fill="none" stroke="#7C6A4B" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 46 C 82 28 56 24 36 36 C 44 54 66 62 92 56 Z" fill="#5F7F4E"/>
+      <path d="M100 46 C 118 28 144 24 164 36 C 156 54 134 62 108 56 Z" fill="#6B8C56"/>
+      <g fill="currentColor">
+        <circle cx="64" cy="70" r="21"/><circle cx="100" cy="66" r="22"/><circle cx="136" cy="70" r="21"/>
+        <circle cx="43" cy="100" r="21"/><circle cx="81" cy="99" r="22"/><circle cx="121" cy="100" r="22"/><circle cx="158" cy="100" r="21"/>
+        <circle cx="60" cy="132" r="22"/><circle cx="100" cy="130" r="23"/><circle cx="140" cy="132" r="22"/>
+        <circle cx="80" cy="163" r="21"/><circle cx="121" cy="163" r="21"/>
+        <circle cx="100" cy="192" r="20"/>
+      </g>
+      <g fill="#fff" opacity=".2">
+        <ellipse cx="57" cy="62" rx="6.5" ry="4" transform="rotate(-28 57 62)"/>
+        <ellipse cx="93" cy="58" rx="7" ry="4.2" transform="rotate(-28 93 58)"/>
+        <ellipse cx="129" cy="62" rx="6.5" ry="4" transform="rotate(-28 129 62)"/>
+        <ellipse cx="36" cy="92" rx="6.5" ry="4" transform="rotate(-28 36 92)"/>
+        <ellipse cx="74" cy="91" rx="7" ry="4.2" transform="rotate(-28 74 91)"/>
+        <ellipse cx="114" cy="92" rx="7" ry="4.2" transform="rotate(-28 114 92)"/>
+        <ellipse cx="151" cy="92" rx="6.5" ry="4" transform="rotate(-28 151 92)"/>
+        <ellipse cx="53" cy="124" rx="6.5" ry="4" transform="rotate(-28 53 124)"/>
+        <ellipse cx="93" cy="122" rx="7" ry="4.2" transform="rotate(-28 93 122)"/>
+        <ellipse cx="133" cy="124" rx="6.5" ry="4" transform="rotate(-28 133 124)"/>
+        <ellipse cx="73" cy="155" rx="6.5" ry="4" transform="rotate(-28 73 155)"/>
+        <ellipse cx="114" cy="155" rx="6.5" ry="4" transform="rotate(-28 114 155)"/>
+        <ellipse cx="93" cy="184" rx="6" ry="3.8" transform="rotate(-28 93 184)"/>
+      </g>
+    </symbol>
+    <g id="leaf-shape">
+      <g fill="currentColor">
+        <ellipse cx="0" cy="-82" rx="30" ry="86"/>
+        <ellipse cx="0" cy="-78" rx="28" ry="78" transform="rotate(-40)"/>
+        <ellipse cx="0" cy="-78" rx="28" ry="78" transform="rotate(40)"/>
+        <ellipse cx="0" cy="-62" rx="23" ry="62" transform="rotate(-76)"/>
+        <ellipse cx="0" cy="-62" rx="23" ry="62" transform="rotate(76)"/>
+      </g>
+      <g fill="none" stroke="#E7F0DC" stroke-opacity=".34" stroke-width="2.2" stroke-linecap="round">
+        <path d="M0 0 V -152"/>
+        <path d="M0 -8 L -50 -92"/>
+        <path d="M0 -8 L 50 -92"/>
+        <path d="M0 -4 L -58 -58"/>
+        <path d="M0 -4 L 58 -58"/>
+      </g>
+    </g>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M4 5h2l2.2 10.2h9.6L20 8H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.4" fill="currentColor"/><circle cx="17" cy="19" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.7-3.6 3.6-5.7 7.5-5.7s6.8 2.1 7.5 5.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 7l8 4 8-4M12 11v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 20 20"><g fill="currentColor"><rect x="2" y="2" width="6.5" height="6.5" rx="1.6"/><rect x="11.5" y="2" width="6.5" height="6.5" rx="1.6"/><rect x="2" y="11.5" width="6.5" height="6.5" rx="1.6"/><rect x="11.5" y="11.5" width="6.5" height="6.5" rx="1.6"/></g></symbol>
+    <symbol id="icon-list" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 5h11M7 10h11M7 15h11"/><circle cx="3" cy="5" r="1.1" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="3" cy="15" r="1.1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="icon-table" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="3" width="16" height="14" rx="2.2"/><path d="M2 8h16M2 12.5h16M8 8v9"/></g></symbol>
+    <symbol id="icon-compare" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v12M7 16l-3-3M7 16l3-3M13 16V4M13 4l-3 3M13 4l3 3"/></g></symbol>
+    <symbol id="logo-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#1F3D2C"/><path d="M24 11c4 1 7 4 8 8 3 0 6 1 9 3-2 4-6 6-9 7 1 4 1 8-2 11-2-3-4-5-5-8-2 3-4 5-6 7-1-4-1-7 0-10-4-1-7-4-9-7 3-2 6-3 9-3 1-4 3-7 5-8z" fill="#F5EFE3"/><path d="M24 17v17M24 24l-5-5M24 28l5-5" fill="none" stroke="#1F3D2C" stroke-width="1.5" stroke-linecap="round" opacity=".65"/></symbol>
+  </defs>
+</svg>
+
+<!-- Верхняя полоса -->
+<div class="topbar">
+  <div class="container topbar__in">
+    <div class="topbar__note"><span class="topbar__dot"></span>Сезон 2027 открыт: черенки из зимней заготовки уже в наличии</div>
+    <div class="topbar__links">
+      <a href="index.html#trust">Доставка</a>
+      <a href="index.html#trust">Гарантии</a>
+      <a href="#contacts">Агроном на связи</a>
+      <a class="topbar__phone" href="tel:+375291234567">+375 29 123-45-67</a>
+    </div>
+  </div>
+</div>
+
+<!-- Шапка -->
+<header class="header">
+  <div class="container header__in">
+    <a class="logo" href="index.html" aria-label="Лоза — питомник винограда">
+      <svg class="logo__mark" viewBox="0 0 48 48"><use href="#logo-mark"/></svg>
+      <span class="logo__text"><b>ЛОЗА</b><small>питомник винограда</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="is-current" href="catalog-grid.html">Каталог<span class="nav__caret">▾</span></a>
+      <a href="index.html#podbor">Подбор сорта</a>
+      <a href="blog.html">Школа виноградаря</a>
+      <a href="index.html#trust">Доставка и гарантии</a>
+      <a href="index.html#footer">О питомнике</a>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn header__search" type="button" aria-label="Поиск по каталогу">
+        <svg width="20" height="20" viewBox="0 0 24 24"><use href="#icon-search"/></svg>
+      </button>
+      <a class="icon-btn" href="account.html" aria-label="Личный кабинет">
+        <svg width="20" height="20" viewBox="0 0 24 24"><use href="#icon-user"/></svg>
+      </a>
+      <a class="icon-btn" href="wishlist.html" aria-label="Избранное">
+        <svg width="20" height="20" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>
+      </a>
+      <a class="cart" href="cart.html" aria-label="Корзина, 2 товара">
+        <svg width="19" height="19" viewBox="0 0 24 24"><use href="#icon-cart"/></svg>
+        Корзина <span class="cart__count js-cart-count">2</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="sortbar">
+  <div class="container sortbar__in">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a> <i>/</i> <a href="catalog-grid.html">Каталог</a> <i>/</i> <span class="current">Все сорта</span></nav>
+    <div class="sortbar__controls"><span class="sortbar__count">Найдено сортов: <b data-visible-count>9</b></span><label class="sort-select"><span>Сортировка</span><select data-sort aria-label="Сортировка"><option value="popular">по популярности</option><option value="price_asc">сначала дешевле</option><option value="price_desc">сначала дороже</option><option value="rating">по рейтингу</option><option value="name">по алфавиту</option></select></label><div class="view-switch" role="group" aria-label="Вид каталога"><a href="catalog-grid.html" aria-label="Сетка" title="Сетка"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-grid"/></svg></a><a href="catalog-list.html" aria-label="Список" title="Список"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-list"/></svg></a><a class="is-active" aria-current="page" href="catalog-table.html" aria-label="Таблица" title="Таблица"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-table"/></svg></a></div></div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="inner-layout">
+    <aside class="sidebar" aria-label="Контакты и фильтры">
+      <div class="side-card side-contacts" id="contacts">
+        <span class="side-contacts__eyebrow">Агроном на связи</span>
+        <h3>Поможем выбрать сорт под ваш участок</h3>
+        <p>Расскажите о регионе, почве и цели посадки — подберём 3–5 сортов и подскажем, как укрыть лозу на первую зиму.</p>
+        <a class="side-contacts__phone" href="tel:+375291234567">+375 29 123-45-67<small>Ежедневно с 9:00 до 21:00</small></a>
+        <div class="messengers">
+          <a href="#" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+          <a href="#" aria-label="Viber">VB</a>
+          <span>Отвечаем за 15 минут</span>
+        </div>
+        <a class="btn btn--gold" href="mailto:agronom@loza.example">Написать агроному <span class="btn__arrow">→</span></a>
+      </div>
+      <form class="side-card side-filters" data-filters aria-label="Фильтры каталога">
+        <div class="side-filters__head">
+          <h3>Фильтры</h3>
+          <button class="side-filters__reset" type="button" data-filter-reset>Сбросить</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group__title">Тип сорта</span>
+          <div class="check-list">
+            <label><input type="checkbox" data-filter="type" value="table"><i></i>Столовые<span class="count">5</span></label>
+            <label><input type="checkbox" data-filter="type" value="wine"><i></i>Технические<span class="count">2</span></label>
+            <label><input type="checkbox" data-filter="type" value="kishmish"><i></i>Кишмиш<span class="count">2</span></label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group__title">Срок созревания</span>
+          <div class="check-list">
+            <label><input type="checkbox" data-filter="ripening" value="very-early"><i></i>Очень ранний<span class="count">3</span></label>
+            <label><input type="checkbox" data-filter="ripening" value="early"><i></i>Ранний<span class="count">3</span></label>
+            <label><input type="checkbox" data-filter="ripening" value="mid"><i></i>Средний<span class="count">2</span></label>
+            <label><input type="checkbox" data-filter="ripening" value="late"><i></i>Средне-поздний<span class="count">1</span></label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group__title">Выдерживает морозы до</span>
+          <div class="chips chips--light">
+            <button class="chip" type="button" data-filter="frost" data-value="-20">−20 °C</button>
+            <button class="chip" type="button" data-filter="frost" data-value="-24">−24 °C</button>
+            <button class="chip" type="button" data-filter="frost" data-value="-28">−28 °C</button>
+            <button class="chip" type="button" data-filter="frost" data-value="-32">−32 °C</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="range-meta"><span>Цена саженца, до</span><b data-price-output>30 р.</b></div>
+          <input class="price-range" type="range" min="15" max="30" step="1" value="30" data-filter="price" aria-label="Максимальная цена саженца">
+        </div>
+        <button class="btn btn--primary side-filters__apply" type="button" data-filter-apply>Показать результаты <span class="side-filters__count" data-filter-count>9</span></button>
+      </form>
+    </aside>
+    <main class="inner-main">
+
+      <div class="inner-head">
+        <div>
+          <span class="eyebrow">Каталог • сезон 2027</span>
+          <h1 class="title">Все сорта <em>винограда</em></h1>
+          <p>Столовые, технические и кишмишные сорта из собственного маточника. Фильтруйте по типу, сроку созревания, морозостойкости и цене — или попросите агронома подобрать сорт под ваш регион.</p>
+        </div>
+        <div class="inner-head__aside"><b>120+</b>сортов в питомнике</div>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th scope="col">Сорт</th>
+                <th scope="col">Созревание</th>
+                <th scope="col">Морозостойкость</th>
+                <th scope="col">Ягода</th>
+                <th scope="col">Рейтинг</th>
+                <th scope="col">Цена</th>
+                <th scope="col"><span class="sprite">Действия</span></th>
+              </tr>
+            </thead>
+            <tbody data-product-list>
+            <tr class="product--plum" data-product data-name="Атос" data-types="table" data-ripening="very-early" data-frost="24" data-price="24" data-price-cutting="6" data-rating="4.9" data-popularity="100">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Столовый</small><a href="product.html">Атос</a></span>
+                </div>
+              </td>
+              <td>100–105 дней</td>
+              <td class="table-frost"><span>−24 °C</span></td>
+              <td>18–20 г</td>
+              <td><span class="rating"><b>★</b>4.9</span></td>
+              <td><div class="table-price"><b class="js-price">24 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Атос» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Атос» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Атос» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="product--green" data-product data-name="Аркадия" data-types="table" data-ripening="early" data-frost="21" data-price="22" data-price-cutting="5" data-rating="4.8" data-popularity="96">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Столовый</small><a href="product.html">Аркадия</a></span>
+                </div>
+              </td>
+              <td>110–120 дней</td>
+              <td class="table-frost"><span>−21 °C</span></td>
+              <td>12–15 г</td>
+              <td><span class="rating"><b>★</b>4.8</span></td>
+              <td><div class="table-price"><b class="js-price">22 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Аркадия» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Аркадия» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Аркадия» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="product--blue" data-product data-name="Маршал Фош" data-types="wine" data-ripening="mid" data-frost="30" data-price="20" data-price-cutting="5" data-rating="4.7" data-popularity="84">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Технический</small><a href="product.html">Маршал Фош</a></span>
+                </div>
+              </td>
+              <td>115–125 дней</td>
+              <td class="table-frost"><span>−30 °C</span></td>
+              <td>4–6 г</td>
+              <td><span class="rating"><b>★</b>4.7</span></td>
+              <td><div class="table-price"><b class="js-price">20 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Маршал Фош» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Маршал Фош» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Маршал Фош» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="product--rose" data-product data-name="Кишмиш Лучистый" data-types="kishmish" data-ripening="early" data-frost="21" data-price="28" data-price-cutting="7" data-rating="4.9" data-popularity="92">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Кишмиш</small><a href="product.html">Кишмиш Лучистый</a></span>
+                </div>
+              </td>
+              <td>105–115 дней</td>
+              <td class="table-frost"><span>−21 °C</span></td>
+              <td>5–7 г</td>
+              <td><span class="rating"><b>★</b>4.9</span></td>
+              <td><div class="table-price"><b class="js-price">28 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Кишмиш Лучистый» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Кишмиш Лучистый» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Кишмиш Лучистый» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="product--rose" data-product data-name="Преображение" data-types="table" data-ripening="early" data-frost="23" data-price="26" data-price-cutting="6" data-rating="4.8" data-popularity="88">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Столовый</small><a href="product.html">Преображение</a></span>
+                </div>
+              </td>
+              <td>105–115 дней</td>
+              <td class="table-frost"><span>−23 °C</span></td>
+              <td>12–18 г</td>
+              <td><span class="rating"><b>★</b>4.8</span></td>
+              <td><div class="table-price"><b class="js-price">26 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Преображение» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Преображение» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Преображение» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="product--blue" data-product data-name="Лидия" data-types="table" data-ripening="late" data-frost="26" data-price="18" data-price-cutting="4" data-rating="4.6" data-popularity="70">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Столовый</small><a href="product.html">Лидия</a></span>
+                </div>
+              </td>
+              <td>135–145 дней</td>
+              <td class="table-frost"><span>−26 °C</span></td>
+              <td>5–7 г</td>
+              <td><span class="rating"><b>★</b>4.6</span></td>
+              <td><div class="table-price"><b class="js-price">18 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Лидия» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Лидия» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Лидия» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="product--green" data-product data-name="Кристалл" data-types="wine" data-ripening="very-early" data-frost="29" data-price="19" data-price-cutting="4" data-rating="4.7" data-popularity="76">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Технический</small><a href="product.html">Кристалл</a></span>
+                </div>
+              </td>
+              <td>105–115 дней</td>
+              <td class="table-frost"><span>−29 °C</span></td>
+              <td>3–4 г</td>
+              <td><span class="rating"><b>★</b>4.7</span></td>
+              <td><div class="table-price"><b class="js-price">19 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Кристалл» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Кристалл» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Кристалл» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="product--plum" data-product data-name="Юбилей Новочеркасска" data-types="table" data-ripening="very-early" data-frost="23" data-price="27" data-price-cutting="6" data-rating="4.8" data-popularity="86">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Столовый</small><a href="product.html">Юбилей Новочеркасска</a></span>
+                </div>
+              </td>
+              <td>100–110 дней</td>
+              <td class="table-frost"><span>−23 °C</span></td>
+              <td>12–16 г</td>
+              <td><span class="rating"><b>★</b>4.8</span></td>
+              <td><div class="table-price"><b class="js-price">27 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Юбилей Новочеркасска» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Юбилей Новочеркасска» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Юбилей Новочеркасска» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr class="product--rose" data-product data-name="Кишмиш 342" data-types="kishmish" data-ripening="mid" data-frost="26" data-price="21" data-price-cutting="5" data-rating="4.6" data-popularity="68">
+              <td>
+                <div class="table-product">
+                  <span class="table-product__thumb"><svg viewBox="0 0 200 230" aria-hidden="true"><use href="#bunch"/></svg></span>
+                  <span class="table-product__name"><small>Кишмиш</small><a href="product.html">Кишмиш 342</a></span>
+                </div>
+              </td>
+              <td>115–125 дней</td>
+              <td class="table-frost"><span>−26 °C</span></td>
+              <td>2–3 г</td>
+              <td><span class="rating"><b>★</b>4.6</span></td>
+              <td><div class="table-price"><b class="js-price">21 р.</b><small class="js-price-label">саженец с ЗКС</small></div></td>
+              <td>
+                <div class="table-actions">
+                  <button class="icon-toggle" type="button" data-compare-btn aria-label="Добавить «Кишмиш 342» к сравнению" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><use href="#icon-compare"/></svg></button>
+                  <button class="icon-toggle" type="button" data-fav aria-label="Добавить «Кишмиш 342» в избранное" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"/></svg></button>
+                  <button class="table-cart" type="button" data-add-to-cart aria-label="Добавить «Кишмиш 342» в корзину"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="product-note">
+        <span>В каталоге 120+ сортов, здесь — 9 популярных. Не нашли нужный — спросите агронома.</span>
+        <a href="#contacts">Подобрать сорт у агронома →</a>
+      </div>
+
+      <div class="empty-state" data-empty-state>
+        <h3>Ничего не нашлось</h3>
+        <p>Попробуйте снять часть фильтров — или напишите агроному, и мы подберём сорт под ваш регион вручную.</p>
+        <button class="btn btn--primary" type="button" data-empty-reset>Сбросить фильтры</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Подвал -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__cta">
+      <div>
+        <span class="eyebrow eyebrow--light">Первый шаг — за вами</span>
+        <h2 class="title">Поможем выбрать сорт <em>под ваш регион</em></h2>
+        <p>Расскажите, где и зачем сажаете виноград, — подберём 3–5 сортов, которые точно успеют вызреть, и пришлём памятку по посадке.</p>
+      </div>
+      <div class="footer__actions">
+        <a class="btn btn--gold" href="mailto:agronom@loza.example">Написать агроному <span class="btn__arrow">→</span></a>
+        <a class="footer__phone" href="tel:+375291234567">+375 29 123-45-67<small>Ежедневно с 9:00 до 21:00</small></a>
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a class="logo logo--light" href="index.html" aria-label="Лоза — питомник винограда">
+          <svg class="logo__mark" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="23" fill="#EBCF97"/>
+            <path d="M24 11c4 1 7 4 8 8 3 0 6 1 9 3-2 4-6 6-9 7 1 4 1 8-2 11-2-3-4-5-5-8-2 3-4 5-6 7-1-4-1-7 0-10-4-1-7-4-9-7 3-2 6-3 9-3 1-4 3-7 5-8z" fill="#12261B"/>
+            <path d="M24 17v17M24 24l-5-5M24 28l5-5" fill="none" stroke="#EBCF97" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+          </svg>
+          <span class="logo__text"><b>ЛОЗА</b><small>питомник винограда</small></span>
+        </a>
+        <p>Выращиваем саженцы и черенки винограда в собственном маточнике. Помогаем выбрать сорт и довести лозу до первого урожая.</p>
+      </div>
+      <div class="footer__col">
+        <h5>Каталог</h5>
+        <a href="catalog-grid.html">Саженцы с ЗКС</a>
+        <a href="catalog-list.html">Черенки для прививки</a>
+        <a href="catalog-grid.html">Столовые сорта</a>
+        <a href="catalog-grid.html">Технические сорта</a>
+        <a href="catalog-table.html">Кишмиш</a>
+      </div>
+      <div class="footer__col">
+        <h5>Покупателям</h5>
+        <a href="account.html">Личный кабинет</a>
+        <a href="index.html#podbor">Подбор сорта</a>
+        <a href="index.html#trust">Доставка и оплата</a>
+        <a href="index.html#trust">Гарантия приживаемости</a>
+        <a href="index.html#trust">Отзывы садоводов</a>
+        <a href="compare.html">Сравнение сортов</a>
+      </div>
+      <div class="footer__col">
+        <h5>Питомник</h5>
+        <a href="index.html#footer">О нас</a>
+        <a href="blog.html">Школа виноградаря</a>
+        <a href="index.html#footer">Контакты</a>
+        <a href="index.html#footer">Адрес маточника</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 «Лоза». Питомник винограда. Все права защищены.</span>
+      <span>Дизайн-концепция сайта. Цены, сорта и характеристики — примерные.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

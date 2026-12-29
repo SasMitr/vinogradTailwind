@@ -49,6 +49,7 @@ class CacheServiceProvider extends ServiceProvider
     {
         $func = function() {
             cache()->delete('priceListHTML');
+            cache()->delete('vinograd_modifications_map');
         };
 
         Modification::created($func);

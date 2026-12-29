@@ -80,7 +80,7 @@ class Post extends Model
 //======== Scopes ===================
 //    public function scopeActive($query)
 //    {
-//        return $query->where('status', 0);
+//        return $query->where('status', 1);
 //
 //    }
 //
@@ -101,6 +101,7 @@ class Post extends Model
         $post->date_add = time();
         $post->date_edit = time();
         $post->meta = Meta::fromRequest($fields);
+        $post->status = self::IS_PUBLIC;
         $post->save();
 
         return $post;
@@ -151,12 +152,12 @@ class Post extends Model
 
     public function toggleStatus($value)
     {
-        return ($value == null) ? $this->setDraft() : $this->setPublic();
+        return $value ? $this->setPublic() : $this->setDraft();
     }
 
     public function toggledsStatus()
     {
-        return ($this->status == 0) ? $this->setPublic() : $this->setDraft();
+        return $this->status ? $this->setDraft() : $this->setPublic();
     }
 
     public function setFeatured()
