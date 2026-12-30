@@ -26,6 +26,7 @@ use Illuminate\Support\Facades\Route;
 require __DIR__.'/product.php';
 require __DIR__.'/modification.php';
 require __DIR__.'/delivery.php';
+require __DIR__.'/page.php';
 require __DIR__.'/blog.php';
 require __DIR__.'/comments.php';
 require __DIR__.'/orders.php';

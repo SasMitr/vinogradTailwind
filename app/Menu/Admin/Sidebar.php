@@ -46,7 +46,7 @@ class Sidebar
                         'Категории' => route('admin.category.index'),
                         'Комментарии' => route('admin.comments.index', ['type' => 'product']),
                         'Слайдер' => 'https://tailwind/admins',
-                        'Страницы' => 'https://tailwind/admins'
+                        'Страницы' => route('admin.page.index')
                     ]
                 ],
                 'blog' => [

@@ -2,6 +2,7 @@
 
 namespace App\Models\Shop;
 
+use App\Models\Shop\QueryBuilder\PageQueryBuilder;
 use App\Models\Traits\HasSlug;
 use App\Models\Traits\ImageServais;
 use Illuminate\Database\Eloquent\Model;
@@ -20,6 +21,11 @@ class Page extends Model
 
     const IMAGE_WATERMARK = 'img/logo/watermark-vinograd-blog.png';
 
+    public function newEloquentBuilder($query): PageQueryBuilder
+    {
+        return new PageQueryBuilder($query);
+    }
+
     public function scopeActive($query)
     {
         return $query->where('status', self::IS_PUBLIC);
@@ -31,7 +37,6 @@ class Page extends Model
         $page->fill($fields->all());
         $page->status = self::IS_PUBLIC;
         $page->save();
-        self::setPage();
 
         return $page;
     }
@@ -45,7 +50,6 @@ class Page extends Model
     public function remove()
     {
         $this->delete();
-        self::setPage();
     }
 
     public function setDraft()
@@ -68,51 +72,5 @@ class Page extends Model
     public function toggledsStatus()
     {
         return $this->status ? $this->setDraft() : $this->setPublic();
-    }
-
-    public static function moveUp($id)
-    {
-        $pages = self::orderBy('sort')->get();
-        foreach ($pages as $i => $page) {
-            if ($page->id == $id) {
-                if ($pages->has($i - 1)) {
-                    $prev = $pages[$i - 1];
-                    $pages[$i - 1] = $page;
-                    $pages[$i] = $prev;
-                    self::setPage($pages);
-                }
-                return;
-            }
-        }
-        throw new \DomainException('Такая страница не найдена.');
-    }
-
-    public static function moveDown($id)
-    {
-        $pages = self::orderBy('sort')->get();
-        foreach ($pages as $i => $page) {
-            if ($page->id == $id) {
-                if ($pages->has($i + 1)) {
-                    $next = $pages[$i + 1];
-                    $pages[$i + 1] = $page;
-                    $pages[$i] = $next;
-                    self::setPage($pages);
-                }
-                return;
-            }
-        }
-        throw new \DomainException('Такая страница не найдена.');
-    }
-
-    private static function setPage($collect = false)
-    {
-        $pages = $collect ?: Page::orderBy('sort')->get();
-        $i = 1;
-        foreach ($pages as $page) {
-            $page->sort = $i;
-            $page->save();
-            $i++;
-        }
-        return;
     }
 }
