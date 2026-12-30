@@ -191,21 +191,8 @@ if (! function_exists('formatPhone'))
                 '/^(?:7|8)?(9\d{2})(\d{3})(\d{2})(\d{2})$/',
             ],
             ['+375 $1 $2 - $3 - $4', '+7 $1 $2 - $3 - $4'],
-
-//            [
-//                '/^(?:375|80)(25|29|33|44)(\d{3})(\d{2})(\d{2})$/', // РБ -> +375 29 613 - 33 - 67
-//                '/^(?:7|8)?(9\d{2})(\d{3})(\d{2})(\d{2})$/',        // РФ -> +7 999 123 - 45 - 67
-//            ],
-//            [
-//                '+375 $1 $2 - $3 - $4',
-//                '+7 $1 $2 - $3 - $4',
-//            ],
             $phone
         );
-
-
-//        $phone = preg_replace('/^(80|0)(\d+)$/', '375$2', (string)$phone);
-//        return preg_replace('/^(\d{3})?(\d{2})?(\d{3})(\d{2})(\d{2})$/', '+\1 \2 \3 - \4 - \5', (string)$phone);
     }
 }
 
@@ -327,5 +314,13 @@ if (! function_exists('highlightSearchQuery'))
         }
 
         return $highlighted . e(mb_substr($text, $offset));
+    }
+}
+
+if (! function_exists('limit'))
+{
+    function limit($text, $length)
+    {
+        return \Illuminate\Support\Str::limit($text, $length);
     }
 }

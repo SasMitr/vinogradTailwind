@@ -1,6 +1,6 @@
 <td class="text-gray">{{ $comment->id }}</td>
 
-<td class="whitespace-nowrap break-words max-w-xs text-sm text-gray-600">
+<td class="w-32 max-w-32 whitespace-normal break-words text-sm text-gray-600">
     {{ getRusDate($comment->date_coment) }}
 </td>
 
@@ -16,7 +16,7 @@
         href="{{ route('admin.comments.show', $comment) }}"
         class="text-gray-800 hover:text-primary"
     >
-        {{ \Illuminate\Support\Str::limit($comment->text, 140) }}
+        {{ limit($comment->text, 140) }}
     </a>
 
     @if ($comment->parent_id)

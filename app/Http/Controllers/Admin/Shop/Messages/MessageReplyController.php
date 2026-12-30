@@ -11,19 +11,9 @@ use Illuminate\Http\RedirectResponse;
 
 class MessageReplyController extends Controller
 {
-    public function __construct(private readonly MessageReplyService $service)
-    {
-    }
-
     public function __invoke(MessageReplyRequest $request, Message $message): RedirectResponse|JsonResponse
     {
-        $this->service->reply($message, $request->validated('message'));
-
-        if ($request->expectsJson()) {
-            return response()->json([
-                'success' => ['id' => $message->id],
-            ]);
-        }
+        (new MessageReplyService)->reply($message, $request->validated('message'));
 
         return redirect()
             ->route('admin.messages.show', $message)

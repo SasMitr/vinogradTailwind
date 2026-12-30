@@ -1,12 +1,6 @@
-@php
-    $isUnread = $message->isUnread();
-    $hasReply = (int) ($message->replies_count ?? 0) > 0;
-    $senderName = $message->name ?: 'Без имени';
-@endphp
-
 <tr
     id="message-row-{{ $message->id }}"
-    class="border-b border-gray-100 transition {{ $isUnread ? 'border-l-4 border-l-blue-500 bg-blue-50/60' : 'hover:bg-gray-50' }}"
+    class="border-b border-gray-100 transition {{ $message->isUnread() ? 'border-l-4 border-l-blue-500 bg-blue-50/60' : 'hover:bg-gray-50' }}"
 >
     <td class="py-3 pr-4 align-top">
         <input
@@ -20,15 +14,18 @@
     </td>
 
     <td class="py-3 pr-4 text-center align-top">
-        @if ($hasReply)
+{{--        @dd($message->replies_count)--}}
+        @if ($message->replies_count > 0)
+{{--        @if ($message->is_answer())--}}
             <span
                 title="На сообщение ответили"
                 aria-label="На сообщение ответили"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green-50 text-green-600"
+                class="inline-flex h-6 w-6 items-center justify-center text-blue-600"
             >
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
                 </svg>
+
             </span>
         @endif
     </td>
@@ -37,15 +34,10 @@
         <div class="flex flex-wrap items-center gap-2">
             <a
                 href="{{ route('admin.messages.show', $message) }}"
-                class="font-medium {{ $isUnread ? 'text-gray-900' : 'text-primary' }} hover:underline"
+                class="font-medium text-primary hover:underline"
             >
-                {{ $senderName }}
+                {{ $message->name ?: 'Без имени' }}
             </a>
-            @if ($isUnread)
-                <span class="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700">
-                    Новое
-                </span>
-            @endif
         </div>
         @if ($message->email)
             <div class="mt-0.5 text-xs font-normal text-gray-500">{{ $message->email }}</div>
@@ -53,12 +45,7 @@
     </td>
 
     <td class="max-w-md whitespace-normal py-3 pr-4 align-top break-words">
-        <a
-            href="{{ route('admin.messages.show', $message) }}"
-            class="{{ $isUnread ? 'font-medium text-gray-800' : 'text-gray-600' }} hover:text-primary"
-        >
-            {{ \Illuminate\Support\Str::limit($message->message, 160) }}
-        </a>
+        {{ limit($message->message, 160) }}
     </td>
 
     <td class="whitespace-nowrap py-3 align-top text-gray-600">

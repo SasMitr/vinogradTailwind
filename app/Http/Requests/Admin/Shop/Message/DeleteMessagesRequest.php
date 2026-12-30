@@ -15,7 +15,7 @@ class DeleteMessagesRequest extends FormRequest
     {
         return [
             'ids' => ['required', 'array', 'min:1'],
-            'ids.*' => ['integer', 'exists:vinograd_contact,id'],
+            'ids.*' => ['integer', 'exists:vinograd_messages,id'],
         ];
     }
 

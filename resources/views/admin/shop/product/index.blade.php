@@ -20,11 +20,11 @@
                 <a href="{{route('admin.product.index',['status' => 0])}}" class="inline-block p-2 border text-yellow-400 border-yellow-300 transition-all duration-300 hover:bg-yellow-300 hover:text-white">Не активные</a>
             </div>
 
-            <div class="relative" id="product-search">
+            <div class="relative w-full max-w-full sm:w-80" id="product-search">
                 <input
                     type="text"
                     id="product-search-input"
-                    class="h-10 w-80 max-w-full border border-gray-300 bg-white px-2 text-sm text-dark placeholder:text-lightgray focus:border-primary focus:outline-none"
+                    class="h-10 w-full border border-gray-300 bg-white px-2 text-sm text-dark placeholder:text-lightgray focus:border-primary focus:outline-none"
                     placeholder="Поиск по названию (от 3 букв)"
                     autocomplete="off"
                     data-search-url="{{ route('admin.product.search') }}"

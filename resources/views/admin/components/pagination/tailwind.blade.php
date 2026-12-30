@@ -19,8 +19,8 @@
                 </p>
             </div>
 
-            <div>
-                <span class="inline-flex rtl:flex-row-reverse shadow-sm rounded-md">
+            <div class="mt-3 flex justify-center sm:mt-0">
+                <span class="inline-flex max-w-full flex-wrap justify-center rtl:flex-row-reverse shadow-sm rounded-md">
 
                     {{-- Previous Page Link --}}
                     @if ($paginator->onFirstPage())

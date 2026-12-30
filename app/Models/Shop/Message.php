@@ -43,6 +43,11 @@ class Message extends Model
         return $this->parent ? true : false;
     }
 
+    public function is_answer()
+    {
+        return $this->children->isNotEmpty();
+    }
+
     public function isRead(): bool
     {
         return (int) $this->mark_as_read === self::READ;

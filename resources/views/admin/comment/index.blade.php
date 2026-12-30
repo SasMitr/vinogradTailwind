@@ -45,7 +45,7 @@
                 <thead>
                 <tr>
                     <th>ID</th>
-                    <th class="whitespace-normal">Дата</th>
+                    <th class="w-32 max-w-32 whitespace-normal">Дата</th>
                     <th>Автор</th>
                     <th class="whitespace-normal">Комментарий</th>
                     <th class="whitespace-normal">Объект</th>

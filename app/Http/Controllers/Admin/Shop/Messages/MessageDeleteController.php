@@ -4,28 +4,30 @@ namespace App\Http\Controllers\Admin\Shop\Messages;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Shop\Message\DeleteMessagesRequest;
-use App\Services\Message\MessageDeleteService;
+use App\Models\Shop\Message;
+use App\Support\Transaction;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 
 class MessageDeleteController extends Controller
 {
-    public function __construct(private readonly MessageDeleteService $service)
-    {
-    }
-
     public function __invoke(DeleteMessagesRequest $request): RedirectResponse|JsonResponse
     {
-        $deleted = $this->service->delete($request->validated('ids'));
+        $transaction = new Transaction();
 
-        if ($request->expectsJson()) {
-            return response()->json([
-                'success' => ['deleted' => $deleted],
-            ]);
-        }
+        $transaction->setAction(function ()  use ($request) {
 
-        return redirect()
-            ->route('admin.messages.index')
-            ->with('success', 'Выбранные сообщения удалены.');
+            Message::query()->deleteWithReplies($request->validated('ids'));
+
+            return redirect()
+                ->route('admin.messages.index')
+                ->with('success', 'Выбранные сообщения удалены.');
+        });
+
+        $transaction->setError(function (\Throwable $e) use ($request) {
+            return ($request->ajax()) ? ['errors' => $e->getMessage()] : back()->withErrors([$e->getMessage()]);
+        });
+
+        return $transaction->execute();
     }
 }

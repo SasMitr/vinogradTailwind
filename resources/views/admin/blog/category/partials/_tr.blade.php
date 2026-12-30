@@ -13,7 +13,7 @@
 </td>
 
 <td class="whitespace-normal break-words max-w-md">
-    {{ \Illuminate\Support\Str::limit($category->title, 140) }}
+    {{ limit($category->title, 140) }}
 </td>
 
 <td class="text-center">

@@ -9,12 +9,13 @@ use Illuminate\View\View;
 
 class MessageShowController extends Controller
 {
-    public function __construct(private readonly MessageShowService $service)
-    {
-    }
-
     public function __invoke(Message $message): View
     {
-        return view('admin.message.show', $this->service->getData($message));
+        (new MessageShowService)->markAsRead($message);
+
+        return view('admin.message.show', [
+            'message' => $message,
+            'replies' => Message::query()->repliesFor($message),
+        ]);
     }
 }

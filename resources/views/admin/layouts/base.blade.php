@@ -25,7 +25,7 @@
 
     @include('admin.layouts.shared.sidebar')
 
-    <div class="main-content bg-gray-100 flex-1 min-h-screen">
+    <div class="main-content bg-gray-100 flex-1 min-w-0 min-h-screen">
         <div class="h-[60px] bg-white  justify-between border-b-2 border-gray-300 flex items-center gap-2.5 px-7">
             <div class="flex-auto flex items-center gap-2.5">
                 <div class="lg:hidden">
@@ -39,7 +39,10 @@
 
             </div>
         </div>
+
         @include('admin.layouts._errors')
+        @include('admin.layouts.session-success')
+
         <div class="p-5" id="admin-content">
             @yield('content')
         </div>

@@ -26,24 +26,18 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-                @if ($replies->isNotEmpty())
-                    <span class="inline-flex items-center rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
-                        На сообщение ответили
-                    </span>
-                @else
-                    <span class="inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
-                        Без ответа
-                    </span>
-                @endif
-            </div>
+{{--            <div class="flex flex-wrap items-center gap-2">--}}
+{{--                @if ($replies->isNotEmpty())--}}
+{{--                    <span class="inline-flex items-center rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">--}}
+{{--                        На сообщение ответили--}}
+{{--                    </span>--}}
+{{--                @else--}}
+{{--                    <span class="inline-flex items-center rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">--}}
+{{--                        Без ответа--}}
+{{--                    </span>--}}
+{{--                @endif--}}
+{{--            </div>--}}
         </div>
-
-        @if (session('success'))
-            <div class="rounded-lg border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800">
-                {{ session('success') }}
-            </div>
-        @endif
 
         <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <div class="space-y-5 lg:col-span-2">
