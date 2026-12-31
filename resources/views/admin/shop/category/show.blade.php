@@ -157,6 +157,24 @@
                             <dd class="text-right text-gray-900">{{ $category->title }}</dd>
                         </div>
 
+                        @if ($type === 'selection')
+                            <div class="flex items-start justify-between gap-3">
+                                <dt class="shrink-0 text-gray-500">Страна происхождения</dt>
+                                <dd class="text-right text-gray-900">
+                                    @if ($category->country)
+                                        <a
+                                            href="{{ route('admin.country.show', $category->country->id) }}"
+                                            class="text-primary hover:underline"
+                                        >
+                                            {{ $category->country->name }}
+                                        </a>
+                                    @else
+                                        <span class="text-gray-400">Не указана</span>
+                                    @endif
+                                </dd>
+                            </div>
+                        @endif
+
                         <div class="flex items-start justify-between gap-3">
                             <dt class="shrink-0 text-gray-500">Slug</dt>
                             <dd class="break-all text-right font-mono text-gray-900">{{ $category->slug }}</dd>
@@ -185,13 +203,6 @@
                             <div class="flex items-start justify-between gap-3">
                                 <dt class="shrink-0 text-gray-500">Изменена</dt>
                                 <dd class="text-right text-gray-900">{{ getRusDate($category->date_edit) }}</dd>
-                            </div>
-                        @endif
-
-                        @if ($category->meta_key)
-                            <div class="flex items-start justify-between gap-3">
-                                <dt class="shrink-0 text-gray-500">Meta Keywords</dt>
-                                <dd class="break-words text-right text-gray-900">{{ $category->meta_key }}</dd>
                             </div>
                         @endif
 

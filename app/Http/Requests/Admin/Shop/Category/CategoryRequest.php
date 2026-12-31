@@ -23,7 +23,7 @@ class CategoryRequest extends FormRequest
         $type = (string) $this->route('type', 'category');
         $table = self::TABLES[$type] ?? self::TABLES['category'];
 
-        return [
+        $rules = [
             'name' => ['required', 'string', 'max:255'],
             'title' => ['required', 'string', 'max:255'],
             'slug' => [
@@ -33,9 +33,18 @@ class CategoryRequest extends FormRequest
                 Rule::unique($table, 'slug')->ignore($this->route('id')),
             ],
             'content' => ['nullable', 'string'],
-            'meta_key' => ['nullable', 'string', 'max:255'],
             'meta_desc' => ['nullable', 'string', 'max:255'],
         ];
+
+        if ($type === 'selection') {
+            $rules['country_id'] = [
+                'required',
+                'integer',
+                Rule::exists('vinograd_countrys', 'id'),
+            ];
+        }
+
+        return $rules;
     }
 
     public function attributes(): array
@@ -45,8 +54,8 @@ class CategoryRequest extends FormRequest
             'title' => 'Заголовок',
             'slug' => 'URL (slug)',
             'content' => 'Текст',
-            'meta_key' => 'Meta Keywords',
             'meta_desc' => 'Meta Description',
+            'country_id' => 'Страна происхождения',
         ];
     }
 
@@ -54,6 +63,8 @@ class CategoryRequest extends FormRequest
     {
         return [
             'slug.unique' => 'Такой URL (slug) уже используется.',
+            'country_id.required' => 'Выберите страну происхождения.',
+            'country_id.exists' => 'Выбранная страна не найдена.',
         ];
     }
 }

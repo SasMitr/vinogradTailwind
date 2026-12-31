@@ -17,7 +17,7 @@ class ProductShowController extends Controller
 
     public function __invoke(Product $product): View
     {
-        $product->load(['category:id,name', 'selection:id,name', 'country:id,name']);
+        $product->load(['category:id,name', 'selection:id,name,country_id', 'selection.country:id,name', 'country:id,name']);
         $product->loadCount('comments');
 
         $thread = $this->treeService->build(

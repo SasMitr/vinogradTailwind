@@ -16,6 +16,7 @@ class CategoryUpdateController extends Controller
         $service = new CategoryService();
         $category = $service->find($type, $id);
         $label = $service->label($type);
+        $countries = $type === 'selection' ? $service->countryOptions() : [];
 
         if ($request->ajax()) {
             return response()->json([
@@ -24,13 +25,14 @@ class CategoryUpdateController extends Controller
                         'category' => $category,
                         'type' => $type,
                         'label' => $label,
+                        'countries' => $countries,
                     ])->render(),
                     'header' => 'Редактировать: ' . $label . ' — ' . $category->name,
                 ],
             ]);
         }
 
-        return view('admin.shop.category.edit', compact('category', 'type', 'label'));
+        return view('admin.shop.category.edit', compact('category', 'type', 'label', 'countries'));
     }
 
     public function edit(CategoryRequest $request, int $id)
@@ -43,7 +45,7 @@ class CategoryUpdateController extends Controller
 
         $transaction->setAction(function () use ($request, $category, $type, $service) {
             $service->update($category, $request->validated());
-            $category->loadCount('products');
+            $category->loadProductsCount();
 
             return $request->ajax()
                 ? [

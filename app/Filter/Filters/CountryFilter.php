@@ -5,6 +5,7 @@ namespace App\Filter\Filters;
 use App\Filter\AbstractFilter;
 use App\Models\Shop\Product;
 use Illuminate\Contracts\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class CountryFilter extends AbstractFilter
 {
@@ -29,7 +30,7 @@ class CountryFilter extends AbstractFilter
         $selections = (new SelectionFilter())->requestValues();
 
         return $query->where(function (Builder $query) use ($countries, $selections) {
-            $query->whereIn('vinograd_products.country_id', $countries);
+            $query->effectiveCountry($countries);
 
             if ($selections) {
                 $query->orWhereIn('vinograd_products.selection_id', $selections);
@@ -41,9 +42,13 @@ class CountryFilter extends AbstractFilter
     {
         return cache()->remember('categorys_country', 30 * 24 * 60, function () {
             return Product::query()
+                ->leftJoin('vinograd_selections AS selection', 'selection.id', '=', 'vinograd_products.selection_id')
                 ->join('vinograd_countrys AS country', function ($join) {
-                    $join->on('vinograd_products.country_id', '=', 'country.id')
-                        ->where('country.status', 1);
+                    $join->on(
+                        'country.id',
+                        '=',
+                        DB::raw('CASE WHEN vinograd_products.selection_id IS NOT NULL THEN selection.country_id ELSE vinograd_products.country_id END')
+                    )->where('country.status', 1);
                 })
                 ->where('vinograd_products.status', Product::IS_PUBLIC)
                 ->selectRaw('country.id, country.name, country.slug, COUNT(vinograd_products.id) AS count')

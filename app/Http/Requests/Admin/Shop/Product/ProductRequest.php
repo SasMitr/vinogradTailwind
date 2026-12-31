@@ -21,8 +21,8 @@ class ProductRequest extends FormRequest
             'ripening'   =>  'required',
             'description'   =>  'nullable|string',
             'category_id'   =>  'required|integer|exists:vinograd_categorys,id',
-            'selection_id'   =>  'required|integer|exists:vinograd_selections,id',
-            'country_id'   =>  'required|integer|exists:vinograd_countrys,id',
+            'selection_id'   =>  'nullable|integer|exists:vinograd_selections,id',
+            'country_id'   =>  'nullable|required_without:selection_id|integer|exists:vinograd_countrys,id',
             'meta.*' => 'nullable|string|max:255',
             'image' =>  'nullable|image|max:500|dimensions:max_width=900,max_height=900',
             'gallery.*' => 'nullable|image|max:500|dimensions:max_width=900,max_height=900',
@@ -40,6 +40,7 @@ class ProductRequest extends FormRequest
             'category_id.*' => 'Нужно выбрать КАТЕГОРИЮ из списка!',
             'selection_id.*' => 'Нужно выбрать ИМЯ селекционера из списка!',
             'country_id.*' => 'Нужно выбрать СТРАНУ селекции из списка!',
+            'country_id.required_without' => 'Нужно выбрать СТРАНУ селекции, если селекционер не выбран!',
             'gallery.*' => 'Фото должно быть не более 500kb и иметь максимальные размеры 900х900px'
         ];
     }

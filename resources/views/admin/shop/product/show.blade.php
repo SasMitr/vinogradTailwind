@@ -87,7 +87,7 @@
                         <li>
                             <div class="justify-between gap-6">
                                 <span class="text-gray-500">Страна</span>
-                                <span>{{ $product->country?->name ?? '-' }}</span>
+                                <span>{{ $product->effective_country?->name ?? '-' }}</span>
                             </div>
                         </li>
                         <li>

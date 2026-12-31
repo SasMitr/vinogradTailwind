@@ -28,7 +28,7 @@ class Category extends Model
 
     protected $table = 'vinograd_categorys';
     public $timestamps = false;
-    protected $fillable = ['name','title', 'slug', 'content', 'meta_key', 'meta_desc'];
+    protected $fillable = ['name','title', 'slug', 'content', 'meta_desc'];
     protected $appends = ['category_field'];
 
     public static $sortProductList = [
@@ -107,6 +107,18 @@ class Category extends Model
         return $this->hasMany(Product::class)->orderBy('name');
     }
 
+    public function productsQuery()
+    {
+        return Product::query()->where($this->category_field . '_id', $this->id);
+    }
+
+    public function loadProductsCount(): static
+    {
+        $this->products_count = $this->productsQuery()->count();
+
+        return $this;
+    }
+
     public function productsActive()
     {
         return $this->hasMany(Product::class)->orderBy('name')->active();
@@ -147,7 +159,6 @@ class Category extends Model
     private function fillSeoDefaults(): void
     {
         $this->content = $this->content ?: $this->title;
-        $this->meta_key = $this->meta_key ?: $this->title;
         $this->meta_desc = $this->meta_desc ?: $this->title;
     }
 

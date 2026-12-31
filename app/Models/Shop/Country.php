@@ -12,4 +12,14 @@ class Country extends Category
     {
         return 'country';
     }
+
+    public function selections()
+    {
+        return $this->hasMany(Selection::class, 'country_id');
+    }
+
+    public function productsQuery()
+    {
+        return Product::query()->effectiveCountry($this->id);
+    }
 }

@@ -28,6 +28,14 @@
         const selection = new Choices('#selection_id', {});
         const country = new Choices('#country_id', {});
 
+        const selectionElement = document.querySelector('#selection_id');
+        const countryBlock = document.querySelector('#country_id-block');
+        if (selectionElement && countryBlock) {
+            const toggleCountry = () => countryBlock.classList.toggle('hidden', selectionElement.value !== '');
+            selectionElement.addEventListener('change', toggleCountry);
+            toggleCountry();
+        }
+
         var editor = CKEDITOR.replace('content');
         editor.config.height = '400px';
         var editor2 = CKEDITOR.replace('description');

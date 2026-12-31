@@ -111,7 +111,7 @@
 
             <div class="lg:col-span-4" id="country_id-block">
                 @include('admin.shop.product.partials._select-category', [
-                    'title' => 'Страна селекции',
+                    'title' => 'Страна селекции (если селекционер не выбран)',
                     'name' => 'country_id',
                     'items' => $countrys
                 ])

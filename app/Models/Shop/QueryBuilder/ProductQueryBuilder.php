@@ -15,7 +15,12 @@ class ProductQueryBuilder extends Builder
     {
         return $this
             ->active()
-            ->with('modifications.property', 'selection:id,name,slug', 'country:id,name,slug')
+            ->with(
+                'modifications.property',
+                'selection:id,name,slug,country_id',
+                'selection.country:id,name,slug',
+                'country:id,name,slug'
+            )
             ->where(function (Builder $query) {
                 $query->filtered();
             })
@@ -73,13 +78,19 @@ class ProductQueryBuilder extends Builder
                 'country_id',
                 'status',
             ])
-            ->where($category->category_field . '_id', $category->id)
             ->with([
                 'category:id,name',
-                'selection:id,name',
+                'selection:id,name,country_id',
+                'selection.country:id,name',
                 'country:id,name',
             ])
             ->orderBy('name');
+
+        if ($category->category_field === 'country') {
+            $query->effectiveCountry($category->id);
+        } else {
+            $query->where($category->category_field . '_id', $category->id);
+        }
 
         if ($limit !== null) {
             $query->limit($limit);

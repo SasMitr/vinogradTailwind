@@ -26,7 +26,7 @@
                 </td>
                 <td class="whitespace-nowrap py-3 pr-4 align-top">{{ $product->category?->name ?? '—' }}</td>
                 <td class="whitespace-nowrap py-3 pr-4 align-top">{{ $product->selection?->name ?? '—' }}</td>
-                <td class="whitespace-nowrap py-3 pr-4 align-top">{{ $product->country?->name ?? '—' }}</td>
+                <td class="whitespace-nowrap py-3 pr-4 align-top">{{ $product->effective_country?->name ?? '—' }}</td>
                 <td class="whitespace-nowrap py-3 pr-4 align-top">
                     <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium {{ (int) $product->status === 1 ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
                         {{ (int) $product->status === 1 ? 'Активен' : 'Черновик' }}

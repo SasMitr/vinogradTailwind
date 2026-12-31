@@ -13,7 +13,9 @@ class CategoryCreateController extends Controller
     public function form(Request $request)
     {
         $type = (string) $request->route('type', 'category');
-        $label = (new CategoryService)->label($type);
+        $service = new CategoryService();
+        $label = $service->label($type);
+        $countries = $type === 'selection' ? $service->countryOptions() : [];
 
         if ($request->ajax()) {
             return response()->json([
@@ -21,13 +23,14 @@ class CategoryCreateController extends Controller
                     'body' => view('admin.shop.category.partials._form', [
                         'type' => $type,
                         'label' => $label,
+                        'countries' => $countries,
                     ])->render(),
                     'header' => 'Добавить: ' . $label,
                 ],
             ]);
         }
 
-        return view('admin.shop.category.create', compact('type', 'label'));
+        return view('admin.shop.category.create', compact('type', 'label', 'countries'));
     }
 
     public function create(CategoryRequest $request)
@@ -39,7 +42,7 @@ class CategoryCreateController extends Controller
 
         $transaction->setAction(function () use ($request, $type, $service) {
             $category = $service->create($type, $request->validated());
-            $category->loadCount('products');
+            $category->loadProductsCount();
 
             return $request->ajax()
                 ? [

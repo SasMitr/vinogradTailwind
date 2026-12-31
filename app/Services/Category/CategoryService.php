@@ -40,6 +40,14 @@ class CategoryService
         return self::LABELS[$type];
     }
 
+    public function countryOptions(): array
+    {
+        return Country::query()
+            ->orderBy('name')
+            ->pluck('name', 'id')
+            ->all();
+    }
+
     public function find(string $type, int $id): Category
     {
         $modelClass = $this->modelClass($type);
@@ -61,7 +69,7 @@ class CategoryService
 
     public function delete(Category $category): void
     {
-        if ($category->products()->exists()) {
+        if ($category->productsQuery()->exists()) {
             throw new RuntimeException('Нельзя удалить: у категории есть продукты.');
         }
 

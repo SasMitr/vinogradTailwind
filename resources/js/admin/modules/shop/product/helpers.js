@@ -14,6 +14,25 @@ export function choicesInit()
     new Choices('#category_id', {allowHTML: true,});
     new Choices('#selection_id', {allowHTML: true,});
     new Choices('#country_id', {allowHTML: true,});
+
+    initLocationFields();
+}
+
+function initLocationFields()
+{
+    const selection = document.querySelector('#selection_id');
+    const countryBlock = document.querySelector('#country_id-block');
+
+    if (!selection || !countryBlock) {
+        return;
+    }
+
+    const toggleCountry = () => {
+        countryBlock.classList.toggle('hidden', selection.value !== '');
+    };
+
+    selection.addEventListener('change', toggleCountry);
+    toggleCountry();
 }
 
 export function previewUploadImg(form, inputSelector, previewSelector)

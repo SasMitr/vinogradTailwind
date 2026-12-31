@@ -23,6 +23,18 @@
         />
     </div>
 
+    @if ($type === 'selection')
+        <x-admin.forms.select
+            name="country_id"
+            title="Страна происхождения"
+            placeholder="Выберите страну..."
+            :options="$countries ?? []"
+            :value="old('country_id', $category->country_id ?? '')"
+            requared=' <span class="text-red-400">*</span>'
+            required
+        />
+    @endif
+
     @if (isset($category))
         <x-admin.forms.input
             name="slug"
@@ -38,19 +50,11 @@
         value="{{ old('content', $category->content ?? '') }}"
     />
 
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <x-admin.forms.input
-            name="meta_key"
-            title="Meta Keywords"
-            value="{{ old('meta_key', $category->meta_key ?? '') }}"
-        />
-
-        <x-admin.forms.input
-            name="meta_desc"
-            title="Meta Description"
-            value="{{ old('meta_desc', $category->meta_desc ?? '') }}"
-        />
-    </div>
+    <x-admin.forms.input
+        name="meta_desc"
+        title="Meta Description"
+        value="{{ old('meta_desc', $category->meta_desc ?? '') }}"
+    />
 
     <div class="border-t border-gray-200 pt-2">
         <x-admin.forms.button text="{{ isset($category) ? 'Сохранить' : 'Добавить' }}" />

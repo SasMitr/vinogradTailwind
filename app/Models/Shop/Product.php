@@ -76,6 +76,17 @@ class Product extends Model
         return $this->belongsTo(Selection::class);
     }
 
+    protected function effectiveCountry(): Attribute
+    {
+        return Attribute::get(function (): ?Country {
+            if ($this->selection_id !== null) {
+                return $this->selection?->country;
+            }
+
+            return $this->country;
+        });
+    }
+
     public function comments()
     {
         return $this->hasMany(Comment::class);
@@ -125,17 +136,42 @@ class Product extends Model
     public function scopeCategory(Builder $query, $request, $category): Builder
     {
         if ($category) {
-            $query->where('vinograd_products.' . $category->category_field . '_id', $category->id);
+            if ($category->category_field === 'country') {
+                $query->effectiveCountry($category->id);
+            } else {
+                $query->where('vinograd_products.' . $category->category_field . '_id', $category->id);
+            }
         }
 
         return $query;
     }
 
+    public function scopeEffectiveCountry(Builder $query, int|array $countries): Builder
+    {
+        $countries = array_values(array_filter((array) $countries, fn ($id) => $id !== null && $id !== ''));
+
+        if (!$countries) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $query) use ($countries) {
+            $query->where(function (Builder $query) use ($countries) {
+                $query->whereNull('vinograd_products.selection_id')
+                    ->whereIn('vinograd_products.country_id', $countries);
+            })->orWhereIn('vinograd_products.selection_id', function ($subquery) use ($countries) {
+                $subquery->select('id')
+                    ->from('vinograd_selections')
+                    ->whereIn('country_id', $countries);
+            });
+        });
+    }
+
     public function scopeCategoryCountry(Builder $query, $country): Builder
     {
-        if ($country){
-            return $query->whereIn('selection_id', $country);
+        if ($country) {
+            return $query->effectiveCountry($country);
         }
+
         return $query;
     }
 
@@ -179,6 +215,7 @@ class Product extends Model
     {
         $product = new static;
         $product->fill($request->all());
+        $product->normalizeLocation();
         $product->meta = Meta::fromRequest($request);
         $product->props = ProductProps::fromRequest($request);
         $product->save();
@@ -189,9 +226,20 @@ class Product extends Model
     public function edit(ProductRequest $request): void
     {
         $this->fill($request->all());
+        $this->normalizeLocation();
         $this->meta = Meta::fromRequest($request);
         $this->props = ProductProps::fromRequest($request);
         $this->save();
+    }
+
+    private function normalizeLocation(): void
+    {
+        if ($this->selection_id !== null && $this->selection_id !== '') {
+            $this->country_id = null;
+            return;
+        }
+
+        $this->selection_id = null;
     }
 
     public function remove()

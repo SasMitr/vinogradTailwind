@@ -14,7 +14,7 @@ class CategoryDeleteController extends Controller
         $type = (string) $request->route('type', 'category');
         $service = new CategoryService();
         $category = $service->find($type, $id);
-        $productsCount = $category->products()->count();
+        $productsCount = $category->productsQuery()->count();
 
         return [
             'success' => [

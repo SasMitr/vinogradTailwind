@@ -17,7 +17,11 @@ class CategoryShowController extends Controller
         $service = new CategoryService();
 
         $category = $service->find($type, $id);
-        $category->loadCount('products');
+        $category->loadProductsCount();
+
+        if ($type === 'selection') {
+            $category->load('country');
+        }
 
         return view('admin.shop.category.show',
             [
