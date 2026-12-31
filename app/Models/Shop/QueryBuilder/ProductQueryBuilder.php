@@ -5,6 +5,7 @@ namespace App\Models\Shop\QueryBuilder;
 use App\Models\Shop\Category;
 use App\Models\Shop\Product;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
 
@@ -58,6 +59,33 @@ class ProductQueryBuilder extends Builder
             ->orderBy('name')
             ->paginate(30)
             ->withQueryString();
+    }
+
+    public function adminByCategory(Category $category, ?int $limit = null): Collection
+    {
+        $query = $this
+            ->select([
+                'id',
+                'name',
+                'slug',
+                'category_id',
+                'selection_id',
+                'country_id',
+                'status',
+            ])
+            ->where($category->category_field . '_id', $category->id)
+            ->with([
+                'category:id,name',
+                'selection:id,name',
+                'country:id,name',
+            ])
+            ->orderBy('name');
+
+        if ($limit !== null) {
+            $query->limit($limit);
+        }
+
+        return $query->get();
     }
 
     public function adminSearchProducts(string $query)

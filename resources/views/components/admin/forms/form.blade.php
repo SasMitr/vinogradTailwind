@@ -4,6 +4,7 @@
       data-id="{{$id}}"
       accept-charset="UTF-8"
       class="space-y-4"
+      {{ $attributes }}
 >
 
     @csrf

@@ -11,6 +11,8 @@ class MessageShowService
         if (!$message->isRead()) {
             $message->mark_as_read = Message::READ;
             $message->save();
+
+            app(MessageUnreadService::class)->reset();
         }
     }
 }

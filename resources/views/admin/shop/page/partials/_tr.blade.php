@@ -9,7 +9,7 @@
     {{ $page->title }}
 </td>
 <td>
-    <div class="flex flex-nowrap items-center justify-center gap-1">
+    <div class="flex flex-nowrap items-center gap-1">
         <div class="flex items-center gap-x-3">
             <label
                 for="toggle-{{ $page->id }}"
@@ -44,30 +44,45 @@
             </svg>
         </a>
 
-        <div class="flex flex-col">
+{{--        <div class="flex flex-row">--}}
+
+
+        @if (!$loop->first)
             <form method="POST" action="{{ route('admin.page.move.up', $page) }}">
                 @csrf
                 @method('PATCH')
                 <button type="submit"
                         title="Переместить вверх (сортировка {{ $page->sort }})"
-                        class="cursor-pointer w-8 h-5 flex items-center justify-center text-gray-500 transition-all duration-300 hover:text-white hover:bg-gray-600 bg-gray-100">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75 12 8.25l7.5 7.5" />
+                        class="cursor-pointer w-10 h-10 flex items-center justify-center text-gray-500 transition-all duration-300 hover:text-white hover:bg-gray-600 bg-gray-100">
+{{--                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5">--}}
+{{--                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75 12 8.25l7.5 7.5" />--}}
+{{--                    </svg>--}}
+
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75 12 3m0 0 3.75 3.75M12 3v18" />
                     </svg>
+
                 </button>
             </form>
+        @endif
 
+        @if (!$loop->last)
             <form method="POST" action="{{ route('admin.page.move.down', $page) }}">
                 @csrf
                 @method('PATCH')
                 <button type="submit"
                         title="Переместить вниз (сортировка {{ $page->sort }})"
-                        class="cursor-pointer w-8 h-5 flex items-center justify-center text-gray-500 transition-all duration-300 hover:text-white hover:bg-gray-600 bg-gray-100">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        class="cursor-pointer w-10 h-10 flex items-center justify-center text-gray-500 transition-all duration-300 hover:text-white hover:bg-gray-600 bg-gray-100">
+{{--                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5">--}}
+{{--                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />--}}
+{{--                    </svg>--}}
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25 12 21m0 0-3.75-3.75M12 21V3" />
                     </svg>
+
                 </button>
             </form>
-        </div>
+        @endif
+{{--        </div>--}}
     </div>
 </td>

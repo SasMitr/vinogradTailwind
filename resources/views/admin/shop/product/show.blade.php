@@ -34,10 +34,6 @@
                     </span>
                 @endif
 
-{{--                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium {{ $product->status ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">--}}
-{{--                    {{ $product->status ? 'Активен' : 'Черновик' }}--}}
-{{--                </span>--}}
-
                     <label for="toggle-{{ $product->id }}" class="relative inline-block h-6 w-11 cursor-pointer">
                         <input
                             type="checkbox"

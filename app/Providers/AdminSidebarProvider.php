@@ -17,7 +17,7 @@ class AdminSidebarProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('admin.layouts.shared.sidebar', function ($view) {
-            $view->with('adminSidebar', new Sidebar(new Badge()));
+            $view->with('adminSidebar', new Sidebar(app(Badge::class)));
         });
     }
 }

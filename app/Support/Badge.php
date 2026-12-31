@@ -2,8 +2,8 @@
 
 namespace App\Support;
 
-use App\Models\Shop\Message;
 use App\Models\Shop\Order\Order;
+use App\Services\Message\MessageUnreadService;
 use App\Status\Status;
 use Illuminate\Support\Arr;
 
@@ -11,7 +11,7 @@ class Badge
 {
     public $badges = [];
 
-    public function __construct()
+    public function __construct(private readonly MessageUnreadService $unreadMessages)
     {
         $this->badges[route('admin.orders.index')] = $this->quantityOrders();
         $this->badges[route('admin.messages.index')] = $this->quantityMessages();
@@ -51,8 +51,7 @@ class Badge
 
     private function quantityMessages(): string
     {
-        $value = Message::query()->unreadCount();
-        return $this->getHTML(5, $value);
+        return $this->getHTML(5, $this->unreadMessages->count());
     }
 
     private function quantityPostComment()

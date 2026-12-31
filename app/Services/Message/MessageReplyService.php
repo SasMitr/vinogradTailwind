@@ -29,6 +29,8 @@ class MessageReplyService
             return $reply;
         });
 
+        app(MessageUnreadService::class)->reset();
+
         if ($message->email) {
             Mail::to($message->email)->send(new MessageReplyMail($message, $reply));
         }

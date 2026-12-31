@@ -40,7 +40,14 @@
             </a>
         </div>
         @if ($message->email)
-            <div class="mt-0.5 text-xs font-normal text-gray-500">{{ $message->email }}</div>
+            <button
+                type="button"
+                class="message-orders mt-0.5 block text-left text-xs font-normal text-gray-500 transition hover:text-primary hover:underline"
+                data-url="{{ route('admin.messages.orders', $message) }}"
+                title="Показать заказы автора сообщения"
+            >
+                {{ $message->email }}
+            </button>
         @endif
     </td>
 

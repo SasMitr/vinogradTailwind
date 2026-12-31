@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Shop\Messages;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Shop\Message\DeleteMessagesRequest;
 use App\Models\Shop\Message;
+use App\Services\Message\MessageUnreadService;
 use App\Support\Transaction;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +19,8 @@ class MessageDeleteController extends Controller
         $transaction->setAction(function ()  use ($request) {
 
             Message::query()->deleteWithReplies($request->validated('ids'));
+
+            app(MessageUnreadService::class)->reset();
 
             return redirect()
                 ->route('admin.messages.index')

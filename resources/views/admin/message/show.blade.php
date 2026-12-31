@@ -113,6 +113,30 @@
             </div>
         </div>
 
+        @if ($orders->isNotEmpty())
+            <div class="rounded-lg border border-gray-200 bg-white" x-data="{ open: false }">
+                <button
+                    type="button"
+                    class="flex w-full items-center justify-between gap-3 p-5 text-left"
+                    @click="open = !open"
+                >
+                    <span class="font-semibold text-gray-900">
+                        Заказы автора{{ $ordersAuthorName ? ' - ' . $ordersAuthorName : '' }}
+                    </span>
+                    <span class="flex shrink-0 items-center gap-2 text-sm text-gray-500">
+                        {{ $orders->count() }}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-5 transition-transform" :class="{ 'rotate-180': open }">
+                            <path fill="currentColor" d="M11.9997 13.1714L16.9495 8.22168L18.3637 9.63589L11.9997 15.9999L5.63574 9.63589L7.04996 8.22168L11.9997 13.1714Z"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <div x-show="open" x-collapse x-cloak class="border-t border-gray-200 p-5">
+                    @include('admin.message.partials.orders', ['orders' => $orders])
+                </div>
+            </div>
+        @endif
+
         <div class="rounded-lg border border-gray-200 bg-white p-5">
             <h2 class="mb-4 font-semibold text-gray-900">Ответить на сообщение</h2>
 

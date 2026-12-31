@@ -4,13 +4,13 @@
 // Крупные разделы подключаются из отдельных файлов этой же директории.
 
 use App\Http\Controllers\Admin\Print\PrintsController;
-use App\Http\Controllers\Admin\Shop\Category\CategoryIndexController;
 use App\Http\Controllers\Admin\Shop\CKeditor\CKeditorUploadImageController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardIndexController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardModificationController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardOrderedController;
 use App\Http\Controllers\Admin\Shop\Dashboard\DashboardToastrController;
 use App\Http\Controllers\Admin\Shop\Messages\MessageDeleteController;
+use App\Http\Controllers\Admin\Shop\Messages\MessageOrdersController;
 use App\Http\Controllers\Admin\Shop\Messages\MessageReplyController;
 use App\Http\Controllers\Admin\Shop\Messages\MessagesIndexController;
 use App\Http\Controllers\Admin\Shop\Messages\MessageShowController;
@@ -27,6 +27,7 @@ require __DIR__.'/product.php';
 require __DIR__.'/modification.php';
 require __DIR__.'/delivery.php';
 require __DIR__.'/page.php';
+require __DIR__.'/category.php';
 require __DIR__.'/blog.php';
 require __DIR__.'/comments.php';
 require __DIR__.'/orders.php';
@@ -45,13 +46,10 @@ Route::as('modification-product.')->prefix('modification-product')->group(functi
     Route::post('/update-for-product/{modification_id}', UpdateModificationProductController::class)->name('update.for.product');
 });
 
-Route::as('category.')->prefix('category')->group(function () {
-    Route::get('/', CategoryIndexController::class)->name('index');
-});
-
 Route::as('messages.')->prefix('messages')->group(function () {
     Route::get('/', MessagesIndexController::class)->name('index');
     Route::delete('/delete', MessageDeleteController::class)->name('delete');
+    Route::get('/{message}/orders', MessageOrdersController::class)->name('orders')->whereNumber('message');
     Route::get('/{message}', MessageShowController::class)->name('show')->whereNumber('message');
     Route::post('/{message}/reply', MessageReplyController::class)->name('reply')->whereNumber('message');
 });

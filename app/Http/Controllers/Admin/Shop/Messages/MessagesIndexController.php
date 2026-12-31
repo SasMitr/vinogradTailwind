@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Shop\Messages;
 
 use App\Http\Controllers\Controller;
 use App\Models\Shop\Message;
+use App\Services\Message\MessageUnreadService;
 use Illuminate\View\View;
 
 class MessagesIndexController extends Controller
@@ -12,7 +13,7 @@ class MessagesIndexController extends Controller
     {
         return view('admin.message.index', [
             'messages' => Message::query()->adminList(),
-            'unreadCount' => Message::query()->unreadCount(),
+            'unreadCount' => (new MessageUnreadService)->count(),
         ]);
     }
 }

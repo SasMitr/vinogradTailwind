@@ -21,10 +21,21 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="font-semibold text-gray-900">{{ $authorName }}</span>
                     <span class="text-xs text-gray-400">#{{ $item->id }}</span>
-                    <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium {{ $isPublished ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700' }}">
-                        <span class="h-1.5 w-1.5 rounded-full {{ $isPublished ? 'bg-green-500' : 'bg-yellow-500' }}"></span>
-                        {{ $isPublished ? 'Опубликован' : 'На модерации' }}
-                    </span>
+                    <label
+                        for="comment-toggle-{{ $item->id }}"
+                        title="{{ $isPublished ? 'Опубликован' : 'На модерации' }}"
+                        class="relative inline-block h-6 w-11 shrink-0 cursor-pointer"
+                    >
+                        <input
+                            type="checkbox"
+                            id="comment-toggle-{{ $item->id }}"
+                            class="toggle-status peer sr-only"
+                            @checked($isPublished)
+                            data-url="{{ route('admin.comments.toggle.status', $item) }}"
+                        >
+                        <span class="absolute inset-0 rounded-full bg-gray-200 transition-colors duration-200 ease-in-out peer-checked:bg-green-600 peer-disabled:pointer-events-none peer-disabled:opacity-50"></span>
+                        <span class="absolute start-0.5 top-1/2 size-5 -translate-y-1/2 rounded-full bg-white shadow-xs transition-transform duration-200 ease-in-out peer-checked:translate-x-full"></span>
+                    </label>
                 </div>
 
                 <span class="whitespace-nowrap text-xs text-gray-400">

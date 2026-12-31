@@ -28,10 +28,14 @@ function create(modal) {
                 const tr = document.createElement('tr');
                 tr.setAttribute('id', 'row_' + response.data.id);
                 tr.innerHTML = response.data.success;
-                document.querySelector('tbody').prepend(tr);
+
+                const tbody = document.querySelector(form.dataset.tbody || 'tbody');
+                if (tbody) {
+                    tbody.prepend(tr);
+                }
 
                 modal.hide();
-                toastr.success('Категория успешно добавлена!');
+                toastr.success(form.dataset.successMessage || 'Категория успешно добавлена!');
             };
 
             response.error = function () {

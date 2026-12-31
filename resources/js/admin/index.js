@@ -10,6 +10,7 @@ import updateCurrency from "./modules/shop/order/updateCurrency.js";
 import quantityOrderItem from "./modules/shop/order/quantityOrderItem.js";
 import sendMessage from "./modules/shop/order/sendMessage.js";
 import copyOrder from "./modules/shop/order/copyOrder.js";
+import messageOrders from "./modules/message/orders.js";
 import printOut from "./modules/print.js";
 import quantityOrderInputEventChange from "./modules/shop/order/quantityOrderInputEventChange.js";
 import initProductSearch from "./modules/shop/product/productCatalog/search.js";
@@ -46,6 +47,9 @@ window.addEventListener('DOMContentLoaded', function() {
 
         } else if(e.target.closest('.copy-order')) {
             workOffClick('.copy-order', copyOrder);
+
+        } else if(e.target.closest('.message-orders')) {
+            workOffClick('.message-orders', messageOrders);
 
         } else if(e.target.closest('.print-out')) {
             workOffClick('.print-out', printOut);
