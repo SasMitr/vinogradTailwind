@@ -4,7 +4,7 @@
 >
     <x-slot:method>{{ isset($category) ? 'patch' : 'post' }}</x-slot>
     <x-slot:route>{{ isset($category) ? route('admin.' . $type . '.edit', $category->id) : route('admin.' . $type . '.create') }}</x-slot>
-    <x-slot:modules>{{ isset($category) ? 'blogCategoryEdit' : 'blogCategoryCreate' }}</x-slot>
+    <x-slot:modules>{{ isset($category) ? 'm_edit' : 'm_create' }}</x-slot>
     <x-slot:id>{{ isset($category) ? $type . '_' . $category->id : null }}</x-slot>
 
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">

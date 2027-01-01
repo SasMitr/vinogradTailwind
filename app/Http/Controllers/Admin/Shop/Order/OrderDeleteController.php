@@ -15,21 +15,18 @@ class OrderDeleteController extends Controller
     {
         return [
             'success' => [
-                'body' => view('admin.shop.order.partials.confirm', [
+                'body' => view('admin.components.confirm', [
                     'route' => route('admin.orders.ajax.remove', $order),
-//                    'method' => 'delete',
-                    'text' => 'Удалить заказ',
-                    'module' => 'redirect'
+                    'text' => 'Удалить заказ №: ' . $order->id . '?',
+                    'module' => 'redirect',
                 ])->render(),
-                'header' => 'Удаление заказа №: ' . $order->id
+                'header' => 'Удаление заказа №: ' . $order->id . '?',
             ]
         ];
     }
 
     public function remove(Order $order) :array
     {
-//        dd($order);
-
         $transaction = new Transaction();
         $transaction->setAction(function ()  use ($order) {
 

@@ -2,7 +2,7 @@ import Post from "#/common/fetch/post.js";
 import * as handler from "#/common/handlerErrors.js";
 import * as toastr from "#/common/toastr.js";
 
-function m_create(modal) {
+function m_edit(modal) {
     try {
         // редактор подключается не на всех формах которые обслуживает модуль
         let editor = null;
@@ -45,4 +45,4 @@ function m_create(modal) {
     } catch (e) {}
 }
 
-export default m_create;
+export default m_edit;

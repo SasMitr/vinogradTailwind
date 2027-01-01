@@ -1,7 +1,6 @@
 import modalControl from "./modules/modalControl.js";
 import toggleStatus from "./modules/shop/product/toggleStatus.js";
 import updateModificationForProduct from "./modules/shop/product-modification/updateModificationForProduct.js";
-import m_remove from "./modules/shop/modification/m_remove.js";
 import adminNote from "./modules/shop/order/adminNote.js";
 import dateBuild from "./modules/shop/order/dateBuild.js";
 import selectStatus from "./modules/shop/order/selectStatus.js";
@@ -32,9 +31,6 @@ window.addEventListener('DOMContentLoaded', function() {
 
         } else if(e.target.closest('.toggle-status')) {
             workOffClick('.toggle-status', toggleStatus);
-
-        } else if(e.target.closest('.remove_modification')) {
-            workOffClick('.remove_modification', m_remove);
 
         } else if(e.target.closest('.select-status')) {
             workOffClick('.select-status', selectStatus);

@@ -8,8 +8,6 @@ import edit from "./shop/product/edit.js";
 
 import blogPostCreate from "./blog/post/create.js";
 import blogPostEdit from "./blog/post/edit.js";
-import blogCategoryCreate from "./blog/category/create.js";
-import blogCategoryEdit from "./blog/category/edit.js";
 import commentEdit from "./comment/edit.js";
 import commentDelete from "./comment/delete.js";
 
@@ -53,12 +51,6 @@ export default function modalControl(element) {
                     break;
                 case 'blogPostEdit':
                     blogPostEdit(modal.setWidth('1200px'));
-                    break;
-                case 'blogCategoryCreate':
-                    blogCategoryCreate(modal.setWidth('800px'));
-                    break;
-                case 'blogCategoryEdit':
-                    blogCategoryEdit(modal.setWidth('800px'));
                     break;
                 case 'commentEdit':
                     commentEdit(modal.setWidth('700px'));

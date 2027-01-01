@@ -16,14 +16,17 @@ class CommentDeleteController extends Controller
 
     public function confirm(Comment $comment): array
     {
+        $childrenCount = $this->service->countDescendants($comment);
         return [
             'success' => [
-                'body' => view('admin.comment.partials._confirm', [
+                'body' => view('admin.components.confirm', [
                     'route' => route('admin.comments.delete', $comment),
-                    'childrenCount' => $this->service->countDescendants($comment),
+                    'text' => 'Удалить комментарий #' . $comment->id . '?',
+                    'module' => 'redirect',
+                    'body' => $childrenCount ? '<p class="rounded-lg border border-yellow-200 bg-yellow-50 px-3 py-2 text-yellow-800">К записи привязано ' . $childrenCount . ' ' . trans_choice('ответ|ответа|ответов', $childrenCount) . '. Удалить запись нельзя, пока к ней привязаны ответы.</p>' : ''
                 ])->render(),
                 'header' => 'Удалить комментарий #' . $comment->id . '?',
-            ],
+            ]
         ];
     }
 

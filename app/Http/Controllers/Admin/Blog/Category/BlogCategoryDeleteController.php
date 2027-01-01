@@ -11,14 +11,17 @@ class BlogCategoryDeleteController extends Controller
 {
     public function confirm(Category $category): array
     {
+        $postsCount = $category->posts()->count();
         return [
             'success' => [
-                'body' => view('admin.blog.category.partials._confirm', [
+                'body' => view('admin.components.confirm', [
                     'route' => route('admin.blog.categories.delete', $category),
-                    'postsCount' => $category->posts()->count(),
+                    'text' => 'Удалить категорию ' . $category->name,
+                    'module' => 'redirect',
+                    'body' => $postsCount ? '<p class="rounded-lg border border-yellow-200 bg-yellow-50 px-3 py-2 text-yellow-800">К записи привязано ' . $postsCount . ' ' . trans_choice('пост|поста|постов', $postsCount) . '. Удалить запись нельзя, пока к ней привязаны посты.</p>' : ''
                 ])->render(),
-                'header' => 'Удалить категорию #' . $category->id . '?',
-            ],
+                'header' => 'Удалить запись #' . $category->id . '?',
+            ]
         ];
     }
 

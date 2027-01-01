@@ -30,7 +30,8 @@ function m_create(modal) {
                 let tr = document.createElement('tr');
                 tr.setAttribute('id', 'row_' + response.data.id);
                 tr.innerHTML = response.data.success;
-                document.querySelector('tbody').prepend(tr);
+                const tbody = document.querySelector(form.dataset.tbody || 'tbody');
+                tbody.prepend(tr);
 
                 modal.hide();
                 toastr.success('Успешное добавление!');
