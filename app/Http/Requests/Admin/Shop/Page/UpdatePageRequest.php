@@ -42,8 +42,6 @@ class UpdatePageRequest extends FormRequest
                 'max:255',
                 Rule::unique('vinograd_pages', 'slug')->ignore($this->route('page')),
             ],
-            'meta_desc' => ['nullable', 'string', 'max:255'],
-            'meta_key' => ['nullable', 'string', 'max:255'],
         ];
     }
 
@@ -54,8 +52,6 @@ class UpdatePageRequest extends FormRequest
             'title' => 'Заголовок',
             'content' => 'Текст страницы',
             'slug' => 'Slug',
-            'meta_desc' => 'Meta Description',
-            'meta_key' => 'Meta Keywords',
         ];
     }
 }

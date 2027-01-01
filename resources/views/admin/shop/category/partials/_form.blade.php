@@ -50,12 +50,6 @@
         value="{{ old('content', $category->content ?? '') }}"
     />
 
-    <x-admin.forms.input
-        name="meta_desc"
-        title="Meta Description"
-        value="{{ old('meta_desc', $category->meta_desc ?? '') }}"
-    />
-
     <div class="border-t border-gray-200 pt-2">
         <x-admin.forms.button text="{{ isset($category) ? 'Сохранить' : 'Добавить' }}" />
     </div>

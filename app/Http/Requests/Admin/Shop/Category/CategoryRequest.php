@@ -33,7 +33,6 @@ class CategoryRequest extends FormRequest
                 Rule::unique($table, 'slug')->ignore($this->route('id')),
             ],
             'content' => ['nullable', 'string'],
-            'meta_desc' => ['nullable', 'string', 'max:255'],
         ];
 
         if ($type === 'selection') {
@@ -54,7 +53,6 @@ class CategoryRequest extends FormRequest
             'title' => 'Заголовок',
             'slug' => 'URL (slug)',
             'content' => 'Текст',
-            'meta_desc' => 'Meta Description',
             'country_id' => 'Страна происхождения',
         ];
     }

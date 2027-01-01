@@ -38,22 +38,6 @@
         requared=' <span class="text-red-400">*</span>'
     />
 
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <x-admin.forms.input
-            type="text"
-            name="meta_key"
-            title="Meta Keywords"
-            value="{{ old('meta_key', $page->meta_key ?? '') }}"
-        />
-
-        <x-admin.forms.textarea
-            name="meta_desc"
-            title="Meta Description"
-            placeholder="Описание страницы для поисковых систем..."
-            value="{{ old('meta_desc', $page->meta_desc ?? '') }}"
-        />
-    </div>
-
     <x-admin.forms.button text="{{ isset($page) ? 'Сохранить' : 'Добавить' }}"/>
 
 </x-admin.forms.form>

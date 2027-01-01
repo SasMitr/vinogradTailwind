@@ -119,20 +119,6 @@
                                 {{ (int) $page->status === 1 ? 'Активна' : 'Черновик' }}
                             </dd>
                         </div>
-
-                        @if ($page->meta_key)
-                            <div class="flex items-start justify-between gap-3">
-                                <dt class="shrink-0 text-gray-500">Meta Keywords</dt>
-                                <dd class="break-words text-right text-gray-900">{{ $page->meta_key }}</dd>
-                            </div>
-                        @endif
-
-                        @if ($page->meta_desc)
-                            <div class="flex items-start justify-between gap-3">
-                                <dt class="shrink-0 text-gray-500">Meta Description</dt>
-                                <dd class="break-words text-right text-gray-900">{{ $page->meta_desc }}</dd>
-                            </div>
-                        @endif
                     </dl>
                 </div>
             </div>

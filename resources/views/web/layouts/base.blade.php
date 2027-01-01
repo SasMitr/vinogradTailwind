@@ -1,42 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light scroll-smooth" dir="ltr">
 <head>
-    @php
-        $brandName = env('APP_NAME');
-        $defaultTitle = $brandName . ' — интернет-магазин саженцев винограда в Минске и Беларуси';
-        $defaultDescription = 'Саженцы и черенки винограда из собственного маточника: 120+ проверенных сортов, бережная упаковка, доставка по Минску и Беларуси, гарантия приживаемости.';
-
-        $metaTitle = trim($__env->yieldContent('title')) ?: $defaultTitle;
-        $metaDescription = trim($__env->yieldContent('description')) ?: (trim($__env->yieldContent('desc')) ?: $defaultDescription);
-        $metaRobots = trim($__env->yieldContent('robots')) ?: 'index, follow';
-        $metaCanonical = trim($__env->yieldContent('canonical')) ?: url()->current();
-        $ogType = trim($__env->yieldContent('og_type')) ?: 'website';
-        $ogTitle = trim($__env->yieldContent('og_title')) ?: $metaTitle;
-        $ogDescription = trim($__env->yieldContent('og_description')) ?: $metaDescription;
-        $ogImage = trim($__env->yieldContent('og_image')) ?: asset('images/brand/logo-vinograd-v-minske.png');
-    @endphp
-
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $metaTitle }}</title>
-    <meta name="description" content="{{ $metaDescription }}">
-    <meta name="robots" content="{{ $metaRobots }}">
-    <link rel="canonical" href="{{ $metaCanonical }}">
-
-    {{-- Open Graph --}}
-    <meta property="og:type" content="{{ $ogType }}">
-    <meta property="og:title" content="{{ $ogTitle }}">
-    <meta property="og:description" content="{{ $ogDescription }}">
-    <meta property="og:url" content="{{ $metaCanonical }}">
-    <meta property="og:image" content="{{ $ogImage }}">
-    <meta property="og:locale" content="ru_RU">
-    <meta property="og:site_name" content="{{ $brandName }}">
-
-    @yield('head')
-    @stack('meta')
-    @stack('schema')
+    @include('web.layouts.partials.seo')
 
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">

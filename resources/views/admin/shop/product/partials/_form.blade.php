@@ -40,16 +40,7 @@
 
         <x-admin.shop.product.accordion-item>
             <x-slot:current>2</x-slot>
-            <x-slot:title>Название и мета-данные</x-slot>
-
-            <div class="lg:col-span-12">
-                @include('admin.shop.product.partials._input-meta', [
-                    'name' => 'meta[title]',
-                    'value' => old('meta.title', isset($product) ? $product->meta['title'] : ''),
-//                    'value' => old('meta.title', $product->meta['title']),
-                    'title' => 'Title'
-                ])
-            </div>
+            <x-slot:title>Название</x-slot>
 
             <div class="lg:col-span-12">
                 @include('admin.shop.product.partials._input-meta', [
@@ -69,24 +60,6 @@
                     ])
                 </div>
             @endif
-
-            <div class="lg:col-span-6">
-                @include('admin.shop.product.partials._textarea-meta', [
-                    'name' => 'meta[description]',
-                    'value' => old('meta.description', isset($product) ? $product->meta['description'] : ''),
-//                    'value' => old('meta.desc', $product->meta['description']),
-                    'title' => 'Описание (description)'
-                ])
-            </div>
-
-            <div class="lg:col-span-6">
-                @include('admin.shop.product.partials._textarea-meta', [
-                    'name' => 'meta[keywords]',
-                    'value' => old('meta.keywords', isset($product) ? $product->meta['keywords'] : ''),
-//                    'value' => old('meta.key', $product->meta['keywords']),
-                    'title' => 'Ключевые слова (keywords)'
-                ])
-            </div>
         </x-admin.shop.product.accordion-item>
 
         <x-admin.shop.product.accordion-item>

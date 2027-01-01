@@ -4,7 +4,6 @@ namespace App\Models\Blog;
 
 use App\Models\Blog\QueryBuilder\PostQueryBuilder;
 use App\Models\Comment\Comment;
-use App\Models\DTO\Meta;
 use App\Models\Shop\User;
 use App\Models\Traits\GalleryServais;
 use App\Models\Traits\HasSlug;
@@ -33,10 +32,6 @@ class Post extends Model
     protected $table = 'vinograd_posts';
     public $timestamps = false;
     protected $fillable = ['name', 'content', 'description', 'slug', 'category_id'];
-
-    protected $casts = [
-        'meta' => 'array',
-    ];
 
     public function newEloquentBuilder($query): PostQueryBuilder
     {
@@ -94,13 +89,11 @@ class Post extends Model
 //============ Actions ===========================
     public static function add($fields)
     {
-//        dd($fields->meta);
         $post = new static;
         $post->fill($fields->all());
         $post->author()->associate(Auth::user());
         $post->date_add = time();
         $post->date_edit = time();
-        $post->meta = Meta::fromRequest($fields);
         $post->status = self::IS_PUBLIC;
         $post->save();
 
@@ -111,7 +104,6 @@ class Post extends Model
     {
         $this->fill($fields->all());
         $this->date_edit = time();
-        $this->meta = Meta::fromRequest($fields);
         $this->save();
     }
 

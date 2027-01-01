@@ -24,8 +24,6 @@ class BlogCategoryRequest extends FormRequest
                 Rule::unique('vinograd_blog_category', 'slug')->ignore($this->route('category')),
             ],
             'content'   => ['nullable', 'string'],
-            'meta_key'  => ['nullable', 'string', 'max:255'],
-            'meta_desc' => ['nullable', 'string', 'max:255'],
         ];
     }
 
@@ -36,8 +34,6 @@ class BlogCategoryRequest extends FormRequest
             'title'     => 'Заголовок',
             'slug'      => 'URL (slug)',
             'content'   => 'Текст категории',
-            'meta_key'  => 'Meta Keywords',
-            'meta_desc' => 'Meta Description',
         ];
     }
 

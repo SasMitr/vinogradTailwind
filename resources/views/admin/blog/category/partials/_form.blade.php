@@ -35,20 +35,6 @@
         value="{{ old('content', $category->content ?? '') }}"
     />
 
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <x-admin.forms.input
-            name="meta_key"
-            title="Meta Keywords"
-            value="{{ old('meta_key', $category->meta_key ?? '') }}"
-        />
-
-        <x-admin.forms.input
-            name="meta_desc"
-            title="Meta Description"
-            value="{{ old('meta_desc', $category->meta_desc ?? '') }}"
-        />
-    </div>
-
     <div class="border-t border-gray-200 pt-2">
         <x-admin.forms.button text="{{ isset($category) ? 'Сохранить' : 'Добавить' }}" />
     </div>

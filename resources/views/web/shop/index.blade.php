@@ -1,37 +1,5 @@
 @extends('web.layouts.base')
 
-@section('title', env('APP_NAME') . ' — интернет-магазин саженцев винограда в Минске и Беларуси')
-@section('description', 'Саженцы и черенки винограда в Минске и Беларуси: 120+ проверенных сортов из собственного маточника, подбор под регион, бережная упаковка и гарантия приживаемости.')
-@section('robots', 'index, follow')
-
-@php
-    $organizationSchema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'Organization',
-        'name' => 'Лоза',
-        'url' => url('/'),
-        'logo' => asset('images/brand/logo-vinograd-v-minske.png'),
-        'telephone' => '+375 29 123-45-67',
-        'areaServed' => 'BY',
-    ];
-    $websiteSchema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'WebSite',
-        'name' => 'Лоза',
-        'url' => url('/'),
-        'inLanguage' => 'ru-RU',
-    ];
-@endphp
-
-@push('schema')
-<script type="application/ld+json">
-@json($organizationSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
-</script>
-<script type="application/ld+json">
-@json($websiteSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
-</script>
-@endpush
-
 @section('home-header')
 
 {{--<!-- Start Hero -->--}}

@@ -28,7 +28,7 @@ class Category extends Model
 
     protected $table = 'vinograd_categorys';
     public $timestamps = false;
-    protected $fillable = ['name','title', 'slug', 'content', 'meta_desc'];
+    protected $fillable = ['name','title', 'slug', 'content'];
     protected $appends = ['category_field'];
 
     public static $sortProductList = [
@@ -159,7 +159,6 @@ class Category extends Model
     private function fillSeoDefaults(): void
     {
         $this->content = $this->content ?: $this->title;
-        $this->meta_desc = $this->meta_desc ?: $this->title;
     }
 
     public function toggleStatus(): void

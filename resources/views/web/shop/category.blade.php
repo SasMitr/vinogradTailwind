@@ -1,43 +1,5 @@
 @extends('web.layouts.left_sidebar')
 
-@php
-    $isFilterPage = !empty($isFilterPage);
-    $categoryName = isset($category) && $category
-        ? $category->name
-        : ($isFilterPage ? 'Подбор сортов винограда' : 'Саженцы винограда');
-    $currentName = isset($category) && $category
-        ? $category->name
-        : ($isFilterPage ? 'Подбор по фильтрам' : 'Все сорта');
-    $pageNumber = max(1, (int) ($page ?? $products->currentPage()));
-    $categoryTitle = $pageNumber > 1
-        ? "{$categoryName} — страница {$pageNumber} | Лоза"
-        : "{$categoryName} — купить в Минске с доставкой по Беларуси | Лоза";
-    $categoryDescription = 'Каталог саженцев и черенков винограда из собственного маточника: проверенные сорта с фото и ценами, бережная упаковка, доставка по Минску и всей Беларуси.';
-    $categorySchema = [
-        '@context' => 'https://schema.org',
-        '@type' => 'CollectionPage',
-        'name' => $categoryTitle,
-        'description' => $categoryDescription,
-        'url' => url()->current(),
-        'inLanguage' => 'ru-RU',
-        'isPartOf' => [
-            '@type' => 'WebSite',
-            'name' => 'Лоза',
-            'url' => url('/'),
-        ],
-    ];
-@endphp
-
-@section('title', $categoryTitle)
-@section('description', $categoryDescription)
-@section('robots', 'index, follow')
-
-@push('schema')
-    <script type="application/ld+json">
-        @json($categorySchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
-    </script>
-@endpush
-
 @section('breadcrumbs')
     @if(isset($category))
         <a href="{{ route('shop.category') }}">Каталог</a>

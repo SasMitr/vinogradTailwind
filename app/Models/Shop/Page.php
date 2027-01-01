@@ -17,7 +17,7 @@ class Page extends Model
 
     protected $table = 'vinograd_pages';
     public $timestamps = false;
-    protected $fillable = ['title','name', 'slug', 'content', 'meta_desc', 'meta_key'];
+    protected $fillable = ['title','name', 'slug', 'content'];
 
     const IMAGE_WATERMARK = 'img/logo/watermark-vinograd-blog.png';
 

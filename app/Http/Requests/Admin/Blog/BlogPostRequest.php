@@ -33,10 +33,6 @@ class BlogPostRequest extends FormRequest
                 'max:255',
                 Rule::unique('vinograd_posts', 'slug')->ignore($this->route('post')),
             ],
-            'meta'             => ['nullable', 'array'],
-            'meta.title'       => ['nullable', 'string', 'max:255'],
-            'meta.keywords'    => ['nullable', 'string', 'max:255'],
-            'meta.description' => ['nullable', 'string', 'max:500'],
         ];
     }
 
@@ -49,7 +45,6 @@ class BlogPostRequest extends FormRequest
             'content'     => 'Текст статьи',
             'image'       => 'Заглавное изображение',
             'slug'        => 'URL (slug)',
-            'meta.title'  => 'Meta Title',
         ];
     }
 

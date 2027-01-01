@@ -15,7 +15,7 @@ class Category extends Model
 
     protected $table = 'vinograd_blog_category';
     public $timestamps = false;
-    protected $fillable = ['name', 'title', 'slug', 'content', 'meta_key', 'meta_desc'];
+    protected $fillable = ['name', 'title', 'slug', 'content'];
 
     //======== Relationships ================
     public function posts()
@@ -62,8 +62,6 @@ class Category extends Model
     private function fillSeoDefaults(): void
     {
         $this->content = $this->content ?: $this->title;
-        $this->meta_key = $this->meta_key ?: $this->title;
-        $this->meta_desc = $this->meta_desc ?: $this->title;
     }
 
     public function toggleStatus(): void

@@ -43,16 +43,6 @@
                 3. Текст статьи
             </button>
 
-            <button
-                type="button"
-                @click="tab = 'seo'"
-                :class="tab === 'seo'
-                    ? 'border-blue-500 text-blue-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700'"
-                class="cursor-pointer border-b-2 px-4 py-2.5 text-sm font-medium transition"
-            >
-                4. SEO-метаданные
-            </button>
         </div>
 
         {{-- Вкладка 1: Заглавное изображение и предпросмотр --}}
@@ -130,30 +120,6 @@
                 title="Текст статьи"
                 placeholder="Содержимое статьи..."
                 value="{{ old('content', $post->content ?? '') }}"
-            />
-        </div>
-
-        {{-- Вкладка 4: SEO-метаданные --}}
-        <div x-show="tab === 'seo'" x-cloak class="space-y-4">
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <x-admin.forms.input
-                    name="meta[title]"
-                    title="Meta Title"
-                    value="{{ old('meta.title', $post->meta['title'] ?? '') }}"
-                />
-
-                <x-admin.forms.input
-                    name="meta[keywords]"
-                    title="Meta Keywords"
-                    value="{{ old('meta.keywords', $post->meta['keywords'] ?? '') }}"
-                />
-            </div>
-
-            <x-admin.forms.textarea
-                name="meta[description]"
-                title="Meta Description"
-                placeholder="Описание страницы для поисковых систем..."
-                value="{{ old('meta.description', $post->meta['description'] ?? '') }}"
             />
         </div>
     </div>
@@ -250,31 +216,6 @@
 {{--            />--}}
 {{--        </div>--}}
 
-{{--        --}}{{-- Вкладка 3: SEO-метаданные --}}
-{{--        <div data-tab-panel="seo" class="hidden space-y-4">--}}
-{{--            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">--}}
-{{--                <x-admin.forms.input--}}
-{{--                    name="meta[title]"--}}
-{{--                    title="Meta Title"--}}
-{{--                    value="{{ old('meta.title', $post->meta['title'] ?? '') }}"--}}
-{{--                />--}}
-
-{{--                <x-admin.forms.input--}}
-{{--                    name="meta[keywords]"--}}
-{{--                    title="Meta Keywords"--}}
-{{--                    value="{{ old('meta.keywords', $post->meta['keywords'] ?? '') }}"--}}
-{{--                />--}}
-{{--            </div>--}}
-
-{{--            <x-admin.forms.textarea--}}
-{{--                name="meta[description]"--}}
-{{--                title="Meta Description"--}}
-{{--                placeholder="Описание страницы для поисковых систем..."--}}
-{{--                value="{{ old('meta.description', $post->meta['description'] ?? '') }}"--}}
-{{--            />--}}
-{{--        </div>--}}
-{{--    </div>--}}
-
 {{--    --}}{{-- Кнопка отправки всегда видна внизу --}}
 {{--    <div class="border-t border-gray-200 pt-2">--}}
 {{--        <x-admin.forms.button text="{{ isset($post) ? 'Сохранить' : 'Добавить' }}" />--}}
@@ -332,33 +273,6 @@
 {{--        placeholder="Содержимое статьи..."--}}
 {{--        value="{{ old('content', $post->content ?? '') }}"--}}
 {{--    />--}}
-
-{{--    --}}{{-- Блок SEO-метаданных (записывается в $post->meta) --}}
-{{--    <div class="border-t border-gray-200 pt-4 space-y-4">--}}
-{{--        <div class="text-sm font-medium text-gray-500">--}}
-{{--            <h3>SEO-метаданные</h3>--}}
-{{--        </div>--}}
-
-{{--        <x-admin.forms.input--}}
-{{--            name="meta[title]"--}}
-{{--            title="Meta Title"--}}
-{{--            value="{{ old('meta.title', $post->meta['title'] ?? '') }}"--}}
-{{--        />--}}
-
-{{--        <x-admin.forms.input--}}
-{{--            name="meta[keywords]"--}}
-{{--            title="Meta Keywords"--}}
-{{--            value="{{ old('meta.keywords', $post->meta['keywords'] ?? '') }}"--}}
-{{--        />--}}
-
-{{--        <x-admin.forms.textarea--}}
-{{--            name="meta[description]"--}}
-{{--            title="Meta Description"--}}
-{{--            placeholder="Описание страницы для поисковых систем..."--}}
-{{--            value="{{ old('meta.description', $post->meta['description'] ?? '') }}"--}}
-{{--        />--}}
-
-{{--    </div>--}}
 
 {{--    <x-admin.forms.button text="{{ isset($post) ? 'Сохранить' : 'Добавить' }}" />--}}
 {{--</x-admin.forms.form>--}}

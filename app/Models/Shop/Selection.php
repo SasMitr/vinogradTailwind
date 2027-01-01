@@ -8,7 +8,7 @@ class Selection extends Category
 
     protected $table = 'vinograd_selections';
 
-    protected $fillable = ['country_id', 'name', 'title', 'slug', 'content', 'meta_desc'];
+    protected $fillable = ['country_id', 'name', 'title', 'slug', 'content'];
 
     public function getCategoryFieldAttribute()
     {

@@ -23,7 +23,6 @@ class ProductRequest extends FormRequest
             'category_id'   =>  'required|integer|exists:vinograd_categorys,id',
             'selection_id'   =>  'nullable|integer|exists:vinograd_selections,id',
             'country_id'   =>  'nullable|required_without:selection_id|integer|exists:vinograd_countrys,id',
-            'meta.*' => 'nullable|string|max:255',
             'image' =>  'nullable|image|max:500|dimensions:max_width=900,max_height=900',
             'gallery.*' => 'nullable|image|max:500|dimensions:max_width=900,max_height=900',
             'slug' =>  [

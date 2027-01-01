@@ -205,13 +205,6 @@
                                 <dd class="text-right text-gray-900">{{ getRusDate($category->date_edit) }}</dd>
                             </div>
                         @endif
-
-                        @if ($category->meta_desc)
-                            <div class="flex items-start justify-between gap-3">
-                                <dt class="shrink-0 text-gray-500">Meta Description</dt>
-                                <dd class="break-words text-right text-gray-900">{{ $category->meta_desc }}</dd>
-                            </div>
-                        @endif
                     </dl>
                 </div>
             </div>

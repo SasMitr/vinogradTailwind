@@ -28,8 +28,6 @@ class PageRequest extends FormRequest
             'title' =>'required|string|max:255',
             'name' =>'required|string|max:255',
             'content'   =>  'required|string',
-            'meta_desc' => 'nullable|string|max:255',
-            'meta_key' => 'nullable|string|max:255',
             'slug' =>  [
                 'nullable',
                 'string',

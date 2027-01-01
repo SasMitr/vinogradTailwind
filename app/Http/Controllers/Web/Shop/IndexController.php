@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Web\Shop;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Services\Seo\SeoBuilder;
 
 class IndexController extends Controller
 {
-    public function __invoke()
+    public function __invoke(SeoBuilder $seo)
     {
-        return view('web.shop.index');
+        return view('web.shop.index', [
+            'seo' => $seo->home(),
+        ]);
     }
 }

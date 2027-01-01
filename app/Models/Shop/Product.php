@@ -4,7 +4,6 @@ namespace App\Models\Shop;
 
 use App\Http\Requests\Admin\Shop\Product\ProductRequest;
 use App\Models\Comment\Comment;
-use App\Models\DTO\Meta;
 use App\Models\DTO\ProductProps;
 use App\Models\Shop\QueryBuilder\ProductQueryBuilder;
 use App\Models\Traits\GalleryServais;
@@ -37,7 +36,6 @@ class Product extends Model
     protected $fillable = ['category_id', 'selection_id', 'country_id', 'title', 'content', 'description', 'name', 'slug', 'ripening'];
 
     protected $casts = [
-        'meta' => 'array',
         'props' => 'array'
     ];
 
@@ -216,7 +214,6 @@ class Product extends Model
         $product = new static;
         $product->fill($request->all());
         $product->normalizeLocation();
-        $product->meta = Meta::fromRequest($request);
         $product->props = ProductProps::fromRequest($request);
         $product->save();
 
@@ -227,7 +224,6 @@ class Product extends Model
     {
         $this->fill($request->all());
         $this->normalizeLocation();
-        $this->meta = Meta::fromRequest($request);
         $this->props = ProductProps::fromRequest($request);
         $this->save();
     }
